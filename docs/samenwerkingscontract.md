@@ -91,15 +91,15 @@ Leerdoelen van ieder van de teamleden. Leerdoelen moeten van waarde zijn voor he
  
 ### Afspraken over ondersteuning
  
-1.
-2.
-3.
-4.
+1. Als iemand vastloopt bij een probleem en om hulp vraagt, bieden de teamgenoten hulp met hun beste ondersteuning.
+2. Als iemand merkt dat ze vast dreigen te lopen, geven ze dit zo snel mogelijk aan, zodat er op tijd een oplossing kan worden gevonden en last-minute stress wordt voorkomen.
+3. Tijdens de stand-ups wordt actief nagegaan of iemand hulp nodig heeft met een taak of ergens tegenaan loopt.
+
  
 ## Handtekeningen
  
 | Naam        | Handtekening |
 |-------------|--------------|
-| Teamlid 1   |              |
+| Teamlid 1   |    Ramy          |
 | Teamlid 2   |              |
 | Teamlid 3   |              |
