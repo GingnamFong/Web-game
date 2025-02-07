@@ -1,0 +1,1 @@
+[Mindmap](https://lucid.app/lucidspark/55dc2493-6cfe-4945-91c4-81c8e90753d2/edit?invitationId=inv_44b8db59-1baf-449a-8ab1-521883b5752b&page=0_0#)
