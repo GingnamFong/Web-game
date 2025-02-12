@@ -120,7 +120,7 @@ title: Storyline
 *De bewaker kijkt verward. Nog geen 2 seconden en poof.. die is in slaap gevallen.*  
 
 [Speler]
-"Dat ging makkelijker dan verwacht.."
+"Dat ging makkelijker dan verwacht."
 
 *Je rent naar het toetsenpaneel en voert de code in die je op de laptop had gevonden.* 
 
@@ -129,13 +129,3 @@ title: Storyline
 "Ja! Hij is open."
 
 --- 
-
-*De speler rent naar de uitgang... maar dan hoort hij een stem door de luidsprekers*
-
-[Intercom]
-"Dacht je echt dat het zo makkelijk was?"
-
-*Het licht flikkert en opeens gaat het licht uit*
-
-[Speler]
-"Wat... nee... wat gebeurt er... Hallo?"
