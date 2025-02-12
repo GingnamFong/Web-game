@@ -81,7 +81,7 @@ Leerdoelen van ieder van de teamleden. Leerdoelen moeten van waarde zijn voor he
  
 - **Teamlid 1:**
 - **Teamlid 2:**
-- **Teamlid 3:** Ik will voor de periode gebruikersinteractie goed kunnen zodat de site er proffesioneel er uitziet en 
+- **Teamlid 3:**
  
 ### Voornaamste Leerdoel op de Professional Skills (SMART geformuleerd)
  
