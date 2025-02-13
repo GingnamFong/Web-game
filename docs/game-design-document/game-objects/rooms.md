@@ -6,11 +6,23 @@ title: Rooms
 
 
 ```mermaid
-flowchart LR
-      A(Start):::start --> beginkamer["Beginkamer: De gevangene wordt wakker"]
-    beginkamer -->|Zoek aanwijzingen| onderzoeksruimte["Onderzoeksruimte: Een ontsnap voorbereiden"]
-    onderzoeksruimte -->|Maak een potion en vind een code| beveiligde_hal["Beveiligde Hal: De bewaker uitschakelen"]
-    beveiligde_hal -->|Gebruik de potion en kraak de code| uitgang["Uitgang: Ontsnapping!"]
-    uitgang --> B(Stop):::stop
+flowchart TD
+    A(Start) --> B["Beginkamer: De gevangene wordt wakker<br>(Item: Code nodig)"]
+    B -->|Zoek aanwijzingen| C["Onderzoeksruimte: Verzamel ingrediënten<br>(Speler leert dat 3 items nodig zijn)"]
+    
+    %% Terug naar Beginkamer voor eerste ingrediënt
+    C -->|Nu mogelijk: Zoek 1e ingrediënt| B1["Beginkamer: Vind eerste ingrediënt"]
+    B1 -->|Breng ingrediënt terug| C
+
+    %% Zoek de overige ingrediënten
+    C -->|Zoek 1 ingrediënt + koffiebeker| D["Lounge: Vind koffiebeker + 2de ingrediënt"]
+    C -->|Zoek 1 ingrediënt| E["Opslagruimte: Vind laatste ingrediënt"]
+    D -->|Breng ingrediënt terug| C
+    E -->|Breng ingrediënt terug| C
+
+    %% Drankje maken en bewaker passeren
+    C -->|Geef ingrediënten en krijg drankje| F["Gang met bewaker: Gebruik drankje<br>(Doorzoek bewaker voor sleutel)"]
+    F -->|Gebruik sleutel| G["Uitgang: Ontsnapping!<br>(Speler spreekt met zijn moeder)"]
+    G --> H(Stop)
 
 ```
