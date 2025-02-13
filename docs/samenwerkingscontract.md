@@ -101,5 +101,5 @@ Leerdoelen van ieder van de teamleden. Leerdoelen moeten van waarde zijn voor he
 | Naam        | Handtekening |
 |-------------|--------------|
 | Teamlid 1   |    Ramy          |
-| Teamlid 2   |              |
+| Teamlid 2   |    Kenzo          |
 | Teamlid 3   |              |
