@@ -79,15 +79,15 @@ Leerdoelen van ieder van de teamleden. Leerdoelen moeten van waarde zijn voor he
  
 ### Voornaamste Leerdoel op de Beroepstaken (SMART geformuleerd)
  
-- **Teamlid 1:**
-- **Teamlid 2:**
-- **Teamlid 3:** Ik will voor de periode gebruikersinteractie goed kunnen zodat de site er proffesioneel er uitziet en 
+- **Teamlid 1:** Ik wil verbeteren in de leeruitkomsten. Voornamelijk Doelgericht Interacteren.
+- **Teamlid 2:** Ik wil beter worden in het gebruiken van de TMC-cyclus.
+- **Teamlid 3:** Ik will voor de periode gebruikersinteractie goed kunnen zodat de site er proffesioneel er uitziet. 
  
 ### Voornaamste Leerdoel op de Professional Skills (SMART geformuleerd)
  
-- **Teamlid 1:**
-- **Teamlid 2:**
-- **Teamlid 3:**
+- **Teamlid 1:** Ik wil leren om een sterke band te houden met het team, waarbij wij zonder tegenzin onze ideeen kunnen overbrengen.
+- **Teamlid 2:** Ik wil beter kunnen samenwerken met mijn team en meer mijn mening kunnen geven over bepaalde dingen.
+- **Teamlid 3:** Ik will beter Doelgericht Interacteren zo dat ik goed contact heb met mijn team
  
 ### Afspraken over ondersteuning
  
@@ -100,6 +100,6 @@ Leerdoelen van ieder van de teamleden. Leerdoelen moeten van waarde zijn voor he
  
 | Naam        | Handtekening |
 |-------------|--------------|
-| Teamlid 1   |    Ramy          |
-| Teamlid 2   |              |
-| Teamlid 3   |              |
+| Teamlid 1   | Ramy         |
+| Teamlid 2   | Kenzo        |
+| Teamlid 3   | Ging Nam       |
