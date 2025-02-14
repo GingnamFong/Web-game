@@ -63,7 +63,7 @@ flowchart TD
 
     %% Drankje maken en bewaker passeren
     C -->|Geef ingrediënten en krijg drankje| F["Gang met bewaker: Gebruik drankje<br>(Doorzoek bewaker voor sleutel)"]
-    F -->|Gebruik sleutel| G["Uitgang: Ontsnapping!<br>(Speler spreekt met zijn moeder)"]
+    F -->|Gebruik sleutel| G["Uitgang: Ontsnapping!<br>(Speler is ontsnapt)"]
     G --> H(Stop)
 
 ```
