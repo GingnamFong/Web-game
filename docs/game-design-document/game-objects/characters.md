@@ -37,10 +37,19 @@ In ons spel zullen er **3 karakters** aanwezig zijn.
   - **`EXAMINE`** Nadat de beveiliger is uitgeschakeld kan
     de gevangenen de gevonden code gebruiken om de gesloten deur te openen
 
+
+### 🔹 4. De moeder van de speler  
+- **Rol:** NPC
+- **Beschrijving:** Een liefe oude vrouw
+- **Locatie:** In het huis van de speler
+- **Interacties:** 
+  - **`TALK`**: De interactie met de moeder van de speler levert geen item op. Het is een interactie om meer te weten te komen over het verhaal.
+
 ---
 
 ## 📌 Conclusie  
 - De **labassistente** geeft de speler een *potion* na een succesvolle interactie en instructies om een *code te vinden*.  
 - De **bewaker** is het einddoel voordat de speler kan ontsnappen en moet met een potion worden uitgeschakeld waarna de speler kan ontsnappen via een code.
 - De **speler** moet slim omgaan met de beschikbare items en interacties om zijn vrijheid te herwinnen.
+- De **moeder** is in het verhaal om het verhaal af te maken en een leuke draai te geven. Zij levert geen items op of vereist geen puzzel of iets dergelijks.
 

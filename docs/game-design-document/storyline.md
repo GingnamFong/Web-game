@@ -9,7 +9,7 @@ title: Storyline
 
 *Je hebt de hele nacht gefeest. Iets teveel gedronken. Maar het was het waard. Tijd om terug te gaan naar het hotel.*
 
-*Onderweg naar het hotel voel je je niet goed. Je wordt duizelig. De grond lijkt te bewegen.*
+*Onderweg naar je huis voel je je niet goed. Je wordt duizelig. De grond lijkt te bewegen.*
 
 *Dan… niets meer.*
 
@@ -19,113 +19,105 @@ title: Storyline
 
 ## 🔹 Wakker in het onbekende
 
-[Speler]
+**[Speler]**
 "Mijn hoofd.. Wat is er gebeurd? Ik was... aan het feesten, toch? Ja... drank, muziek.."
 
 "Wacht... iets klopt niet. Ik was onderweg naar het hotel. Maar toen..?"
 
 *Langzaam raak je bewust van je locatie. Je opent je ogen en kijkt om je heen. Saaie metalen muren, witte lampen. Op een bureau voor je liggen verspreide documenten en papieren.*
 
-[Speler]
+**[Speler]**
 "Wat... dit is mijn hotel niet? Waar ben ik?"
 
-*De speler probeert op te staan. Alles voelt nog duizelig aan. Dit is geen hotel, of een ziekenhuis... is dit een laboratorium?*
+*De speler probeert op te staan. Alles voelt nog duizelig aan. Dit is geen kamer, of een ziekenhuis... is dit een laboratorium?*
 
-[Speler]
+**[Speler]**
 "Ik vertrouw hier helemaal niks van. Ik moet hier weg. Maar hoe...?"
 
 *De speler zoekt rond en vindt een **bureau met documenten**. Je zoekt rond en vindt een papiertje met een pincode.*
 
-[Speler]
+**[Speler]**
 "Een pincode? Wat moet ik hiermee..? Misschien voor die deur daar.."
 
 *De speler loopt naar de deur en voert de code in.*
 
 ➡️ *Pieppiep. Klik. De deur opent*
 
-[Speler]
+**[Speler]**
 "Dat was makkelijker dan verwacht."
 
 --- 
 
 ## 🔹 De onderzoeksruimte
 
-*Je loopt een onderzoeksruimte binnen. Je ziet een vrouw. Je besluit om haar aan te spreken*
+*Je loopt een onderzoeksruimte binnen. Je ziet een persoon. Je besluit om haar aan te spreken*
 
-[Speler]
+**[Speler]**
 "Wie ben jij? Waar ben ik?"
 
-[Labassistente]
-"Ik ben de labassistente. Als je vragen hebt, stel ze gerust aan mij."
+**[Labassistent]**
+"Ik ben de labassistent. Als je vragen hebt, stel ze gerust aan mij."
 
 > *De speler heeft keuzes uit **2 vragen** om te stellen aan de Labassistente. 
 
 - **Optie 1: Vraag om hulp om weg te komen**
-    - **[Speler]**: "Ik moet hier weg zien te komen. Kan je me daarbij helpen?"
-    - **[Labassistente]**: "Dat gaat moeilijk. Bij de uitgang staat een beveiliger en de deur vereist een code."
-    - **[Labassistente]**: "Ik heb een hier een potion waarmee je anderen in slaap kan laten vallen. Misschien dat die je kan helpen?"
+    - ****[Speler]****: "Ik moet hier weg zien te komen. Kan je me daarbij helpen?"
+    - **[Labassistent]**: "Dat gaat moeilijk. Om uberhaupt weg zien te komen moet je langs een beveiliger gaan en de deur is op slot."
+    - **[Labassistent]**: "Ik zou je wel kunnen helpen, maar dan moet je iets terug doen voor mij. Deal?"
 > 
 - **Optie 2: Vraag om informatie**
-    - **[Speler]**: "Waar ben ik eigenlijk? Wat is dit voor plek?"
-    - **[Labassistente]**: "Jij bent in een laboratorium. Je bent nu in mijn onderzoeksruimte. Hier voer ik al mijn experimenten uit."
+    - ****[Speler]****: "Waar ben ik eigenlijk? Wat is dit voor plek?"
+    - **[Labassistent]**: "Jij bent in een laboratorium. Je bent nu in mijn onderzoeksruimte. Hier voer ik al mijn experimenten uit."
 
 > *Bij <u>optie 2</u> krijgt de speler automatisch de vragen van optie 1. Na optie 1 verloopt het verhaal als volgt.*
 
-[Speler]
-"Kunt u mij die potion geven?"
+**[Speler]**
+"Prima, alles om hier weg te komen. Wat voor plan heeft u in gedachten?"
 
-[Labassistente]
-"Nouuu.. vooruit dan. Gebruik hem verstandig.  Dit is de laatste fles"
+**[Labassistente]**
+"Ik ben bezig met het maken van een **slaapdrankje**, alleen mis ik nog enkele ingredienten. Zoek naar **kaneel**, **vanille** en **koffiebonen** en breng ze terug naar mij. Lukt dit je? Dan krijg je van mij de helft van dit drankje."
 
-➡️ Speler ontvangt **potion**
+---
 
-[Speler]
-"En de code van de deur?"
+➡️ Vanaf dit punt moet de speler opzoek gaan naar de ingredienten. Echter kan de speler ook gelijk doorlopen naar de **gang met de bewaker**. Die interactie loopt als volgt;
 
-[Labassistente]
-"Daar zul je zelf achter moeten komen. Zoek de laptop van de professor, misschien vindt je daar wat."
-
-[Speler]
-"Oke, ik ga op zoek. Enorm bedankt!"
-
-➡️ *Speler besluit de ruimte te doorzoeken en vindt een laptop.*  
-
-[Speler]
-"Ja, de laptop. Misschien staat hier iets nuttigs op..."
-
-*Je opent een bestand genaamd **"door-access-codes.txt"**.*  
-
-[Speler]
-"Aha! Hier staan alle codes van de deuren, inclusief die van de uitgang."
-
-➡️ Speler noteert **uitgangscode**
-
-[Speler]
-"Ik heb nu alles voor mijn ontsnapping. Laat ik maar snel gaan."
+**[Bewaker]**
+"Ik heb de hele nacht zitten waken over de uitgang.. wat heb ik zin in een bakje koffie."
 
 --- 
 
-## 🔹 De gang met de bewaker  
+## 🔹 De weg naar de ingredienten
 
+> De ingredienten van het **slaapdrankje** kunnen worden gevonden in de volgende kamers;
 
-*De speler betreedt een lange gang. Aan het einde staat een zwaarbewaakte deur met een groot "EXIT"-bord erboven. Voor de deur staat een brede man in een zwart uniform, gewapend en alert.*
+### Beginkamer
+➡️ In de beginkamer kan **1 ingredient** worden gevonden.
 
-[Bewaker]
-"Halt. Niemand mag hier zonder toestemming langs."
+### Lounge
+➡️ In de lounge kan **1 ingredient** & de **koffiebeker** worden gevonden. 
 
-*Je hebt geen kans in een gevecht. Je besluit om het drankje te gooien op de beveiliger die je hebt gekregen van de Labassistente*
+### Opslagruimte
+➡️ In de opslagruimte kan **1 ingredient** worden gevonden. 
 
-➡️ *Speler kiest de actie **`THROW POTION`**.*  
-
-*De bewaker kijkt verward. Nog geen 2 seconden en poof.. die is in slaap gevallen.*  
-
-[Speler]
-"Dat ging makkelijker dan verwacht."
-
-*Je rent naar het toetsenpaneel en voert de code in die je op de laptop had gevonden.* 
-
-➡️ *Pieppiep. Klik. De deur opent*
-
-"Ja! Hij is open."
+> Als alle 3 de ingredienten zijn gevonden, kan de speler pas terugkeren naar de **onderzoeksruimte** en de interactie aan gaan met de labassistente. Zij vraagt of je alle ingredienten hebt. Heb je ze? Dan creert zij de slaapdrankje. Heb je ze niet? Zoek verder.
 
 --- 
+
+## 🔹 De uitweg
+
+[Flowchart van succesvolle uitweg](https://gitlab.fdmci.hva.nl/propedeuse-hbo-ict/onderwijs/student-projecten/2024-2025/out-b-bim-se/blok-3/hiitooseeroo35/-/raw/main/docs/documentatie/Screenshot_2025-02-14_at_08.53.47.png)
+
+## 🔹 Het einde?
+
+*Na een succesvolle ontsnapping gebeurt er wat vreemds..*
+
+*De speler wordt plotseling wakker gemaakt door zijn moeder.*
+
+**[Moeder]**
+"Lieverd.. wordt wakker. Ontbijt staat klaar"
+
+**[Speler]**
+"Mama? Wat doe jij hier? Waar ben ik?"
+
+**[Moeder]**
+"Wat doe je gek.. je bent gewoon thuis. Doe je snel? Straks wordt het eten koud."
