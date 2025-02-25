@@ -1,6 +1,7 @@
 import { BaseGameService } from "../../game-base/services/BaseGameService";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
+import { BeginRoom } from "../rooms/BeginRoom";
 import { PlayerSession } from "../types";
 
 /**
@@ -15,6 +16,7 @@ export class GameService extends BaseGameService<PlayerSession> {
 
         // Rooms
         this.registerGameObject(StartupRoom);
+        this.registerGameObject(BeginRoom);
     }
 
     /**

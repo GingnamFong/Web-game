@@ -33,7 +33,7 @@ const styles: string = css`
     }
 
     .header img {
-        width: auto;
+        width: 1025px;
         height: 100%;
         image-rendering: pixelated;
     }
@@ -46,11 +46,11 @@ const styles: string = css`
         flex-grow: 1;
         overflow: auto;
         margin-top: 10px;
-        padding: 0 10px;
+        padding: 0px;
     }
 
     .content p {
-        margin: 0 0 10px 0;
+        margin: 0 0 15px 0;
     }
 
     .content p:last-of-type {
