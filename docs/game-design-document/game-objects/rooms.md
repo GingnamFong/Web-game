@@ -48,22 +48,24 @@ In ons spel zullen er **4 kamers** aanwezig zijn waarin je kunt komen.
 
 ```mermaid
 flowchart TD
-    A(Start) --> B["Beginkamer: De gevangene wordt wakker<br>(Item: Code nodig)"]
-    B -->|Zoek aanwijzingen| C["Onderzoeksruimte: Verzamel ingrediënten<br>(Speler leert dat 3 items nodig zijn)"]
+    A(Start) --> B["Beginkamer"]
+    B -->|Zoek code| C["Deur openen met code"]
+    C -->|Ga naar onderzoeksruimte| D["Onderzoeksruimte: Ontmoet Labassistent"]
     
-    %% Terug naar Beginkamer voor eerste ingrediënt
-    C -->|Nu mogelijk: Zoek 1e ingrediënt| B1["Beginkamer: Vind eerste ingrediënt"]
-    B1 -->|Breng ingrediënt terug| C
-
-    %% Zoek de overige ingrediënten
-    C -->|Zoek 1 ingrediënt + koffiebeker| D["Lounge: Vind koffiebeker + 2de ingrediënt"]
-    C -->|Zoek 1 ingrediënt| E["Opslagruimte: Vind laatste ingrediënt"]
-    D -->|Breng ingrediënt terug| C
-    E -->|Breng ingrediënt terug| C
-
-    %% Drankje maken en bewaker passeren
-    C -->|Geef ingrediënten en krijg drankje| F["Gang met bewaker: Gebruik drankje<br>(Doorzoek bewaker voor sleutel)"]
-    F -->|Gebruik sleutel| G["Uitgang: Ontsnapping!<br>(Speler is ontsnapt)"]
-    G --> H(Stop)
-
+    D -->|Zoek ingrediënt #1| E["Beginkamer: Vind eerste ingrediënt"]
+    D -->|Zoek ingrediënt #2| F["Lounge: Vind koffiebeker + tweede ingrediënt"]
+    D -->|Zoek ingrediënt #3| G["Opslagruimte: Vind laatste ingrediënt"]
+    
+    E -->|Breng ingrediënt terug| D
+    F -->|Breng ingrediënt terug| D
+    G -->|Breng ingrediënt terug| D
+    
+    D -->|Geef ingrediënten en krijg slaapdrankje| H["Gang met bewaker"]
+    H -->|Geef gemixte drankje aan bewaker| J["Bewaker slaapt"]
+    
+    J -->|Doorzoek bewaker en vind sleutel| K["Gebruik sleutel op uitgang"]
+    
+    K --> L["Uitgang"]
+    L --> M["Speler wordt wakker in bed thuis"]
+    M --> N(Einde spel)
 ```

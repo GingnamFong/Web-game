@@ -1,9 +1,6 @@
 ---
 title: Storyline
 ---
-# Storyline
-**TODO:** Beschrijf hier in grote lijnen het verhaal van het spel, mag ook achtergrond informatie zijn die men op een manier in het spel te weten gaat komen. Zijn er bijvoorbeeld meerdere eindes mogelijk? Op zijn Engels: [*narrative*](https://en.wikipedia.org/wiki/Narrative_of_video_games).
-
 
 *Harde muziek. Lachende mensen. Mensen zijn aan het drinken. Jij ook.*
 
@@ -50,32 +47,31 @@ title: Storyline
 
 ## 🔹 De onderzoeksruimte
 
-*Je loopt een onderzoeksruimte binnen. Je ziet een persoon. Je besluit om haar aan te spreken*
+*Je loopt een onderzoeksruimte binnen. Je ziet een persoon. Je besluit om hem aan te spreken.*
 
 **[Speler]**
-"Wie ben jij? Waar ben ik?"
+"Hallo, wie bent u en waar ben ik?"
 
 **[Labassistent]**
-"Ik ben de labassistent. Als je vragen hebt, stel ze gerust aan mij."
-
-> *De speler heeft keuzes uit **2 vragen** om te stellen aan de Labassistente. 
-
-- **Optie 1: Vraag om hulp om weg te komen**
-    - ****[Speler]****: "Ik moet hier weg zien te komen. Kan je me daarbij helpen?"
-    - **[Labassistent]**: "Dat gaat moeilijk. Om uberhaupt weg zien te komen moet je langs een beveiliger gaan en de deur is op slot."
-    - **[Labassistent]**: "Ik zou je wel kunnen helpen, maar dan moet je iets terug doen voor mij. Deal?"
-> 
-- **Optie 2: Vraag om informatie**
-    - ****[Speler]****: "Waar ben ik eigenlijk? Wat is dit voor plek?"
-    - **[Labassistent]**: "Jij bent in een laboratorium. Je bent nu in mijn onderzoeksruimte. Hier voer ik al mijn experimenten uit."
-
-> *Bij <u>optie 2</u> krijgt de speler automatisch de vragen van optie 1. Na optie 1 verloopt het verhaal als volgt.*
+"Ik ben de labassistent. Je bent in mijn onderzoeksruimte, hier voer ik al mijn experimenten uit. 
 
 **[Speler]**
-"Prima, alles om hier weg te komen. Wat voor plan heeft u in gedachten?"
+"Oh, leuk.. ik heb uw hulp nodig. Ik moet proberen weg te komen. Kunt u mij daarbij helpen?"
 
-**[Labassistente]**
-"Ik ben bezig met het maken van een **slaapdrankje**, alleen mis ik nog enkele ingredienten. Zoek naar **kaneel**, **vanille** en **koffiebonen** en breng ze terug naar mij. Lukt dit je? Dan krijg je van mij de helft van dit drankje."
+**[Labassistent]**
+"Ik kan je niet helpen om weg te komen."
+
+**[Labassistent]**
+"Je kan mij wel helpen, misschien dat je er wat mee kan. Ik ben op dit moment bezig met een *slaapdrankje*, alleen mis ik nog wat ingredienten."
+
+**[Labassistent]**
+"Als jij die ingredienten voor mij wilt halen, beloof ik je een *slaapdrankje* mee te geven, misschien kan je er wat mee."
+
+**[Speler]**
+"Oke, wat heb je nodig?"
+
+**[Labassistent]**
+"Ingredient #1, Ingredient #2, Ingredient #3. De locaties ervan zijn onbekend. Zoek in dit huis, het lukt je vast wel."
 
 ---
 

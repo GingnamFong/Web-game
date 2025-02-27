@@ -24,23 +24,23 @@ In het spel zijn er **6 items** die de speler moet vinden en gebruiken om te ont
   - **`MIX POTION`** *(Unieke actie)*: Kan worden gebruikt om het slaapdrankje te mixen met een ander soort drankje.
   - **Effecten:** De potion zal de bewaker laten slapen.
 
-### 🔹 3.  Koffiebonen (ingredient #1)
+### 🔹 3. ingredient #1
 - **Locatie:**  Lounge
-- **Beschrijving:** Gemalen koffiebonen te vinden in de kasten van de lounge.
+- **Beschrijving:** Beschrijving van ingredient 1.
 - **Interacties:**  
   - **`EXAMINE`**: Geeft informatie over het object
   - **`TAKE`** *(Unieke actie)*: Stopt het object in de inventory van de speler.
 
-### 🔹 4. kaneel (ingredient #2)
+### 🔹 4. ingredient #2
 - **Locatie:** Opslagruimte
-- **Beschrijving:** Een zakje kaneel dat te vinden is in een la
+- **Beschrijving:** Beschrijving van ingredient 2.
 - **Interacties:**  
   - **`EXAMINE`**: Geeft informatie over het object
   - **`TAKE`** *(Unieke actie)*: Stopt het object in de inventory van de speler.
 
-### 🔹 5. Vanille (ingredient #3)
+### 🔹 5. Ingredient #3
 - **Locatie:** Opslagruimte
-- **Beschrijving:** Een zakje vanille dat te vinden is in een la
+- **Beschrijving:** Beschrijving van ingredient 3.
 - **Interacties:**  
   - **`EXAMINE`**: Geeft informatie over het object
   - **`TAKE`** *(Unieke actie)*: Stopt het object in de inventory van de speler.

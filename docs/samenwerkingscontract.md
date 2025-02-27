@@ -1,9 +1,6 @@
 ---
 title: Samenwerkingscontract
 ---
-# Samenwerkingscontract
-**TODO:** Werk op deze pagina het samenwerkingscontract van het team uit.
-Samenwerkingscontract
  
 # Samenwerkingscontract
  
@@ -40,7 +37,7 @@ Alle must-have functionaliteit issues afhebben.
 - **Stand-ups:**
 - **Weekplanning:**
   - Wanneer is iedereen gezamenlijk aan het werk?
-  1. Op dinsdagen, woensdagen en vrijdagen.
+  1. Op dinsdagen, woensdagen en vrijdagen. 
 - **Communicatiekanalen:**
   - We communiceren via Teams & WhatsApp
 - **Procesverantwoordelijkheden:**
@@ -102,4 +99,4 @@ Leerdoelen van ieder van de teamleden. Leerdoelen moeten van waarde zijn voor he
 |-------------|--------------|
 | Teamlid 1   | Ramy         |
 | Teamlid 2   | Kenzo        |
-| Teamlid 3   | Ging Nam       |
+| Teamlid 3   | Ging Nam     |

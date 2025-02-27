@@ -2,8 +2,9 @@
 title: Gameplay
 ---
 # Gameplay
-**TODO:** Beschrijf hier in grote lijnen de werking van het spel. De standaard *LucaStars Game Engine&trade;* stelt je in staat een hybride van *text-based adventures* en *point-and-click* te ontwikkelen, maar met wat aanpassingen kun je meerdere kanten op. Gaat er een gevecht systeem komen waar spelers op hun *HP* moeten letten, of wellicht wel een *skill tree*? Beschrijf hier dus alles wat aan logica ontwikkeld moet worden en/of moet worden toegevoegd als een [*Web Component*](https://knowledgebase.hbo-ict-hva.nl/3_onderwijs/se/opdracht3/4_terminology.md).
 
 Ons spel is een text-based-adventure game. De algemene bediening van het spel gebeurt op het scherm zelf. De knoppen die de speler kan gebruiken in het spel zijn per kamer anders. De speler kan verschillende kamers betreden, maar sommige kamers vereisen een code om binnen te komen. De speler is dan verplicht om op zoek te gaan naar een item. 
+
+Ons spel kan niet worden voltooid zonder de juiste items te hebben bemachtigd. Zo vraagt ons spel dat de speler een **slaapdrankje** in bezit moet hebben en **koffie**. Dit moet gemixt worden en dan is de interactie met de bewaker succesvol. Mocht de speler alleen **koffie** hebben en de bewaker benaderen, dan is de interactie tussen de speler en de bewaker **niet succesvol**, waarna de bewaker de koffie opdrinkt en de speler opnieuw hieraan moet komen. 
 
 Het einddoel van de speler is om proberen te ontsnappen van de laboratorium. 
