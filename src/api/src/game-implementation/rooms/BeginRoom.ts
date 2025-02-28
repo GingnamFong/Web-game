@@ -3,32 +3,19 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Room } from "../../game-base/gameObjects/Room";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Action } from "../../game-base/actions/Action";
-import { DoorCodeItem } from "../items/RoomItem";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { UseCodeAction } from "../actions/UseCodeAction";
 import { DoorItem } from "../items/DoorItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
+import { BeginRoomItem } from "../items/BeginRoomItem";
 
 export class BeginRoom extends Room implements Simple {
     public static readonly Alias: string = "beginRoom";
 
     public constructor() {
         super(BeginRoom.Alias);
-    }
-
-    public simple(alias: string): ActionResult | undefined {
-        if (alias === "north") {
-            const room: Room = new ResearchRoom();
-
-            gameService.getPlayerSession().currentRoom = room.alias;
-
-            return room.examine();
-        }
-        else {
-            return undefined;
-        }
     }
 
     public name(): string {
@@ -41,7 +28,7 @@ export class BeginRoom extends Room implements Simple {
 
     public objects(): GameObject[] {
         return [
-            new DoorCodeItem(),
+            new BeginRoomItem(),
             new DoorItem(),
         ];
     }
@@ -68,11 +55,29 @@ export class BeginRoom extends Room implements Simple {
     }
 
     public examine(): ActionResult | undefined {
+        if (gameService.getPlayerSession().BeginKamerClear) {
+            return new TextActionResult([
+                "You went back to the room where you began",
+            ]);
+        }
         return new TextActionResult([
             "You wake up on the ground with no memory of what happened the day ",
             "before, but it seems as though you are trapped in some sort of ",
             "laboratory and there seems to be a door,",
             "perhaps you should check it out.",
         ]);
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "north") {
+            const room: Room = new ResearchRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else {
+            return undefined;
+        }
     }
 }

@@ -10,4 +10,5 @@ export type PlayerSession = {
     inventory: string[];
     foundCode: boolean;
     openedDoor: boolean;
+    BeginKamerClear: boolean;
 };
