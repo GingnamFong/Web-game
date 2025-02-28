@@ -51,8 +51,8 @@ graph LR;
     
     B1 --> C1[Vind ingrediënt #1];
     B2 --> C2[Vind ingrediënt #2];
-    B3 --> C3[Vind ingrediënt #3];
-    B4 --> C4[Vind ingrediënt #4];
+    B3 --> C3[Vind ingrediënt #2];
+    B4 --> C4[Vind ingrediënt #3];
     
     C1 --> D1[Breng naar assistent];
     C2 --> D2[Vindt ingredient #3];

@@ -2,7 +2,7 @@
 title: Rooms
 ---
 # Rooms
-In ons spel zullen er **4 kamers** aanwezig zijn waarin je kunt komen.
+In ons spel zullen er **6 kamers** aanwezig zijn waarin je kunt komen.
 
 ### 🔹 1. De Ontwaakruimte (Beginkamer):
 - **Omschrijving:** Een kamer met een bed, monitoren en een bureau vol met documenten en papieren. 
@@ -45,6 +45,8 @@ In ons spel zullen er **4 kamers** aanwezig zijn waarin je kunt komen.
 - **Omschrijving:**: Een kleine ruimte met een beveiligde deur die leidt naar de buitenwereld. Het is het laatste obstakel voordat de speler zijn vrijheid terugkrijgt.
 - **Beschrijving:** De laatste ruimte in het spel. De speler is nu eindelijk vrij. 
 
+---
+## FLOWCHART - Relaties met kamers
 
 ```mermaid
 flowchart TD
