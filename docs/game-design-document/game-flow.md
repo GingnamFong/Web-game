@@ -17,7 +17,18 @@ Onze puzzels zijn uitgewerkt in een [*Puzzle Dependency Chart*](https://grumpyga
 
 De speler voor het binnentreden van kamer #2 een code nodig. Deze code kan gevonden worden door de bureau te examinen in de beginkamer. Hier kan een plakbriefje worden gevonden met een code van de deur. 
 
+De schets van deze puzzel ziet er als volgt uit.
+
 ![](/docs/documentatie/grafieken/HEIC_to_PNG_Conversion.png)
+
+Uitgewerkt in mermaid krijgen we het  volgende;
+
+```mermaid
+graph LR;
+    A[Beginamer #1] --> B[Onderzoek de beginkamer];
+    B --> C[Vind code voor deur op bureau];
+    C --> D[Open deur];
+```
 
 --- 
 
@@ -25,7 +36,32 @@ De speler voor het binnentreden van kamer #2 een code nodig. Deze code kan gevon
 
 Het tweede puzzel in ons verhaal loopt verder wanneer de speler kamer #2 binnenkomt en een interactie aangaat met de assistent die daar werkt. In het kort vertelt hij dat hij bezig is met een drankje en wilt de speler best een deel van dit drankje geven als hij de assistent kan helpen om op zoek te gaan naar de benodigde ingredienten voor dit drankje. 
 
+De schets van deze puzzel ziet er als volgt uit.
+
 ![](/docs/documentatie/grafieken/HEIC_to_PNG_7471.png)
+
+Uitgewerkt in mermaid krijgen we het  volgende;
+
+```mermaid
+graph LR;
+    A[Ontvang instructies van assistent] --> B1[Zoek in kamer #1];
+    A --> B2[Vind ingredient #1];
+    A --> B3[Zoek in kamer #3];
+    A --> B4[Zoek in kamer #4];
+    
+    B1 --> C1[Vind ingrediënt #1];
+    B2 --> C2[Vind ingrediënt #2];
+    B3 --> C3[Vind ingrediënt #3];
+    B4 --> C4[Vind ingrediënt #4];
+    
+    C1 --> D1[Breng naar assistent];
+    C2 --> D2[Vindt ingredient #3];
+    C3 --> D1;
+    C4 --> D1;
+    
+    D2 --> D1
+    D1 --> E[Ontvang slaapdrankje];
+```
 
 --- 
 
@@ -43,3 +79,17 @@ Bij benadering van de bewaker met optie 1 heeft de speler de bewaker succesvol u
 Bij benadering van de bewaker met optie 2 heeft de speler koffie gegeven aan de bewaker. De bewaker drinkt deze koffie en bedankt de speler voor de koffie. De speler moet dan opnieuw aan koffie zien te komen en proberen uit te vogelen hoe hij zijn uitweg moet vinden.
 
 ![](/docs/documentatie/grafieken/HEIC_to_PNG_Conversion__2_.png)
+
+```mermaid
+%% Flowchart van de derde afbeelding %%
+graph TD;
+    A[Vind beker] --> B[Maak koffie];
+    B -->|1. Mix slaapdrankje in koffie| C[Mix slaapdrankje in koffie];
+    B -->|2. Interactie met bewaker| D[Interactie met bewaker];
+    
+    C --> E[Schakel bewaker uit];
+    E --> G[Uitgang];
+    
+    D --> F[Bewaker drinkt koffie];
+
+```
