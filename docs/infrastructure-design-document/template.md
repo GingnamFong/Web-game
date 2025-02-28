@@ -19,23 +19,29 @@ Om een IT-infrastructuur te ontwerpen, moet je twee belangrijke onderdelen besch
 
 **Stap 1: Beschrijf de organisatorische context**
 
-Voorbeelden van processen in een text-based adventure game:
+De processen van de text-based adventure game:
 
-**Voorbeelden van contextonderdelen in dit project:**
+**contextonderdelen in dit project:**
 
-1.  Opdracht en opdrachtgever
+Opdracht en opdrachtgever
 
-    -   De game wordt ontwikkeld als Proof of Concept voor Game Studio Luca Stars.
+De text-based adventure game wordt ontwikkeld als een Proof of Concept voor een wedstrijd uitgeschreven door Game Studio LucaStars. Het doel is in een tijdsbestek van 8 weken een Proof of Concept oplevert voor een text-based adventure game. Aan het einde van iedere sprint lever je met je team een werkend deelproduct van de game op en presenteer je deze aan de Product Owner (Chuck Le) en de CTO (Marley Elaine) van Game Studio LucaStars.
 
-    -   Stakeholders zoals de Product Owner (P.O.) en CTO bepalen de inhoudelijke en technische eisen.
+Gebruikers en hun rollen
 
-2.  Gebruikers en hun rollen
+-   Spelers:
+    - Beleven interactieve verhalen in de game.
+    - Slaan hun voortgang op en kunnen het spel later hervatten.
+    - Voeren keuzes uit die invloed hebben op het verloop van het verhaal.
 
-    -   Spelers: Gebruiken de game, slaan voortgang op en hervatten het spel.
+-   Ontwikkelteam:
+    - Ontwikkelt de gamefunctionaliteiten, gameplay, interface en verhaallijnen.
+    - Werkt aan de backend en database om opslag.
+    - Zorgt voor debugging en optimalisaties van de game.
 
-    -   Ontwikkelteam: Werkt aan gamefunctionaliteit, backend en database.
-
-    -   Docenten & begeleiders: Begeleiden het ontwikkelproces en beoordelen het eindproduct.
+-   Docenten & Begeleiders:
+    - Begeleiden het ontwikkelproces en geven feedback aan het team.
+    - Beoordelen het eindproduct op basis van technische en inhoudelijke criteria.
 
 Vragen om de context te beschrijven:
 
