@@ -8,4 +8,7 @@ export type PlayerSession = {
     currentRoom: string;
     /** List of game object aliases the player owns */
     inventory: string[];
+    foundCode: boolean;
+    openedDoor: boolean;
+    BeginKamerClear: boolean;
 };
