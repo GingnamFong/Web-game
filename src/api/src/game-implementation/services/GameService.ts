@@ -6,6 +6,7 @@ import { PlayerSession } from "../types";
 import { DoorCodeItem } from "../items/RoomItem";
 import { UseCodeAction } from "../actions/UseCodeAction";
 import { DoorItem } from "../items/DoorItem";
+import { ResearchRoom } from "../rooms/ResearchRoom";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -20,6 +21,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Rooms
         this.registerGameObject(StartupRoom);
         this.registerGameObject(BeginRoom);
+        this.registerGameObject(ResearchRoom);
 
         // Items
         this.registerGameObject(DoorCodeItem);
@@ -36,6 +38,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         return {
             currentRoom: StartupRoom.Alias,
             inventory: [],
+            foundCode: false,
+            openedDoor: false,
         };
     }
 

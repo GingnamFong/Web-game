@@ -7,12 +7,28 @@ import { DoorCodeItem } from "../items/RoomItem";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { UseCodeAction } from "../actions/UseCodeAction";
 import { DoorItem } from "../items/DoorItem";
+import { gameService } from "../../global";
+import { ResearchRoom } from "./ResearchRoom";
+import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 
-export class BeginRoom extends Room {
-    public static readonly Alias: string = "beginroom";
+export class BeginRoom extends Room implements Simple {
+    public static readonly Alias: string = "beginRoom";
 
     public constructor() {
         super(BeginRoom.Alias);
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "north") {
+            const room: Room = new ResearchRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else {
+            return undefined;
+        }
     }
 
     public name(): string {
@@ -31,17 +47,32 @@ export class BeginRoom extends Room {
     }
 
     public actions(): Action[] {
-        return [
-            new ExamineAction(),
-            new UseCodeAction(),
-        ];
+        if (gameService.getPlayerSession().openedDoor) {
+            return [
+                new ExamineAction(),
+                new UseCodeAction(),
+                new SimpleAction("north", "Go North"),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundCode) {
+            return [
+                new ExamineAction(),
+                new UseCodeAction(),
+            ];
+        }
+        else {
+            return [
+                new ExamineAction(),
+            ];
+        }
     }
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
             "You wake up on the ground with no memory of what happened the day ",
             "before, but it seems as though you are trapped in some sort of ",
-            "laboratory and the only path you can go is north.",
+            "laboratory and there seems to be a door,",
+            "perhaps you should check it out.",
         ]);
     }
 }
