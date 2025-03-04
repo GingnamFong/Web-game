@@ -3,11 +3,14 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
+import { TalkAction } from "../../game-base/actions/TalkAction";
+import { ScientistCharacter } from "../characters/ScientistCharacter";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { ResearchRoomItem } from "../items/ResearchRoomItem";
 import { BeginRoom } from "./BeginRoom";
+import { GuardRoom } from "./GuardRoom";
 
 export class ResearchRoom extends Room implements Simple {
     public static readonly Alias: string = "researchRoom";
@@ -21,19 +24,29 @@ export class ResearchRoom extends Room implements Simple {
     }
 
     public images(): string[] {
-        return ["ResearchRoom"];
+        if (gameService.getPlayerSession().talkingToScientist) {
+            return ["ResearchRoomTalk"];
+        }
+        else {
+            return ["ResearchRoom"];
+        }
     }
 
     public actions(): SyncOrAsync<Action[]> {
         return [
             new ExamineAction(),
             new SimpleAction("south", "Go South"),
+            new SimpleAction("west", "Go West"),
+            new SimpleAction("east", "Go East"),
+            new SimpleAction("north", "Go North"),
+            new TalkAction(),
         ];
     }
 
     public objects(): GameObject[] {
         return [
             new ResearchRoomItem(),
+            new ScientistCharacter(),
         ];
     }
 
@@ -47,6 +60,27 @@ export class ResearchRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "south") {
             const room: Room = new BeginRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else if (alias === "west") {
+            const room: Room = new BeginRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else if (alias === "east") {
+            const room: Room = new BeginRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else if (alias === "north") {
+            const room: Room = new GuardRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 
