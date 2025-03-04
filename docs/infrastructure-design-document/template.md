@@ -99,9 +99,9 @@ Bij het ontwerpen van de infrastructuur moet je de vereisten, standaarden, en ri
 
 -   Minstens 100 gelijktijdige spelers kunnen de game spelen.
 
--   Gebruikers kunnen als de P.O. dit wil voortgang opslaan en hervatten op verschillende apparaten.
+-   Gebruikers kunnen voortgang opslaan en hervatten op ander moment.
 
--   De game is toegankelijk via een webbrowser met een centrale database, of wellicht ook via een app.
+-   De game is toegankelijk via een webbrowser met een lokale database.
 
 ### Technische vereisten
 
@@ -256,3 +256,4 @@ Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beve
 5.  Controle en afronding
 
 Dit hoofdstuk richt zich op een efficiënte en veilige uitrol van de applicatie. Door de stappen systematisch te volgen, zorg je voor een goed functionerende infrastructuur. **Tip:** Raadpleeg de HBO-ICT Knowledgebase voor voorbeelden van configuratie en deployment-methoden.
+
