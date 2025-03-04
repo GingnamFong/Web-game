@@ -46,16 +46,26 @@ Gebruikers en hun rollen
 Vragen om de context te beschrijven:
 
 -   Wie zijn de gebruikers van de infrastructuur?
+    - De spelers die de game spelen
+    - Developers die de game ontwerpen en uitwerken
 
 -   Welke acties voeren zij uit? Hoe vaak?
+    - Spelers spelen de game op regelmatige basis en kunnen voortgang opslaan
+    - Developers werken continu aan verbeteringen en updates.
 
 -   Welke bedrijfsdoelen ondersteunt de infrastructuur?
+    - Gebruikerservaring optimaliseren door stabiele en responsieve gameplay
+    - Gegevensbeheer die veilig en betrouwbaar zijn
 
 -   Welke interacties vinden plaats tussen gebruikers en de infrastructuur?
+    - De spelers interacteren met de game via gebruikersinterface.
 
 -   Hoe worden gegevens verwerkt, opgeslagen en beveiligd binnen de infrastructuur?
+    - Spelvoortgang word opgeslagen in localstorage.
+    - gebruikersgegevens in een database op HBO-ICT.Cloud.
 
 -   Welke eisen of verwachtingen stellen stakeholders aan de infrastructuur?
+    - Een stabiele en foutloze ervaring aan de spelers.
 
 ## Technische Context
 
