@@ -156,7 +156,7 @@ Vul hieronder de specifieke gegevens in die voor jouw team van toepassing zijn:
 **Stap 5: Beschrijf de communicatie tussen de systemen**
 
 Maak een sequence diagram voor een van fetch verzoeken van frontend naar backend en terug, waarin de communicatie tussen frontend, backend, en database wordt uitgelegd. Zorg ervoor dat je per communicatielijn duidelijk beschrijft:
-
+[Sequence Diagram](https://lucid.app/lucidchart/6e43b090-6ffb-4f43-adb0-6749e1435189/edit?invitationId=inv_c4e2976c-78b4-4940-a3a0-3b58c9baa7da)
 -   De agents: gebruiker, frontend, backend en database.
 
 -   Welke protocollen worden gebruikt (bijv. HTTP, SQL).
