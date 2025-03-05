@@ -73,19 +73,17 @@ Vragen om de context te beschrijven:
 
 Gebruik de HBO-ICT Knowledgebase om de infrastructuur-concepten beter te begrijpen en concreet te maken. Hier zijn enkele voorbeelden:
 
--   Centrale data-opslag: Een database waarin voortgang, keuzes en spelgegevens worden opgeslagen, zoals MySQL.
+-   Data-opslag: De keuzes en spelgegevens worden opgeslagen in een localstorage.
 
--   API's voor communicatie: Back-end endpoints gebouwd met Express om frontend en database te verbinden.
+-   API's voor communicatie: De API zorgt voor de verbinding tussen frontend en database
 
--   Authenticatie en beveiliging: Mechanismen zoals inloggen, HTTPS, en encryptie om gegevens veilig te houden.
+-   Frontend-componenten: Gebruik van Web Components voor modulaire en herbruikbare UI-elementen.
 
--   Frontend-componenten: Herbruikbare en modulaire elementen met Web Components om de gebruikersinterface te ondersteunen.
-
--   Data-uitwisseling: Gebruik van de Fetch API voor real-time communicatie tussen de frontend en backend.
+-   Data-uitwisseling: Fetch API voor real-time communicatie tussen de frontend en backend.
 
 > De volgende Deployment Diagram geeft inzicht in de verschillende onderdelen van "The Game":
 
-![Deployment diagram the game](./assets/deployment.png)
+[Deployment diagram](https://lucid.app/lucidchart/7fbb9453-dffa-4b3e-84ed-1f03c0fb018f/edit?viewport_loc=-163%2C227%2C1704%2C742%2C0_0&invitationId=inv_d53ec6bf-359e-4377-8440-328af29514b1)
 
 Deze concepten ondersteunen functionele vereisten zoals het opslaan van voortgang, veilige communicatie, en ondersteuning voor meerdere gebruikers. Raadpleeg de HBO-ICT Knowledgebase voor uitgebreide uitleg en praktische voorbeelden.
 
@@ -97,29 +95,27 @@ Bij het ontwerpen van de infrastructuur moet je de vereisten, standaarden, en ri
 
 ### Functionele vereisten
 
--   Minstens 100 gelijktijdige spelers kunnen de game spelen.
+-   Gebruikers kunnen hun voortgang opslaan en later hervatten.
 
--   Gebruikers kunnen voortgang opslaan en hervatten op ander moment.
-
--   De game is toegankelijk via een webbrowser met een lokale database.
+-   De game is toegankelijk via een webbrowser en maakt gebruik van een lokale database voor opslag.
 
 ### Technische vereisten
 
--   De API ondersteunt veilige communicatie via HTTPS.
+-   De API communiceert veilig via HTTPS.
 
--   Data wordt centraal opgeslagen in een database.
-
--   Er is een schaalbare infrastructuur om groeiende spelersaantallen aan te kunnen.
+-   Alle gegevens worden opgeslagen in een lokale database.
 
 ### Standaarden en richtlijnen
 
 -   Volg industriepraktijken zoals OWASP-beveiligingsrichtlijnen voor veilige API's.
 
--   Gebruik coding standards voor TypeScript en Node.js, zoals de ESLint-configuratie in de HBO-ICT Knowledgebase.
+-  Hanteer coding standards voor TypeScript en Node.js.
 
 ### Wetten en regelgeving
 
--   Voldoe aan privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
+-   Voldoet aan privacywetten zoals de AVG (GDPR) bij het opslaan van gebruikersdata.
+
+-   Voldoet aan autersrecht van het gebruiken van plaatje
 
 Tip: Controleer of alle vereisten testbaar zijn. Testbaarheid helpt je later in het project om succes te meten en eventuele aanpassingen te maken. Raadpleeg de HBO-ICT Knowledgebase voor meer details over standaarden en richtlijnen.
 
@@ -135,37 +131,29 @@ De infrastructuur voor dit project wordt volledig gehost op de HBO-ICT.Cloud, be
 
 1.  Frontend: Een statisch gehoste webapplicatie.
 
-2.  Backend: Een API-server, draaiend op Express.js.
-
-3.  Database: Een MySQL-server, die door het team wordt ingericht.
+2.  Backend: Een API-server, draaiend op Index.js.
 
 Teamgegevens
 
 Vul hieronder de specifieke gegevens in die voor jouw team van toepassing zijn:
 
--   Frontend URL: \<URL van team\>
+-   Frontend URL: \<http://localhost:3000/>
 
--   Backend URL: \<URL van API-server\>
-
--   MySQL-server: \<Serveradres\>
-
--   Poorten: Controleer en documenteer welke poorten door je team worden gebruikt voor database- en API-communicatie.
+-   Backend URL: \<http://localhost:3001>
 
 ## Communicatie en sequence diagram
 
 **Stap 5: Beschrijf de communicatie tussen de systemen**
 
-Maak een sequence diagram voor een van fetch verzoeken van frontend naar backend en terug, waarin de communicatie tussen frontend, backend, en database wordt uitgelegd. Zorg ervoor dat je per communicatielijn duidelijk beschrijft:
+Maak een sequence diagram voor een van fetch verzoeken van frontend naar backend en terug, waarin de communicatie tussen frontend en backend wordt uitgelegd. Zorg ervoor dat je per communicatielijn duidelijk beschrijft:
 [Sequence Diagram](https://lucid.app/lucidchart/6e43b090-6ffb-4f43-adb0-6749e1435189/edit?invitationId=inv_c4e2976c-78b4-4940-a3a0-3b58c9baa7da)
--   De agents: gebruiker, frontend, backend en database.
+-   De agents: gebruiker, frontend en backend.
 
--   Welke protocollen worden gebruikt (bijv. HTTP, SQL).
+-   De protocollen die gebruikt wordt is HTTP
 
 -   Wat de inhoud van de berichten is:
 
-    -   HTTP-requests: Methode, headers, adres, eventuele body-inhoud.
-
-    -   SQL-queries: Globaal beschrijven welke data wordt opgevraagd of opgeslagen.
+    -   HTTP-requests: Post
 
 Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten om het diagram aan te vullen met gedetailleerde informatie.
 
@@ -173,7 +161,7 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 **Stap 6: Omschrijf hoe de systemen veilig ingericht kunnen worden**
 
-De Express.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren, zoals:
+De Index.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren, zoals:
 
 -   HTTPS: Je hoeft HTTPS niet zelf te configureren, omdat dit al standaard is geregeld binnen de HBO-ICT.Cloud. Alle communicatie via de cloudomgeving verloopt automatisch versleuteld.Inputvalidatie: Bescherm tegen injectie-aanvallen door gebruikersinput te valideren.
 
@@ -190,7 +178,7 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
 ## Deployen op de HBO-ICT.Cloud
 
 **Stap 7: Omschrijf hoe je het project uitrolt op de HBO-ICT.Cloud en welke methode je gebruikt:**
-
+<!--
 1.  CI/CD-pipeline\
     Als je een CI/CD-pipeline gebruikt:
 
@@ -201,8 +189,8 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
         -   Deployen naar de HBO-ICT.Cloud.
 
     -   Vermeld configuraties, zoals een .gitlab-ci.yml-bestand of andere pipelines.
-
-2.  Handmatige deployment (FTP)\
+-->
+1.  Handmatige deployment (FTP)\
     Als je handmatig deployt:
 
     -   Frontend: Bouw de frontend (bijvoorbeeld met npm run build) en upload de bestanden naar de cloud.
@@ -210,7 +198,6 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
     -   Backend: Upload de backend-code naar de HBO-ICT.Cloud en configureer deze met de benodigde .env-variabelen.
 
     -   Controleer de verbindingen: Zorg ervoor dat de frontend, backend, en database correct samenwerken.
-
 ## Beveiligingsmaatregelen
 
 **Stap 8: Omschrijf welke maatregelen je implementeert**
@@ -226,7 +213,7 @@ Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beve
 ## Database-inrichting
 
 **Stap 9: Omschrijf welke gegevens je opslaat in de database en waarom, met aandacht voor "privacy by design":**
-
+<!--
 -   Data per tabel:
 
     -   Gegevens: Welke gegevens sla je op? Voeg een ERD toe.
@@ -240,7 +227,7 @@ Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beve
     -   Gebruik versleuteling (bijv. hashing voor wachtwoorden).
 
     -   Zorg dat gevoelige gegevens niet toegankelijk zijn zonder authenticatie.
-
+-->
 ## Implementatieplan
 
 **Stap 10: Stel een implementatieplan op met duidelijke stappen**
