@@ -8,6 +8,9 @@ import { UseCodeAction } from "../actions/UseCodeAction";
 import { DoorItem } from "../items/DoorItem";
 import { ResearchRoom } from "../rooms/ResearchRoom";
 import { ResearchRoomItem } from "../items/ResearchRoomItem";
+import { ScientistCharacter } from "../characters/ScientistCharacter";
+import { GuardRoom } from "../rooms/GuardRoom";
+import { GuardRoomItem } from "../items/GuardRoomItem";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -23,11 +26,16 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(StartupRoom);
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
+        this.registerGameObject(GuardRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
         this.registerGameObject(DoorItem);
         this.registerGameObject(ResearchRoomItem);
+        this.registerGameObject(GuardRoomItem);
+
+        // Characters
+        this.registerGameObject(ScientistCharacter);
 
         // Actions
         this.registerAction(UseCodeAction);
@@ -43,6 +51,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             foundCode: false,
             openedDoor: false,
             BeginKamerClear: false,
+            talkingToScientist: false,
         };
     }
 
