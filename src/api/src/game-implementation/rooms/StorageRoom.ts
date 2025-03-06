@@ -3,14 +3,13 @@ import { Room } from "../../game-base/gameObjects/Room";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
-import { SimpleAction } from "../../game-base/actions/SimpleAction";
+import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StorageRoomItem } from "../items/StorageRoomItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 
-
-export class StorageRoom extends Room {
+export class StorageRoom extends Room implements Simple {
     public static readonly Alias: string = "StorageRoom";
 
     public constructor() {
