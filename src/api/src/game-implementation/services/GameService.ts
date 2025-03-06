@@ -11,6 +11,8 @@ import { ResearchRoomItem } from "../items/ResearchRoomItem";
 import { ScientistCharacter } from "../characters/ScientistCharacter";
 import { GuardRoom } from "../rooms/GuardRoom";
 import { GuardRoomItem } from "../items/GuardRoomItem";
+import { StorageRoom } from "../rooms/StorageRoom";
+import { StorageRoomItem } from "../items/StorageRoomItem";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -27,12 +29,14 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
         this.registerGameObject(GuardRoom);
+        this.registerGameObject(StorageRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
         this.registerGameObject(DoorItem);
         this.registerGameObject(ResearchRoomItem);
         this.registerGameObject(GuardRoomItem);
+        this.registerGameObject(StorageRoomItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
