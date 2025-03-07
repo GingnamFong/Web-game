@@ -20,21 +20,21 @@ In het spel zijn er **6 items** die de speler moet vinden en gebruiken om te ont
   - **`MIX POTION`** *(Unieke actie)*: Kan worden gebruikt om het slaapdrankje te mixen met een ander soort drankje.
   - **Effecten:** De potion zal de bewaker laten slapen.
 
-### 🔹 3. ingredient #1
+### 🔹 3. Lavendel (Beginkamer)
 - **Locatie:**  Lounge
 - **Beschrijving:** Beschrijving van ingredient 1.
 - **Interacties:**  
   - **`EXAMINE`**: Geeft informatie over het object
   - **`TAKE`** *(Unieke actie)*: Stopt het object in de inventory van de speler.
 
-### 🔹 4. ingredient #2
+### 🔹 4. Melk (Lounge)
 - **Locatie:** Opslagruimte
 - **Beschrijving:** Beschrijving van ingredient 2.
 - **Interacties:**  
   - **`EXAMINE`**: Geeft informatie over het object
   - **`TAKE`** *(Unieke actie)*: Stopt het object in de inventory van de speler.
 
-### 🔹 5. Ingredient #3
+### 🔹 5. 25g Doxylamin hydrogensuccinat (Onderzoeksruimte)
 - **Locatie:** Opslagruimte
 - **Beschrijving:** Beschrijving van ingredient 3.
 - **Interacties:**  

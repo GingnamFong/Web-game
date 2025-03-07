@@ -53,17 +53,35 @@ const styles: string = css`
         margin: 0 0 15px 0;
     }
 
+    // Highlight voor dialogen van de GAME
+    span.hightlight {
+        color: #f3a765;
+        padding: 1px 5px;
+    }
+
+    span.player {
+        color: #FAD001;
+    }
+
+    span.scientist {
+        color: #01DCFE;
+    }
+
+    span.text {
+        font-family: "VT323", monospace;
+    }
+
     .content p:last-of-type {
         margin: 0;
     }
 
     .footer {
         border-radius: 10px 10px 0 0;
-        background-color: #52478b;
-        border: 1px solid #332c57;
+        background-color: #FF7A38;
+        border: 2px solid #9f532d;
         margin-top: 10px;
         display: flex;
-        height: 105px;
+        min-height: 105px;
     }
 
     .footer .buttons {
@@ -74,8 +92,8 @@ const styles: string = css`
     }
 
     .footer .button {
-        background-color: #7f6ed7;
-        border: 1px solid #332c57;
+        background-color: #ca8e70;
+        border: 2px solid #795543;
         padding: 5px 10px;
         margin: 0 0 10px 10px;
         text-transform: uppercase;
@@ -86,8 +104,9 @@ const styles: string = css`
 
     .footer .button.active,
     .footer .button:hover {
-        background-color: #332c57;
+        background-color: #6f584c;
     }
+
 `;
 
 /**
