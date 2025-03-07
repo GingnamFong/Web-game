@@ -1,3 +1,4 @@
+```mermaid
 graph TD;
     A[Speler] -->|Kamer binnenkomen| B(Kamer binnenkomen);
     B -->|<<extends>>| C(Item bekijken (examine));
@@ -15,3 +16,4 @@ graph TD;
     style F fill:#4169E1,stroke:#FF6347
     style H fill:#4169E1,stroke:#FF6347
     style I fill:#4169E1,stroke:#FF6347
+```
