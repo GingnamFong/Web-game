@@ -10,6 +10,8 @@ import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { BeginRoomItem } from "../items/BeginRoomItem";
+import { TakeAction } from "../actions/TakeAction";
+import { PlantItem } from "../items/PlantItem";
 
 export class BeginRoom extends Room implements Simple {
     public static readonly Alias: string = "beginRoom";
@@ -27,14 +29,31 @@ export class BeginRoom extends Room implements Simple {
     }
 
     public objects(): GameObject[] {
-        return [
-            new BeginRoomItem(),
-            new DoorItem(),
-        ];
+        if (gameService.getPlayerSession().foundPlant) {
+            return [
+                new PlantItem(),
+                new BeginRoomItem(),
+                new DoorItem(),
+            ];
+        }
+        else {
+            return [
+                new BeginRoomItem(),
+                new DoorItem(),
+            ];
+        }
     }
 
     public actions(): Action[] {
-        if (gameService.getPlayerSession().openedDoor) {
+        if (gameService.getPlayerSession().foundPlant) {
+            return [
+                new ExamineAction(),
+                new UseCodeAction(),
+                new TakeAction(),
+                new SimpleAction("north", "Go North"),
+            ];
+        }
+        else if (gameService.getPlayerSession().openedDoor) {
             return [
                 new ExamineAction(),
                 new UseCodeAction(),
@@ -61,10 +80,7 @@ export class BeginRoom extends Room implements Simple {
             ]);
         }
         return new TextActionResult([
-            "You wake up on the ground with no memory of what happened the day ",
-            "before, but it seems as though you are trapped in some sort of ",
-            "laboratory and there seems to be a door,",
-            "perhaps you should check it out.",
+            "You wake up on the ground with no memory of what happened the day before, but it seems as though you are trapped in some sort of laboratory and there seems to be a door, perhaps you should check it out.",
         ]);
     }
 

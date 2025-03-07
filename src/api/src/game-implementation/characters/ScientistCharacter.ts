@@ -27,13 +27,13 @@ export class ScientistCharacter extends Character implements Examine {
                     "Scientist: I'm a scientist! If you need anything just ask me.",
                 ],
                 [
-                    new TalkChoice(3, "Can you help me escape?"),
+                    new TalkChoice(3, "What is this place?"),
                     new TalkChoice(4, "Can you help me escape?"),
-                    new TalkChoice(5, "I'm leaving"),
+                    new TalkChoice(2, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 2 || choiceId === 5 || choiceId === 7 || choiceId === 9 || choiceId === 11 || choiceId === 13 || choiceId === 17) {
+        else if (choiceId === 2) {
             gameService.getPlayerSession().talkingToScientist = false;
             return new TextActionResult(
                 [
@@ -43,7 +43,6 @@ export class ScientistCharacter extends Character implements Examine {
             );
         }
         else if (choiceId === 3) {
-            gameService.getPlayerSession().talkingToScientist = false;
             return new TalkActionResult(
                 this,
                 [
@@ -51,13 +50,12 @@ export class ScientistCharacter extends Character implements Examine {
                     "Scientist: You are in a laboratory. This is the research room where I do all of my experiments",
                 ],
                 [
-                    new TalkChoice(6, "Can you help me escape?"),
-                    new TalkChoice(7, "I'm leaving"),
+                    new TalkChoice(4, "Can you help me escape?"),
+                    new TalkChoice(2, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 4 || choiceId === 6) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 4) {
             return new TalkActionResult(
                 this,
                 [
@@ -65,13 +63,12 @@ export class ScientistCharacter extends Character implements Examine {
                     "Scientist: Well, that's tricky because there's a guard protecting the exit, and the door is locked with a key that only the guard has.",
                 ],
                 [
-                    new TalkChoice(8, "Is there any way you could help me?"),
-                    new TalkChoice(9, "I'm leaving"),
+                    new TalkChoice(5, "Is there any way you could help me?"),
+                    new TalkChoice(2, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 8) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 5) {
             return new TalkActionResult(
                 this,
                 [
@@ -79,13 +76,12 @@ export class ScientistCharacter extends Character implements Examine {
                     "Scientist: Hmm... perhaps there is one thing i can do.",
                 ],
                 [
-                    new TalkChoice(10, "And that's?"),
-                    new TalkChoice(11, "I'm leaving"),
+                    new TalkChoice(6, "And that's?"),
+                    new TalkChoice(2, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 10) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 6) {
             return new TalkActionResult(
                 this,
                 [
@@ -93,87 +89,112 @@ export class ScientistCharacter extends Character implements Examine {
                     "Scientist: I currently busy making a sleep potion. If you help me find the ingredients, maybe i can give you a sample.",
                 ],
                 [
-                    new TalkChoice(12, "What do you need?"),
-                    new TalkChoice(13, "I'm leaving"),
+                    new TalkChoice(7, "What do you need?"),
+                    new TalkChoice(2, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 12) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 7) {
+            gameService.getPlayerSession().knowsAboutIngredients = true;
             return new TalkActionResult(
                 this,
                 [
                     "You: What do you need for the potion?",
-                    "Scientist: I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't know where.",
+                    "Scientist: I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't exactly know where.",
                 ],
                 [
-                    new TalkChoice(14, "Where can I find the first ingredient?"),
-                    new TalkChoice(15, "Where can I find the second ingredient?"),
-                    new TalkChoice(16, "Where can I find the third ingredient?"),
-                    new TalkChoice(17, "I'm leaving"),
+                    new TalkChoice(8, "What is the first ingredient?"),
+                    new TalkChoice(9, "What is the second ingredient?"),
+                    new TalkChoice(10, "What is the third ingredient?"),
+                    new TalkChoice(11, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 14) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 8) {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What do you need for the potion?",
-                    "Scientist: I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't know where.",
+                    "You: What is the first ingredient?",
+                    "Scientist: I need some sort of plant, so i can grind it into a powder for the potion.",
                 ],
                 [
-                    new TalkChoice(14, "Where can I find the first ingredient?"),
-                    new TalkChoice(15, "Where can I find the second ingredient?"),
-                    new TalkChoice(16, "Where can I find the third ingredient?"),
-                    new TalkChoice(17, "I'm leaving"),
+                    new TalkChoice(8, "What is the first ingredient?"),
+                    new TalkChoice(9, "What is the second ingredient?"),
+                    new TalkChoice(10, "What is the third ingredient?"),
+                    new TalkChoice(11, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 15) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 9) {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What do you need for the potion?",
-                    "Scientist: I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't know where.",
+                    "You: What is the second ingredient?",
+                    "Scientist: I need some thick fluid that can help raise the pH value of the potion and calm the acids from becoming a very unstable potion",
                 ],
                 [
-                    new TalkChoice(14, "Where can I find the first ingredient?"),
-                    new TalkChoice(15, "Where can I find the second ingredient?"),
-                    new TalkChoice(16, "Where can I find the third ingredient?"),
-                    new TalkChoice(17, "I'm leaving"),
+                    new TalkChoice(8, "What is the first ingredient?"),
+                    new TalkChoice(9, "What is the second ingredient?"),
+                    new TalkChoice(10, "What is the third ingredient?"),
+                    new TalkChoice(11, "I'm leaving"),
                 ]
             );
         }
-        else if (choiceId === 16) {
-            gameService.getPlayerSession().talkingToScientist = false;
+        else if (choiceId === 10) {
+            gameService.getPlayerSession().knowsAboutIngredients = true;
             return new TalkActionResult(
                 this,
                 [
-                    "You: What do you need for the potion?",
-                    "Scientist: I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't know where.",
+                    "You: What is the third ingredient?",
+                    "Scientist: I need a chemical that can block specific brain receptors to ensure the potion is effective.",
                 ],
                 [
-                    new TalkChoice(14, "Where can I find the first ingredient?"),
-                    new TalkChoice(15, "Where can I find the second ingredient?"),
-                    new TalkChoice(16, "Where can I find the third ingredient?"),
-                    new TalkChoice(17, "I'm leaving"),
+                    new TalkChoice(8, "What is the first ingredient?"),
+                    new TalkChoice(9, "What is the second ingredient?"),
+                    new TalkChoice(10, "What is the third ingredient?"),
+                    new TalkChoice(11, "I'm leaving"),
                 ]
             );
         }
-        return new TalkActionResult(
-            this,
-            [
-                "You tried talking to the scientist",
-                "You: Hello.",
-                "Scientist: Hi.",
-            ],
-            [
-                new TalkChoice(1, "Who are you?"),
-                new TalkChoice(2, "I'm leaving"),
-            ]
-        );
+        else if (choiceId === 11) {
+            gameService.getPlayerSession().talkingToScientist = false;
+            return new TextActionResult(
+                [
+                    "You: Ok, I will be right back with those ingredients.",
+                    "Scientist: Okay, see you soon.",
+                ]
+            );
+        }
+        else if (gameService.getPlayerSession().knowsAboutIngredients) {
+            gameService.getPlayerSession().talkingToScientist = true;
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Hello. I'm back.",
+                    "Scientist: Did you find any new ingredients?",
+                ],
+                [
+                    new TalkChoice(8, "What is the first ingredient?"),
+                    new TalkChoice(9, "What is the second ingredient?"),
+                    new TalkChoice(10, "What is the third ingredient?"),
+                    new TalkChoice(11, "I'm leaving"),
+                ]
+            );
+        }
+        else {
+            return new TalkActionResult(
+                this,
+                [
+                    "You tried talking to the scientist",
+                    "You: Hello.",
+                    "Scientist: Hi.",
+                ],
+                [
+                    new TalkChoice(1, "Who are you?"),
+                    new TalkChoice(2, "I'm leaving"),
+                ]
+            );
+        }
     }
 
     public images(): string[] {
