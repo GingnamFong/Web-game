@@ -107,7 +107,7 @@ Bij het ontwerpen van de infrastructuur moet je de vereisten, standaarden, en ri
 
 ### Standaarden en richtlijnen
 
--   Volg industriepraktijken zoals OWASP-beveiligingsrichtlijnen voor veilige API's.
+-  Hanteer standards van de DOD
 
 -  Hanteer coding standards voor TypeScript en Node.js.
 
@@ -163,14 +163,9 @@ Opdracht: Onderzoek de datastroom in jouw applicatie en gebruik deze inzichten o
 
 De Index.js-server biedt mogelijkheden om de infrastructuur veiliger te maken. Onderzoek en beschrijf welke beveiligingen je kunt implementeren, zoals:
 
--   HTTPS: Je hoeft HTTPS niet zelf te configureren, omdat dit al standaard is geregeld binnen de HBO-ICT.Cloud. Alle communicatie via de cloudomgeving verloopt automatisch versleuteld.Inputvalidatie: Bescherm tegen injectie-aanvallen door gebruikersinput te valideren.
+- HTTPS: Alle communicatie binnen de HBO-ICT.Cloud wordt automatisch versleuteld.
 
--   Rate limiting: Beperk het aantal requests per gebruiker om misbruik te voorkomen.
-
--   CORS: Stel specifieke regels in voor welke domeinen toegang hebben tot de API.
-
--   Environment variables: Gebruik .env-bestanden om gevoelige gegevens zoals wachtwoorden en API-keys veilig te beheren.
-
+- Inputvalidatie: Controleer en filter gebruikersinvoer om te voorkomen dat schadelijke code wordt uitgevoerd, zoals bij injectie-aanvallen.
 # Realiseren
 
 In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Cloud, welke beveiligingsmaatregelen je implementeert, en hoe je omgaat met de inrichting van de database.
@@ -198,17 +193,16 @@ In dit hoofdstuk beschrijf je hoe het project live wordt gezet op de HBO-ICT.Clo
     -   Backend: Upload de backend-code naar de HBO-ICT.Cloud en configureer deze met de benodigde .env-variabelen.
 
     -   Controleer de verbindingen: Zorg ervoor dat de frontend, backend, en database correct samenwerken.
+
 ## Beveiligingsmaatregelen
 
 **Stap 8: Omschrijf welke maatregelen je implementeert**
 
-Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend en database, zoals:
+Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beveiligingen nodig voor de backend zoals:
 
--   CORS: Beperk toegang tot de API vanuit specifieke domeinen om ongeautoriseerde toegang te voorkomen.
+-   Versleutel data in local storage met een eenvoudige encryptie.
 
--   Rate limiting: Voeg beperkingen toe aan het aantal verzoeken per tijdseenheid om misbruik te voorkomen.
-
--   Environment variables: Gebruik een .env-bestand om gevoelige gegevens zoals databasewachtwoorden en API-sleutels te beheren.
+-   Zoveel mogelijk data private te hebben
 
 ## Database-inrichting
 
@@ -236,11 +230,9 @@ Hoewel HTTPS standaard is geactiveerd op de HBO-ICT.Cloud, zijn aanvullende beve
 
 2.  Frontend uploaden
 
-3.  Database-inrichting
+3.  Beveiliging implementeren
 
-4.  Beveiliging implementeren
-
-5.  Controle en afronding
+4.  Controle en afronding
 
 Dit hoofdstuk richt zich op een efficiënte en veilige uitrol van de applicatie. Door de stappen systematisch te volgen, zorg je voor een goed functionerende infrastructuur. **Tip:** Raadpleeg de HBO-ICT Knowledgebase voor voorbeelden van configuratie en deployment-methoden.
 
