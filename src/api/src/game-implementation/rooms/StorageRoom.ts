@@ -19,40 +19,38 @@ export class StorageRoom extends Room implements Simple {
     public name(): SyncOrAsync<string> {
         return "Storage Room";
     }
-    
+
     public images(): SyncOrAsync<string[]> {
         return ["StorageRoom"];
     }
 
     public examine(): ActionResult | undefined {
-            return new TextActionResult(["You have now entered the Storage Room."]);
-        }
+        return new TextActionResult(["You have now entered the Storage Room."]);
+    }
 
     public objects(): SyncOrAsync<GameObject[]> {
         return [
             new StorageRoomItem(),
         ];
     }
-    
+
     public actions(): SyncOrAsync<Action[]> {
-            return [
-                new ExamineAction(),
-                new SimpleAction("east", "Go East"),
-            ];
-        }
+        return [
+            new ExamineAction(),
+            new SimpleAction("east", "Go East"),
+        ];
+    }
 
     public simple(alias: string): ActionResult | undefined {
-            if (alias === "east") {
-                const room: Room = new ResearchRoom();
-    
-                gameService.getPlayerSession().currentRoom = room.alias;
-    
-                return room.examine();
-            }
-            else {
-                return undefined;
-            }
-        }
+        if (alias === "east") {
+            const room: Room = new ResearchRoom();
 
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else {
+            return undefined;
+        }
+    }
 }
-    
