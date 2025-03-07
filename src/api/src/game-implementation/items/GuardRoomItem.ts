@@ -3,11 +3,11 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { Item } from "../../game-base/gameObjects/Item";
 
-export class DoorCodeItem extends Item implements Examine {
-    public static readonly Alias: string = "room";
+export class GuardRoomItem extends Item implements Examine {
+    public static readonly Alias: string = "guardRoomItem";
 
     public constructor() {
-        super(DoorCodeItem.Alias);
+        super(GuardRoomItem.Alias);
     }
 
     public name(): string {
@@ -15,8 +15,6 @@ export class DoorCodeItem extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult([
-            "You look around the room and you find a table, on the table you find a code", "for something.",
-        ]);
+        return new TextActionResult(["You look around the room and you see a door", "and next to the door seems to be a guard standing there."]);
     }
 }

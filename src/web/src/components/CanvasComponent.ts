@@ -34,7 +34,7 @@ const styles: string = css`
 
     .header img {
         width: 1025px;
-        height: 100%;
+        height: 325px;
         image-rendering: pixelated;
     }
 
@@ -45,7 +45,7 @@ const styles: string = css`
     .content {
         flex-grow: 1;
         overflow: auto;
-        margin-top: 10px;
+        margin-top: 75px;
         padding: 0px;
     }
 

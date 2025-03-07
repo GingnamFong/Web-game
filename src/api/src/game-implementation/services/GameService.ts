@@ -3,9 +3,14 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { BeginRoom } from "../rooms/BeginRoom";
 import { PlayerSession } from "../types";
-import { DoorCodeItem } from "../items/RoomItem";
+import { BeginRoomItem } from "../items/BeginRoomItem";
 import { UseCodeAction } from "../actions/UseCodeAction";
 import { DoorItem } from "../items/DoorItem";
+import { ResearchRoom } from "../rooms/ResearchRoom";
+import { ResearchRoomItem } from "../items/ResearchRoomItem";
+import { ScientistCharacter } from "../characters/ScientistCharacter";
+import { GuardRoom } from "../rooms/GuardRoom";
+import { GuardRoomItem } from "../items/GuardRoomItem";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -20,10 +25,17 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Rooms
         this.registerGameObject(StartupRoom);
         this.registerGameObject(BeginRoom);
+        this.registerGameObject(ResearchRoom);
+        this.registerGameObject(GuardRoom);
 
         // Items
-        this.registerGameObject(DoorCodeItem);
+        this.registerGameObject(BeginRoomItem);
         this.registerGameObject(DoorItem);
+        this.registerGameObject(ResearchRoomItem);
+        this.registerGameObject(GuardRoomItem);
+
+        // Characters
+        this.registerGameObject(ScientistCharacter);
 
         // Actions
         this.registerAction(UseCodeAction);
@@ -36,6 +48,10 @@ export class GameService extends BaseGameService<PlayerSession> {
         return {
             currentRoom: StartupRoom.Alias,
             inventory: [],
+            foundCode: false,
+            openedDoor: false,
+            BeginKamerClear: false,
+            talkingToScientist: false,
         };
     }
 

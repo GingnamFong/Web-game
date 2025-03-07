@@ -4,8 +4,12 @@
  * @remarks Can only contain JSON data types
  */
 export type PlayerSession = {
+    talkingToScientist: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
     /** List of game object aliases the player owns */
     inventory: string[];
+    foundCode: boolean;
+    openedDoor: boolean;
+    BeginKamerClear: boolean;
 };
