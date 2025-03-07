@@ -1,0 +1,56 @@
+import { ActionResult } from "../../game-base/actionResults/ActionResult";
+import { Room } from "../../game-base/gameObjects/Room";
+import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { Action } from "../../game-base/actions/Action";
+import { ExamineAction } from "../../game-base/actions/ExamineAction";
+import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
+import { GameObject } from "../../game-base/gameObjects/GameObject";
+import { StorageRoomItem } from "../items/StorageRoomItem";
+import { gameService } from "../../global";
+import { ResearchRoom } from "./ResearchRoom";
+
+export class StorageRoom extends Room implements Simple {
+    public static readonly Alias: string = "StorageRoom";
+
+    public constructor() {
+        super(StorageRoom.Alias);
+    }
+
+    public name(): SyncOrAsync<string> {
+        return "Storage Room";
+    }
+
+    public images(): SyncOrAsync<string[]> {
+        return ["StorageRoom"];
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult(["You have now entered the Storage Room."]);
+    }
+
+    public objects(): SyncOrAsync<GameObject[]> {
+        return [
+            new StorageRoomItem(),
+        ];
+    }
+
+    public actions(): SyncOrAsync<Action[]> {
+        return [
+            new ExamineAction(),
+            new SimpleAction("east", "Go East"),
+        ];
+    }
+
+    public simple(alias: string): ActionResult | undefined {
+        if (alias === "east") {
+            const room: Room = new ResearchRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else {
+            return undefined;
+        }
+    }
+}

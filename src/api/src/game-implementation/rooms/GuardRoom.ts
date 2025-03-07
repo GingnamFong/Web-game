@@ -11,7 +11,7 @@ import { GuardRoomItem } from "../items/GuardRoomItem";
 import { ResearchRoom } from "./ResearchRoom";
 
 export class GuardRoom extends Room implements Simple {
-    public static readonly Alias: "guard room";
+    public static readonly Alias: string = "guard room";
 
     public constructor() {
         super(GuardRoom.Alias);
