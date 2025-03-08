@@ -203,8 +203,7 @@ export class ScientistCharacter extends Character implements Examine {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You examined the other person in the room.",
-            "He is wearing a labcoat, so you assume he is a scientist.",
+            "You examined the other person in the room. He is wearing a labcoat", "so you assume he is a scientist.",
         ]);
     }
 }

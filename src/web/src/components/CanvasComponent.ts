@@ -50,8 +50,7 @@ const styles: string = css`
     }
 
     .content p {
-        line-height: 1.2;
-        margin: 0 0 6px 0;
+        margin: 0 0 20px 0
     }
 
     .content p:last-of-type {
