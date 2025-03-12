@@ -13,6 +13,8 @@ import { GuardRoom } from "../rooms/GuardRoom";
 import { GuardRoomItem } from "../items/GuardRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
+import { GuardCharacter } from "../characters/GuardCharacter";
+import { GuardDoorItem } from "../items/GuardDoorItem";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -35,10 +37,12 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(DoorItem);
         this.registerGameObject(ResearchRoomItem);
         this.registerGameObject(GuardRoomItem);
+        this.registerGameObject(GuardDoorItem);
         this.registerGameObject(PlantItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
+        this.registerGameObject(GuardCharacter);
 
         // Actions
         this.registerAction(UseCodeAction);
@@ -57,7 +61,10 @@ export class GameService extends BaseGameService<PlayerSession> {
             openedDoor: false,
             BeginKamerClear: false,
             talkingToScientist: false,
+            talkingToGuard: false,
             knowsAboutIngredients: false,
+            knowsAboutCoffee: false,
+            ownsCoffee: false,
             ownsIngredient1: false,
             ownsIngredient2: false,
             ownsIngredient3: false,
@@ -65,6 +72,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             givenIngredient2: false,
             givenIngredient3: false,
             totalGivenIngredients: 0,
+            totalGivenCoffee: 0,
         };
     }
 

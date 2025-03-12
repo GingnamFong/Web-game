@@ -6,7 +6,7 @@ import { gameService } from "../../global";
 import { UseCode } from "../actions/UseCodeAction";
 
 export class DoorItem extends Item implements Examine, UseCode {
-    public static readonly Alias: string = "door";
+    public static readonly Alias: string = "begin door";
 
     public constructor() {
         super(DoorItem.Alias);
@@ -19,11 +19,11 @@ export class DoorItem extends Item implements Examine, UseCode {
     public examine(): ActionResult | undefined {
         if (gameService.getPlayerSession().openedDoor) {
             return new TextActionResult([
-                "You examined the open door. I don't know why you try checking an open door, but good for you.",
+                "You examined the open door. I don't know why you try checking", "an open door, but good for you.",
             ]);
         }
         return new TextActionResult([
-            "You examined the door, but the door seems to be locked by some kind of code",
+            "You examined the door, but the door seems to be locked by", "some kind of code",
         ]);
     }
 
@@ -37,7 +37,7 @@ export class DoorItem extends Item implements Examine, UseCode {
             gameService.getPlayerSession().openedDoor = true;
 
             return new TextActionResult([
-                "You went up to the door and used code that you found. The door is now open and you can go to the next room.",
+                "You went up to the door and used code that you found.", "The door is now open and you can go to the next room.",
             ]);
         }
     }

@@ -47,7 +47,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: Where am I? What is this place?",
-                    "Scientist: You are in a laboratory. This is the research room where I do all of my experiments",
+                    "Scientist: You are in a laboratory. This is the research room where I do", "all of my experiments",
                 ],
                 [
                     new TalkChoice(4, "Can you help me escape?"),
@@ -60,7 +60,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: I need to get the out of here, can you help me escape?",
-                    "Scientist: Well, that's tricky because there's a guard protecting the exit, and the door is locked with a key that only the guard has.",
+                    "Scientist: Well, that's tricky because there's a guard protecting the exit,", "and the door is locked with a key that only the guard has.",
                 ],
                 [
                     new TalkChoice(5, "Is there any way you could help me?"),
@@ -72,7 +72,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: I really need to get out of here. Is there really no way you could help me?",
+                    "You: I really need to get out of here.",
+                    "You: Is there really no way you could help me?",
                     "Scientist: Hmm... perhaps there is one thing i can do.",
                 ],
                 [
@@ -86,7 +87,8 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: And that's?",
-                    "Scientist: I currently busy making a sleep potion. If you help me find the ingredients, maybe i can give you a sample.",
+                    "Scientist: I currently busy making a sleep potion.",
+                    "Scientist: If you help me find the ingredients, maybe i can give you a sample.",
                 ],
                 [
                     new TalkChoice(7, "What do you need?"),
@@ -100,13 +102,14 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: What do you need for the potion?",
-                    "Scientist: I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't exactly know where.",
+                    "Scientist: I pretty far with the potion already, I just need", "three more ingredients for the potion.",
+                    "Scientist: I know there somewhere in the lab I just don't exactly know where.",
                 ],
                 [
+                    new TalkChoice(11, "I'm leaving"),
                     new TalkChoice(8, "What is the first ingredient?"),
                     new TalkChoice(9, "What is the second ingredient?"),
                     new TalkChoice(10, "What is the third ingredient?"),
-                    new TalkChoice(11, "I'm leaving"),
                 ]
             );
         }
@@ -141,7 +144,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: What is the first ingredient?",
-                    "Scientist: I need some sort of plant, so I can grind it into a powder for the potion.",
+                    "Scientist: I need some sort of plant, so I can grind it into a powder", "for the potion.",
                 ],
                 choices
             );
@@ -177,7 +180,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: What is the second ingredient?",
-                    "Scientist: I need some thick fluid that can help raise the pH value of the potion and calm the acids from becoming a very unstable potion",
+                    "Scientist: I need some thick fluid that can help raise the pH value of the", "potion and calm the acids from becoming a very unstable potion",
                 ],
                 choices
             );
@@ -213,7 +216,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: What is the third ingredient?",
-                    "Scientist: I need a chemical that can block specific brain receptors to ensure the potion is effective.",
+                    "Scientist: I need a chemical that can block specific brain receptors to", "ensure the potion is effective.",
                 ],
                 choices
             );

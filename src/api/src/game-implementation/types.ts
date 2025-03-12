@@ -6,7 +6,10 @@
 export type PlayerSession = {
     /** Checks status of player */
     talkingToScientist: boolean;
+    talkingToGuard: boolean;
     knowsAboutIngredients: boolean;
+    knowsAboutCoffee: boolean;
+    ownsCoffee: boolean;
     ownsIngredient1: boolean;
     ownsIngredient2: boolean;
     ownsIngredient3: boolean;
@@ -14,6 +17,7 @@ export type PlayerSession = {
     givenIngredient2: boolean;
     givenIngredient3: boolean;
     totalGivenIngredients: number;
+    totalGivenCoffee: number;
     BeginKamerClear: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
