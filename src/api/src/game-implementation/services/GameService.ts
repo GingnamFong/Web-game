@@ -13,6 +13,7 @@ import { GuardRoom } from "../rooms/GuardRoom";
 import { GuardRoomItem } from "../items/GuardRoomItem";
 import { StorageRoom } from "../rooms/StorageRoom";
 import { StorageRoomItem } from "../items/StorageRoomItem";
+import { IntroRoom } from "../rooms/IntroRoom";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -25,6 +26,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         super("game");
 
         // Rooms
+        this.registerGameObject(IntroRoom);
         this.registerGameObject(StartupRoom);
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
@@ -56,6 +58,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             openedDoor: false,
             BeginKamerClear: false,
             talkingToScientist: false,
+            currentFrame: 0,
+            currentFrameImage: [],
         };
     }
 
