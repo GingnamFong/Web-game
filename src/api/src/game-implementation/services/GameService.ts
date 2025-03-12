@@ -15,6 +15,7 @@ import { StorageRoom } from "../rooms/StorageRoom";
 import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
+import { IntroRoom } from "../rooms/IntroRoom";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -27,6 +28,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         super("game");
 
         // Rooms
+        this.registerGameObject(IntroRoom);
         this.registerGameObject(StartupRoom);
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
@@ -69,6 +71,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             givenIngredient2: false,
             givenIngredient3: false,
             totalGivenIngredients: 0,
+            currentFrame: 0,
+            currentFrameImage: [],
         };
     }
 

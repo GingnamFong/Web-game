@@ -18,6 +18,14 @@ const styles: string = css`
         grid-row-gap: 0px;
     }
 
+    .player {
+        color: #FAD001;
+    }
+    
+    .talk {
+        font-family: "VT323", monospace;
+    }
+
     .title {
         text-align: center;
         margin-top: 10px;
@@ -88,6 +96,36 @@ const styles: string = css`
     .footer .button:hover {
         background-color: #332c57;
     }
+            /* Begin onzichtbaar */
+            .sentence {
+            opacity: 0;
+        }
+
+        /* Animatie: van onzichtbaar naar zichtbaar */
+        @keyframes showText {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Toepassen van de animatie met verschillende vertragingen */
+        .sentence:nth-child(1) {
+            animation: showText 0s linear 0s forwards;
+        }
+
+        .sentence:nth-child(2) {
+            animation: showText 0s linear 1s forwards;
+        }
+
+        .sentence:nth-child(3) {
+            animation: showText 0s linear 2s forwards;
+        }
+        .sentence:nth-child(4) {
+            animation: showText 0s linear 3s forwards;
+        }
+        .sentence:nth-child(5) {
+            animation: showText 0s linear 4s forwards;
+        }
 `;
 
 /**
@@ -215,7 +253,7 @@ export class CanvasComponent extends HTMLElement {
     private renderContent(): string {
         return `
             <div class="content">
-                ${this._currentGameState?.text.map(text => `<p>${text}</p>`).join("") || ""}
+                ${this._currentGameState?.text.map(text => `<p class='sentence'>${text}</p>`).join("") || ""}
             </div>
         `;
     }
