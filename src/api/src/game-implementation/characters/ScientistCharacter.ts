@@ -453,7 +453,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some Doxylamin hydrogensuccinat",
+                    "You: Here, i found some Doxylamine hydrogen succinate",
                     "Scientist: Great, I can use this for my potion! Only two more!",
                 ],
                 choices
@@ -486,7 +486,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some Doxylamin hydrogensuccinat",
+                    "You: Here, i found some Doxylamine hydrogen succinate",
                     "Scientist: Great, I can use this for my potion! Only one more!",
                 ],
                 choices
@@ -519,7 +519,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some Doxylamin hydrogensuccinat",
+                    "You: Here, i found some Doxylamine hydrogen succinate",
                     "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
                 ],
                 choices

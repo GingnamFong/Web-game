@@ -21,5 +21,6 @@ export type PlayerSession = {
     inventory: string[];
     foundPlant: boolean;
     foundCode: boolean;
+    foundChemical: boolean;
     openedDoor: boolean;
 };
