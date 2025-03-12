@@ -13,6 +13,8 @@ import { GuardRoom } from "../rooms/GuardRoom";
 import { GuardRoomItem } from "../items/GuardRoomItem";
 import { StorageRoom } from "../rooms/StorageRoom";
 import { StorageRoomItem } from "../items/StorageRoomItem";
+import { PlantItem } from "../items/PlantItem";
+import { TakeAction } from "../actions/TakeAction";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -37,12 +39,14 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(ResearchRoomItem);
         this.registerGameObject(GuardRoomItem);
         this.registerGameObject(StorageRoomItem);
+        this.registerGameObject(PlantItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
 
         // Actions
         this.registerAction(UseCodeAction);
+        this.registerAction(TakeAction);
     }
 
     /**
@@ -53,9 +57,18 @@ export class GameService extends BaseGameService<PlayerSession> {
             currentRoom: StartupRoom.Alias,
             inventory: [],
             foundCode: false,
+            foundPlant: false,
             openedDoor: false,
             BeginKamerClear: false,
             talkingToScientist: false,
+            knowsAboutIngredients: false,
+            ownsIngredient1: false,
+            ownsIngredient2: false,
+            ownsIngredient3: false,
+            givenIngredient1: false,
+            givenIngredient2: false,
+            givenIngredient3: false,
+            totalGivenIngredients: 0,
         };
     }
 
