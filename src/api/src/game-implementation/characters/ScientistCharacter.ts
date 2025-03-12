@@ -111,49 +111,111 @@ export class ScientistCharacter extends Character implements Examine {
             );
         }
         else if (choiceId === 8) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+
             return new TalkActionResult(
                 this,
                 [
                     "You: What is the first ingredient?",
-                    "Scientist: I need some sort of plant, so i can grind it into a powder for the potion.",
+                    "Scientist: I need some sort of plant, so I can grind it into a powder for the potion.",
                 ],
-                [
-                    new TalkChoice(8, "What is the first ingredient?"),
-                    new TalkChoice(9, "What is the second ingredient?"),
-                    new TalkChoice(10, "What is the third ingredient?"),
-                    new TalkChoice(11, "I'm leaving"),
-                ]
+                choices
             );
         }
         else if (choiceId === 9) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+
             return new TalkActionResult(
                 this,
                 [
                     "You: What is the second ingredient?",
                     "Scientist: I need some thick fluid that can help raise the pH value of the potion and calm the acids from becoming a very unstable potion",
                 ],
-                [
-                    new TalkChoice(8, "What is the first ingredient?"),
-                    new TalkChoice(9, "What is the second ingredient?"),
-                    new TalkChoice(10, "What is the third ingredient?"),
-                    new TalkChoice(11, "I'm leaving"),
-                ]
+                choices
             );
         }
         else if (choiceId === 10) {
-            gameService.getPlayerSession().knowsAboutIngredients = true;
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+
             return new TalkActionResult(
                 this,
                 [
                     "You: What is the third ingredient?",
                     "Scientist: I need a chemical that can block specific brain receptors to ensure the potion is effective.",
                 ],
-                [
-                    new TalkChoice(8, "What is the first ingredient?"),
-                    new TalkChoice(9, "What is the second ingredient?"),
-                    new TalkChoice(10, "What is the third ingredient?"),
-                    new TalkChoice(11, "I'm leaving"),
-                ]
+                choices
             );
         }
         else if (choiceId === 11) {
@@ -165,20 +227,340 @@ export class ScientistCharacter extends Character implements Examine {
                 ]
             );
         }
+        else if (choiceId === 12 && gameService.getPlayerSession().totalGivenIngredients === 0) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient1 = false;
+            gameService.getPlayerSession().givenIngredient1 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some lavender",
+                    "Scientist: Great, I can use this for my potion! Only two more!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 12 && gameService.getPlayerSession().totalGivenIngredients === 1) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient1 = false;
+            gameService.getPlayerSession().givenIngredient1 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some lavender",
+                    "Scientist: Great, I can use this for my potion! Only one more!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 12 && gameService.getPlayerSession().totalGivenIngredients === 2) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient1 = false;
+            gameService.getPlayerSession().givenIngredient1 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some lavender",
+                    "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 13 && gameService.getPlayerSession().totalGivenIngredients === 0) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient2 = false;
+            gameService.getPlayerSession().givenIngredient2 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some milk",
+                    "Scientist: Great, I can use this for my potion! Only two more!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 13 && gameService.getPlayerSession().totalGivenIngredients === 1) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient2 = false;
+            gameService.getPlayerSession().givenIngredient2 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some milk",
+                    "Scientist: Great, I can use this for my potion! Only one more!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 13 && gameService.getPlayerSession().totalGivenIngredients === 2) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient2 = false;
+            gameService.getPlayerSession().givenIngredient2 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some milk",
+                    "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 14 && gameService.getPlayerSession().totalGivenIngredients === 0) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient3 = false;
+            gameService.getPlayerSession().givenIngredient3 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some Doxylamin hydrogensuccinat",
+                    "Scientist: Great, I can use this for my potion! Only two more!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 14 && gameService.getPlayerSession().totalGivenIngredients === 1) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient3 = false;
+            gameService.getPlayerSession().givenIngredient3 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some Doxylamin hydrogensuccinat",
+                    "Scientist: Great, I can use this for my potion! Only one more!",
+                ],
+                choices
+            );
+        }
+        else if (choiceId === 14 && gameService.getPlayerSession().totalGivenIngredients === 2) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+            gameService.getPlayerSession().ownsIngredient3 = false;
+            gameService.getPlayerSession().givenIngredient3 = true;
+            gameService.getPlayerSession().totalGivenIngredients++;
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+            return new TalkActionResult(
+                this,
+                [
+                    "You: Here, i found some Doxylamin hydrogensuccinat",
+                    "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
+                ],
+                choices
+            );
+        }
         else if (gameService.getPlayerSession().knowsAboutIngredients) {
             gameService.getPlayerSession().talkingToScientist = true;
+
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+            ];
+
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+
             return new TalkActionResult(
                 this,
                 [
                     "You: Hello. I'm back.",
                     "Scientist: Did you find any new ingredients?",
                 ],
-                [
-                    new TalkChoice(8, "What is the first ingredient?"),
-                    new TalkChoice(9, "What is the second ingredient?"),
-                    new TalkChoice(10, "What is the third ingredient?"),
-                    new TalkChoice(11, "I'm leaving"),
-                ]
+                choices
             );
         }
         else {

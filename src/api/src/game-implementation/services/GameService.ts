@@ -61,6 +61,10 @@ export class GameService extends BaseGameService<PlayerSession> {
             ownsIngredient1: false,
             ownsIngredient2: false,
             ownsIngredient3: false,
+            givenIngredient1: false,
+            givenIngredient2: false,
+            givenIngredient3: false,
+            totalGivenIngredients: 0,
         };
     }
 

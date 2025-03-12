@@ -10,6 +10,10 @@ export type PlayerSession = {
     ownsIngredient1: boolean;
     ownsIngredient2: boolean;
     ownsIngredient3: boolean;
+    givenIngredient1: boolean;
+    givenIngredient2: boolean;
+    givenIngredient3: boolean;
+    totalGivenIngredients: number;
     BeginKamerClear: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
