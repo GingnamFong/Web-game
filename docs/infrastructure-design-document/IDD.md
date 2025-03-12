@@ -81,7 +81,7 @@ Gebruik de HBO-ICT Knowledgebase om de infrastructuur-concepten beter te begrijp
 
 -   Data-uitwisseling: Fetch API voor real-time communicatie tussen de frontend en backend.
 
-> De volgende Deployment Diagram geeft inzicht in de verschillende onderdelen van "The Game":
+> De volgende Deployment Diagram geeft inzicht in "Escape The Lab":
 
 [Deployment diagram](https://lucid.app/lucidchart/7fbb9453-dffa-4b3e-84ed-1f03c0fb018f/edit?viewport_loc=-163%2C227%2C1704%2C742%2C0_0&invitationId=inv_d53ec6bf-359e-4377-8440-328af29514b1)
 
