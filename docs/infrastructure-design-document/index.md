@@ -9,13 +9,13 @@ children:
 **Blok:** 3
 **Opdracht:** The Game
 
-**Klas:** ... 
-**Teamnummer**: ...
+**Klas:** B101
+**Teamnummer**: N.T.T
 
 **Teamleden:**
-- Student 1
-- Student 2
-- ...
+- Ging nam Fong
+- Ramy Hago
+- Kenzo van den Berg
 
 |Versie|Datum|Wijzigingen|
 |-|-|-|
