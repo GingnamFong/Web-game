@@ -5,14 +5,14 @@
  */
 export type PlayerSession = {
     /** Checks status of player */
+    foundPlant: boolean;
+    foundCabinet: boolean;
+    openedDoor: boolean;
+    openedCabinet: boolean;
     talkingToScientist: boolean;
     talkingToGuard: boolean;
     knowsAboutIngredients: boolean;
     knowsAboutCoffee: boolean;
-    ownsCoffee: boolean;
-    ownsIngredient1: boolean;
-    ownsIngredient2: boolean;
-    ownsIngredient3: boolean;
     givenIngredient1: boolean;
     givenIngredient2: boolean;
     givenIngredient3: boolean;
@@ -23,7 +23,11 @@ export type PlayerSession = {
     currentRoom: string;
     /** List of game object aliases the player owns */
     inventory: string[];
-    foundPlant: boolean;
     foundCode: boolean;
-    openedDoor: boolean;
+    ownsCoffeeCup: boolean;
+    ownsCoffee: boolean;
+    ownsIngredient1: boolean;
+    ownsIngredient2: boolean;
+    ownsIngredient3: boolean;
+    ownsFalseIngredient: boolean;
 };

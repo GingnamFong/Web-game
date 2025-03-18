@@ -5,7 +5,7 @@ import { BeginRoom } from "../rooms/BeginRoom";
 import { PlayerSession } from "../types";
 import { BeginRoomItem } from "../items/BeginRoomItem";
 import { UseCodeAction } from "../actions/UseCodeAction";
-import { DoorItem } from "../items/DoorItem";
+import { BeginDoorItem } from "../items/BeginDoorItem";
 import { ResearchRoom } from "../rooms/ResearchRoom";
 import { ResearchRoomItem } from "../items/ResearchRoomItem";
 import { ScientistCharacter } from "../characters/ScientistCharacter";
@@ -15,6 +15,13 @@ import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
 import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
+import { LoungeRoom } from "../rooms/LoungeRoom";
+import { LoungeRoomItem } from "../items/LoungeRoomItem";
+import { CoffeeMachineItem } from "../items/CoffeeMachineItem";
+import { CabinetItem } from "../items/CabinetItem";
+import { SugarItem } from "../items/SugarItem";
+import { HoneyItem } from "../items/HoneyItem";
+import { MilkItem } from "../items/MilkItem";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -31,14 +38,21 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
         this.registerGameObject(GuardRoom);
+        this.registerGameObject(LoungeRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
-        this.registerGameObject(DoorItem);
+        this.registerGameObject(BeginDoorItem);
         this.registerGameObject(ResearchRoomItem);
         this.registerGameObject(GuardRoomItem);
         this.registerGameObject(GuardDoorItem);
         this.registerGameObject(PlantItem);
+        this.registerGameObject(LoungeRoomItem);
+        this.registerGameObject(CoffeeMachineItem);
+        this.registerGameObject(CabinetItem);
+        this.registerGameObject(SugarItem);
+        this.registerGameObject(HoneyItem);
+        this.registerGameObject(MilkItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
@@ -58,16 +72,20 @@ export class GameService extends BaseGameService<PlayerSession> {
             inventory: [],
             foundCode: false,
             foundPlant: false,
+            foundCabinet: false,
             openedDoor: false,
+            openedCabinet: false,
             BeginKamerClear: false,
             talkingToScientist: false,
             talkingToGuard: false,
             knowsAboutIngredients: false,
             knowsAboutCoffee: false,
+            ownsCoffeeCup: false,
             ownsCoffee: false,
             ownsIngredient1: false,
             ownsIngredient2: false,
             ownsIngredient3: false,
+            ownsFalseIngredient: false,
             givenIngredient1: false,
             givenIngredient2: false,
             givenIngredient3: false,

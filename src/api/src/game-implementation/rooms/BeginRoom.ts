@@ -5,7 +5,7 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { UseCodeAction } from "../actions/UseCodeAction";
-import { DoorItem } from "../items/DoorItem";
+import { BeginDoorItem } from "../items/BeginDoorItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
@@ -33,13 +33,13 @@ export class BeginRoom extends Room implements Simple {
             return [
                 new PlantItem(),
                 new BeginRoomItem(),
-                new DoorItem(),
+                new BeginDoorItem(),
             ];
         }
         else {
             return [
                 new BeginRoomItem(),
-                new DoorItem(),
+                new BeginDoorItem(),
             ];
         }
     }

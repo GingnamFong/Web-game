@@ -5,11 +5,11 @@ import { Item } from "../../game-base/gameObjects/Item";
 import { gameService } from "../../global";
 import { UseCode } from "../actions/UseCodeAction";
 
-export class DoorItem extends Item implements Examine, UseCode {
+export class BeginDoorItem extends Item implements Examine, UseCode {
     public static readonly Alias: string = "begin door";
 
     public constructor() {
-        super(DoorItem.Alias);
+        super(BeginDoorItem.Alias);
     }
 
     public name(): string {

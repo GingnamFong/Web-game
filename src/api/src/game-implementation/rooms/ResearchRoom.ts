@@ -11,6 +11,7 @@ import { gameService } from "../../global";
 import { ResearchRoomItem } from "../items/ResearchRoomItem";
 import { BeginRoom } from "./BeginRoom";
 import { GuardRoom } from "./GuardRoom";
+import { LoungeRoom } from "./LoungeRoom";
 
 export class ResearchRoom extends Room implements Simple {
     public static readonly Alias: string = "researchRoom";
@@ -66,14 +67,14 @@ export class ResearchRoom extends Room implements Simple {
             return room.examine();
         }
         else if (alias === "west") {
-            const room: Room = new BeginRoom();
+            const room: Room = new LoungeRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 
             return room.examine();
         }
         else if (alias === "east") {
-            const room: Room = new BeginRoom();
+            const room: Room = new LoungeRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 
