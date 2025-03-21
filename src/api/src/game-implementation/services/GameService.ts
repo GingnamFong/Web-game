@@ -59,7 +59,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             BeginKamerClear: false,
             talkingToScientist: false,
             currentFrame: 0,
-            currentFrameImage: [],
+            currentFrameImage: "",
         };
     }
 

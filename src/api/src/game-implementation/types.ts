@@ -6,7 +6,7 @@
 export type PlayerSession = {
     talkingToScientist: boolean;
     currentFrame: number;
-    currentFrameImage: string[];
+    currentFrameImage: string;
     /** Alias of the room the player is in */
     currentRoom: string;
     /** List of game object aliases the player owns */
