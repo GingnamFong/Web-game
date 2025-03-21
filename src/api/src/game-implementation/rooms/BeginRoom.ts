@@ -80,7 +80,11 @@ export class BeginRoom extends Room implements Simple {
             ]);
         }
         return new TextActionResult([
-            "You wake up on the ground with no memory of what happened the day before, but it seems as though you are trapped in some sort of laboratory and there seems to be a door, perhaps you should check it out.",
+            "You look around..",
+            "<span class='talk'><span class='player'>You: </span>Is this a laboratory?!</span>",
+            "<span class='talk'><span class='player'>You: </span>Why am I in a laboratory? Who put me here?</span>",
+            "<span class='talk'><span class='player'>You: </span>Too many damn questions.</span>",
+            "<span class='talk'><span class='player'>You: </span>I need to get out!</span>",
         ]);
     }
 
