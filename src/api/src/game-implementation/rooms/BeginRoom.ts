@@ -60,13 +60,16 @@ export class BeginRoom extends Room implements Simple {
                 "You went back to the room where you began",
             ]);
         }
-        return new TextActionResult([
-            "You look around..",
-            "<span class='talk'><span class='player'>You: </span>Is this a laboratory?!</span>",
-            "<span class='talk'><span class='player'>You: </span>Why am I in a laboratory? Who put me here?</span>",
-            "<span class='talk'><span class='player'>You: </span>Too many damn questions.</span>",
-            "<span class='talk'><span class='player'>You: </span>I need to get out!</span>",
-        ]);
+        else if (gameService.getPlayerSession().introClear) {
+            return new TextActionResult([
+                "<span class='talk'><span class='player'>You: </span>Okay, let's see..</span>",
+            ]);
+        }
+        else {
+            return new TextActionResult([
+                "<span class='talk'><span class='player'>You: </span>Okay, let's see..</span>",
+            ]);
+        }
     }
 
     public simple(alias: string): ActionResult | undefined {

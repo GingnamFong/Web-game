@@ -60,6 +60,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             talkingToScientist: false,
             currentFrame: 0,
             currentFrameImage: "",
+            introClear: false,
         };
     }
 

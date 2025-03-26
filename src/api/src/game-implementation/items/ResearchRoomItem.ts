@@ -18,7 +18,10 @@ export class ResearchRoomItem extends Item implements Examine {
     public examine(): ActionResult | undefined {
         if (gameService.getPlayerSession().currentRoom === "researchRoom")
             return new TextActionResult([
-                "You look around the room. There seems to be a lot of science equipment", "and you see a man in a lab coat",
+                "You look around the room",
+                "There seems to be a lot of science equipment",
+                "You see a man in a lab coat",
+                "Who is this?",
             ]);
         else {
             return undefined;

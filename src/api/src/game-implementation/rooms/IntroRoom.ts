@@ -50,6 +50,7 @@ export class IntroRoom extends Room implements Simple {
             if (gameService.getPlayerSession().currentFrame >= introData.length) {
                 const room: Room = new BeginRoom();
                 gameService.getPlayerSession().currentRoom = room.alias;
+                gameService.getPlayerSession().introClear = true;
                 return room.examine();
             }
             else {

@@ -15,6 +15,9 @@ export class StorageRoomItem extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["You look around the room and you find Doxylamine hydrogen succinate on the shelfs", "This should be one of the ingredients for the potion."]);
+        return new TextActionResult([
+            "You look around the room and you find Doxylamine hydrogen succinate on the shelfs",
+            "This should be one of the ingredients for the potion.",
+        ]);
     }
 }

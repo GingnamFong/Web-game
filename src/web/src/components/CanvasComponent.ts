@@ -21,6 +21,10 @@ const styles: string = css`
     .player {
         color: #FAD001;
     }
+
+    .scientist {
+        color: #8ae7e1;
+    }
     
     .talk {
         font-family: "VT323", monospace;

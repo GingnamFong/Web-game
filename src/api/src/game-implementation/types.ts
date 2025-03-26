@@ -14,4 +14,5 @@ export type PlayerSession = {
     foundCode: boolean;
     openedDoor: boolean;
     BeginKamerClear: boolean;
+    introClear: boolean;
 };
