@@ -74,7 +74,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             givenIngredient3: false,
             totalGivenIngredients: 0,
             currentFrame: 0,
-            currentFrameImage: [],
+            currentFrameImage: "",
+            introClear: false,
         };
     }
 

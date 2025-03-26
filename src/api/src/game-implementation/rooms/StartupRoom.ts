@@ -26,7 +26,7 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public name(): string {
-        return "Example Game";
+        return "Escape The Lab";
     }
 
     /**
@@ -47,7 +47,7 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["This is an example."]);
+        return new TextActionResult(["Have fun!"]);
     }
 
     /**

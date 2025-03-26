@@ -14,9 +14,8 @@ export type PlayerSession = {
     givenIngredient2: boolean;
     givenIngredient3: boolean;
     totalGivenIngredients: number;
-    BeginKamerClear: boolean;
     currentFrame: number;
-    currentFrameImage: string[];
+    currentFrameImage: string;
     /** Alias of the room the player is in */
     currentRoom: string;
     /** List of game object aliases the player owns */
@@ -25,4 +24,6 @@ export type PlayerSession = {
     foundCode: boolean;
     foundChemical: boolean;
     openedDoor: boolean;
+    BeginKamerClear: boolean;
+    introClear: boolean;
 };

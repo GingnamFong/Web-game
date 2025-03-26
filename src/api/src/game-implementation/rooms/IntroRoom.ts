@@ -1,7 +1,7 @@
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
 import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
 import { Action } from "../../game-base/actions/Action";
-import { ExamineAction } from "../../game-base/actions/ExamineAction";
+import { introData } from "../../game-base/data/introData";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
@@ -19,12 +19,12 @@ export class IntroRoom extends Room implements Simple {
     }
 
     public images(): string[] {
-        return gameService.getPlayerSession().currentFrame === 0 ? gameService.getPlayerSession().currentFrameImage = ["Street1"] : gameService.getPlayerSession().currentFrameImage;
+        return [introData[gameService.getPlayerSession().currentFrame].image];
     }
 
     public actions(): Action[] {
         return [
-            new ExamineAction(),
+            // new ExamineAction(),
             new SimpleAction("next-scene", "Next"),
             new SimpleAction("start-game", "Skip Introduction")];
     }
@@ -40,68 +40,24 @@ export class IntroRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "start-game") {
             const room: Room = new BeginRoom();
-
             gameService.getPlayerSession().currentRoom = room.alias;
-
             return room.examine();
         }
         else if (alias === "next-scene") {
             gameService.getPlayerSession().currentFrame++;
 
-            if (gameService.getPlayerSession().currentFrame === 1) {
-                gameService.getPlayerSession().currentFrameImage = ["Party"];
-                return new TextActionResult([
-                    // "<audio autoplay><source src='public/assets/audios/test.wav' type='audio/wav'></audio>",
-                    "Loud music, people are laughing.",
-                    "You grab a drink.",
-                    "You take a drink and join the fun",
-                    "The night flies by. You had a good time, but now it's time to head home.",
-                ]);
-            }
-            else if (gameService.getPlayerSession().currentFrame === 2) {
-                gameService.getPlayerSession().currentFrameImage = ["Street2"];
-                return new TextActionResult([
-                    "You're on your way home but start feeling dizzy.",
-                    "Something doesn't feel right.",
-                ]);
-            }
-            else if (gameService.getPlayerSession().currentFrame === 3) {
-                gameService.getPlayerSession().currentFrameImage = ["Street2-Blurry"];
-                return new TextActionResult([
-                    "Your vision is blurry. The ground feels uneven.",
-                    "You can barely keep your balance.",
-                ]);
-            }
-            else if (gameService.getPlayerSession().currentFrame === 4) {
-                gameService.getPlayerSession().currentFrameImage = ["Street2-Dizzy"];
-                return new TextActionResult([
-                    "You feel your eyes getting heavy. Everything starts spinning.",
-                    "Then...",
-                    "Everything goes dark.",
-                ]);
-            }
-            else if (gameService.getPlayerSession().currentFrame === 5) {
-                gameService.getPlayerSession().currentFrameImage = ["Wakeup"];
-                return new TextActionResult([
-                    "You slowly wake up, confused and disoriented.",
-                    "You don't remember what happened. Something feels off.",
-                ]);
-            }
-            else if (gameService.getPlayerSession().currentFrame === 6) {
-                gameService.getPlayerSession().currentFrameImage = ["Wakeup2"];
-                return new TextActionResult([
-                    "<span class='talk'><span class='player'>YOU:</span> Ugh, what happened?</span>",
-                    "<span class='talk'><span class='player'>YOU:</span> I was just at the party. Why do I feel so strange?</span>",
-                    "<span class='talk'><span class='player'>YOU:</span> Where am I? What's going on?</span>",
-                ]);
+            // Controleer of we niet buiten de array gaan
+            if (gameService.getPlayerSession().currentFrame >= introData.length) {
+                const room: Room = new BeginRoom();
+                gameService.getPlayerSession().currentRoom = room.alias;
+                gameService.getPlayerSession().introClear = true;
+                return room.examine();
             }
             else {
-                const room: Room = new BeginRoom();
-
-                gameService.getPlayerSession().currentRoom = room.alias;
-
-                return room.examine();
-            };
+                // Toon de juiste afbeelding en tekst voor het volgende frame
+                gameService.getPlayerSession().currentFrameImage = introData[gameService.getPlayerSession().currentFrame].image;
+                return new TextActionResult(introData[gameService.getPlayerSession().currentFrame].text);
+            }
         }
         else {
             return undefined;
