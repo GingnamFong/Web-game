@@ -40,24 +40,22 @@ export class IntroRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "start-game") {
             const room: Room = new BeginRoom();
-
             gameService.getPlayerSession().currentRoom = room.alias;
-
             return room.examine();
         }
         else if (alias === "next-scene") {
             gameService.getPlayerSession().currentFrame++;
 
-            // Toon de juiste afbeelding voor het volgende frame
-            gameService.getPlayerSession().currentFrameImage = introData[gameService.getPlayerSession().currentFrame].image;
-            new TextActionResult(introData[gameService.getPlayerSession().currentFrame].text);
-
             // Controleer of we niet buiten de array gaan
             if (gameService.getPlayerSession().currentFrame >= introData.length) {
-                // Als het einde van de introData is bereikt, ga naar de volgende room
                 const room: Room = new BeginRoom();
                 gameService.getPlayerSession().currentRoom = room.alias;
                 return room.examine();
+            }
+            else {
+                // Toon de juiste afbeelding en tekst voor het volgende frame
+                gameService.getPlayerSession().currentFrameImage = introData[gameService.getPlayerSession().currentFrame].image;
+                return new TextActionResult(introData[gameService.getPlayerSession().currentFrame].text);
             }
         }
         else {
