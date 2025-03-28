@@ -18,7 +18,7 @@ export class MilkItem extends Item implements Examine, Take {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You looked at the bag of milk, there is a picture of someone on the side that says is missing and the person in the picture... Kinda looks like YOU!",
+            "You looked at the bag of milk, there is a picture of someone on the side", "that says is missing and the person in the picture... Kinda looks like YOU!",
         ]);
     }
 

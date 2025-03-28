@@ -11,6 +11,8 @@ import { GuardRoomItem } from "../items/GuardRoomItem";
 import { ResearchRoom } from "./ResearchRoom";
 import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
+import { UseMapAction } from "../actions/UseMapAction";
+import { MapItem } from "../items/MapItem";
 
 export class GuardRoom extends Room implements Simple {
     public static readonly Alias: "guard room";
@@ -35,6 +37,7 @@ export class GuardRoom extends Room implements Simple {
             new GuardRoomItem(),
             new GuardDoorItem(),
             new GuardCharacter(),
+            new MapItem(),
         ];
     }
 
@@ -43,6 +46,7 @@ export class GuardRoom extends Room implements Simple {
             new ExamineAction(),
             new SimpleAction("south", "Go South"),
             new TalkAction(),
+            new UseMapAction(),
         ];
     }
 

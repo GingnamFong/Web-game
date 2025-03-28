@@ -18,7 +18,7 @@ export class SugarItem extends Item implements Examine, Take {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You looked at the jar of sugar. Inside, you see only pure white sugar cubes.",
+            "You looked at the jar of sugar.", "Inside, you see only pure white sugar cubes.",
         ]);
     }
 

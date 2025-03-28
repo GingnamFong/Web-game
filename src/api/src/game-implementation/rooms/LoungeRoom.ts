@@ -7,10 +7,12 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { TakeAction } from "../actions/TakeAction";
+import { UseMapAction } from "../actions/UseMapAction";
 import { CabinetItem } from "../items/CabinetItem";
 import { CoffeeMachineItem } from "../items/CoffeeMachineItem";
 import { HoneyItem } from "../items/HoneyItem";
 import { LoungeRoomItem } from "../items/LoungeRoomItem";
+import { MapItem } from "../items/MapItem";
 import { MilkItem } from "../items/MilkItem";
 import { SugarItem } from "../items/SugarItem";
 import { ResearchRoom } from "./ResearchRoom";
@@ -34,13 +36,15 @@ export class LoungeRoom extends Room implements Simple {
         if (gameService.getPlayerSession().openedCabinet) {
             return [
                 new ExamineAction(),
-                new SimpleAction("south", "Go South"),
+                new SimpleAction("west", "Go West"),
                 new TakeAction(),
+                new UseMapAction(),
             ];
         }
         return [
             new ExamineAction(),
-            new SimpleAction("south", "Go South"),
+            new SimpleAction("west", "Go West"),
+            new UseMapAction(),
         ];
     }
 
@@ -53,6 +57,7 @@ export class LoungeRoom extends Room implements Simple {
                 new SugarItem(),
                 new HoneyItem(),
                 new MilkItem(),
+                new MapItem(),
             ];
         }
         else if (gameService.getPlayerSession().foundCabinet) {
@@ -60,12 +65,14 @@ export class LoungeRoom extends Room implements Simple {
                 new LoungeRoomItem(),
                 new CoffeeMachineItem(),
                 new CabinetItem(),
+                new MapItem(),
             ];
         }
         else {
             return [
                 new LoungeRoomItem(),
                 new CoffeeMachineItem(),
+                new MapItem(),
             ];
         }
     }
@@ -77,7 +84,7 @@ export class LoungeRoom extends Room implements Simple {
     }
 
     public simple(alias: string): ActionResult | undefined {
-        if (alias === "south") {
+        if (alias === "west") {
             const room: Room = new ResearchRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;

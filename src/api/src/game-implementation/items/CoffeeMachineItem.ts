@@ -3,8 +3,9 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { Item } from "../../game-base/gameObjects/Item";
 import { gameService } from "../../global";
+import { Take } from "../actions/TakeAction";
 
-export class CoffeeMachineItem extends Item implements Examine {
+export class CoffeeMachineItem extends Item implements Examine, Take {
     public static readonly Alias: string = "coffeeMachineItem";
 
     public constructor() {
@@ -32,5 +33,11 @@ export class CoffeeMachineItem extends Item implements Examine {
                 "You examine the coffee machine, finding yourself in awe of its design and", "functionality. This marvel of modern engineering delivers barista-quality", "coffee right in the comfort of your space. With its advanced brewing", "technology, every cup is rich, flavorful, and perfectly balanced. Its sleek", "design and user-friendly interface make it a standout addition to any", "workspace, effortlessly combining style and functionality. But you", "quickly recover from your admiration and continue with your day.",
             ]);
         }
+    }
+
+    public take(): ActionResult | undefined {
+        return new TextActionResult([
+            "Because you were so fixated on the coffee machine try to take the coffee", "machine with you, but the machine is so heavy carry around all day you", "decide leave it.",
+        ]);
     }
 }

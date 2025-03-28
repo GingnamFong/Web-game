@@ -12,6 +12,8 @@ import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { BeginRoomItem } from "../items/BeginRoomItem";
 import { TakeAction } from "../actions/TakeAction";
 import { PlantItem } from "../items/PlantItem";
+import { MapItem } from "../items/MapItem";
+import { UseMapAction } from "../actions/UseMapAction";
 
 export class BeginRoom extends Room implements Simple {
     public static readonly Alias: string = "beginRoom";
@@ -34,6 +36,14 @@ export class BeginRoom extends Room implements Simple {
                 new PlantItem(),
                 new BeginRoomItem(),
                 new BeginDoorItem(),
+                new MapItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundCode) {
+            return [
+                new BeginRoomItem(),
+                new BeginDoorItem(),
+                new MapItem(),
             ];
         }
         else {
@@ -51,6 +61,7 @@ export class BeginRoom extends Room implements Simple {
                 new UseCodeAction(),
                 new TakeAction(),
                 new SimpleAction("north", "Go North"),
+                new UseMapAction(),
             ];
         }
         else if (gameService.getPlayerSession().openedDoor) {
@@ -58,17 +69,20 @@ export class BeginRoom extends Room implements Simple {
                 new ExamineAction(),
                 new UseCodeAction(),
                 new SimpleAction("north", "Go North"),
+                new UseMapAction(),
             ];
         }
         else if (gameService.getPlayerSession().foundCode) {
             return [
                 new ExamineAction(),
                 new UseCodeAction(),
+                new UseMapAction(),
             ];
         }
         else {
             return [
                 new ExamineAction(),
+                new UseMapAction(),
             ];
         }
     }

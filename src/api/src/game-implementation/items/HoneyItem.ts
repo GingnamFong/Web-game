@@ -18,7 +18,7 @@ export class HoneyItem extends Item implements Examine, Take {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You looked at the jar of honey and read that it contains 500 grams. Did you know that a single bee produces only 1/12th of a teaspoon of honey in its lifetime? This means that approximately 1,200 bees dedicated their entire lives to create this one jar of honey.",
+            "You looked at the jar of honey and read that it contains 500 grams.", "Did you know that a single bee produces only 1/12th of a teaspoon of honey", "in its lifetime? This means that approximately 1,200 bees dedicated their", "entire lives to create this one jar of honey.",
         ]);
     }
 

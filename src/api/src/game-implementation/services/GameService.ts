@@ -22,6 +22,8 @@ import { CabinetItem } from "../items/CabinetItem";
 import { SugarItem } from "../items/SugarItem";
 import { HoneyItem } from "../items/HoneyItem";
 import { MilkItem } from "../items/MilkItem";
+import { MapItem } from "../items/MapItem";
+import { UseMapAction } from "../actions/UseMapAction";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -53,6 +55,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(SugarItem);
         this.registerGameObject(HoneyItem);
         this.registerGameObject(MilkItem);
+        this.registerGameObject(MapItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
@@ -61,6 +64,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Actions
         this.registerAction(UseCodeAction);
         this.registerAction(TakeAction);
+        this.registerAction(UseMapAction);
     }
 
     /**
