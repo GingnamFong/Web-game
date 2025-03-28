@@ -32,8 +32,6 @@ export class BeginRoom extends Room implements Simple {
         if (gameService.getPlayerSession().foundPlant) {
             return [
                 new PlantItem(),
-                new BeginRoomItem(),
-                new DoorItem(),
             ];
         }
         else {
@@ -48,7 +46,6 @@ export class BeginRoom extends Room implements Simple {
         if (gameService.getPlayerSession().foundPlant) {
             return [
                 new ExamineAction(),
-                new UseCodeAction(),
                 new TakeAction(),
                 new SimpleAction("north", "Go North"),
             ];
