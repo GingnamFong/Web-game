@@ -27,6 +27,9 @@ import { HoneyItem } from "../items/HoneyItem";
 import { MilkItem } from "../items/MilkItem";
 import { MapItem } from "../items/MapItem";
 import { UseMapAction } from "../actions/UseMapAction";
+import { CoffeeMugItem } from "../items/CoffeeMugItem";
+import { ChemicalItem } from "../items/ChemicalItem";
+import { GetCoffeeAction } from "../actions/GetCoffeeAction";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -62,6 +65,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(HoneyItem);
         this.registerGameObject(MilkItem);
         this.registerGameObject(MapItem);
+        this.registerGameObject(CoffeeMugItem);
+        this.registerGameObject(ChemicalItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
@@ -71,6 +76,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerAction(UseCodeAction);
         this.registerAction(TakeAction);
         this.registerAction(UseMapAction);
+        this.registerAction(GetCoffeeAction);
     }
 
     /**
@@ -83,6 +89,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             foundCode: false,
             foundPlant: false,
             foundCabinet: false,
+            foundMugs: false,
+            foundChemical: false,
             openedDoor: false,
             openedCabinet: false,
             BeginKamerClear: false,
@@ -90,12 +98,14 @@ export class GameService extends BaseGameService<PlayerSession> {
             talkingToGuard: false,
             knowsAboutIngredients: false,
             knowsAboutCoffee: false,
-            ownsCoffeeCup: false,
+            ownsCoffeeMug: false,
             ownsCoffee: false,
+            ownsMixedCoffee: false,
             ownsIngredient1: false,
             ownsIngredient2: false,
             ownsIngredient3: false,
             ownsFalseIngredient: false,
+            ownsPotion: false,
             givenIngredient1: false,
             givenIngredient2: false,
             givenIngredient3: false,
@@ -104,6 +114,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             currentFrameImage: "",
             introClear: false,
             totalGivenCoffee: 0,
+            defeatedGuard: false,
         };
     }
 

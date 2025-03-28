@@ -9,6 +9,7 @@ import { StorageRoomItem } from "../items/StorageRoomItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { TakeAction } from "../actions/TakeAction";
+import { CoffeeMugItem } from "../items/CoffeeMugItem";
 import { ChemicalItem } from "../items/ChemicalItem";
 
 export class StorageRoom extends Room implements Simple {
@@ -31,7 +32,20 @@ export class StorageRoom extends Room implements Simple {
     }
 
     public objects(): SyncOrAsync<GameObject[]> {
-        if (gameService.getPlayerSession().foundChemical) {
+        if (gameService.getPlayerSession().foundMugs && gameService.getPlayerSession().foundChemical) {
+            return [
+                new StorageRoomItem(),
+                new CoffeeMugItem(),
+                new ChemicalItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundMugs) {
+            return [
+                new StorageRoomItem(),
+                new CoffeeMugItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundChemical) {
             return [
                 new StorageRoomItem(),
                 new ChemicalItem(),
@@ -45,9 +59,15 @@ export class StorageRoom extends Room implements Simple {
     }
 
     public actions(): SyncOrAsync<Action[]> {
+        if (gameService.getPlayerSession().foundChemical || gameService.getPlayerSession().foundMugs) {
+            return [
+                new ExamineAction(),
+                new TakeAction(),
+                new SimpleAction("east", "Go East"),
+            ];
+        }
         return [
             new ExamineAction(),
-            new TakeAction(),
             new SimpleAction("east", "Go East"),
         ];
     }

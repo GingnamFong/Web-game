@@ -3,9 +3,10 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { Item } from "../../game-base/gameObjects/Item";
 import { gameService } from "../../global";
+import { GetCoffee } from "../actions/GetCoffeeAction";
 import { Take } from "../actions/TakeAction";
 
-export class CoffeeMachineItem extends Item implements Examine, Take {
+export class CoffeeMachineItem extends Item implements Examine, Take, GetCoffee {
     public static readonly Alias: string = "coffeeMachineItem";
 
     public constructor() {
@@ -17,27 +18,38 @@ export class CoffeeMachineItem extends Item implements Examine, Take {
     }
 
     public examine(): ActionResult | undefined {
-        if (gameService.getPlayerSession().knowsAboutCoffee && gameService.getPlayerSession().ownsCoffeeCup) {
-            gameService.getPlayerSession().ownsCoffee = true;
-            return new TextActionResult([
-                "You used the coffee cup to hold the coffee and now you have a hot cup of coffee",
-            ]);
-        }
-        else if (gameService.getPlayerSession().knowsAboutCoffee) {
-            return new TextActionResult([
-                "You tried to use the coffee machine, but using your hands to hold the coffee and putting it in your inventory doesn't really work, perhaps you could look for cup somewhere else.",
-            ]);
-        }
-        else {
-            return new TextActionResult([
-                "You examine the coffee machine, finding yourself in awe of its design and", "functionality. This marvel of modern engineering delivers barista-quality", "coffee right in the comfort of your space. With its advanced brewing", "technology, every cup is rich, flavorful, and perfectly balanced. Its sleek", "design and user-friendly interface make it a standout addition to any", "workspace, effortlessly combining style and functionality. But you", "quickly recover from your admiration and continue with your day.",
-            ]);
-        }
+        return new TextActionResult([
+            "You examine the coffee machine, finding yourself in awe of its design and", "functionality. This marvel of modern engineering delivers barista-quality", "coffee right in the comfort of your space. With its advanced brewing", "technology, every cup is rich, flavorful, and perfectly balanced. Its sleek", "design and user-friendly interface make it a standout addition to any", "workspace, effortlessly combining style and functionality. But you", "quickly recover from your admiration and continue with your day.",
+        ]);
     }
 
     public take(): ActionResult | undefined {
         return new TextActionResult([
             "Because you were so fixated on the coffee machine try to take the coffee", "machine with you, but the machine is so heavy carry around all day you", "decide leave it.",
         ]);
+    }
+
+    public getcoffee(): ActionResult | undefined {
+        if (gameService.getPlayerSession().knowsAboutCoffee && gameService.getPlayerSession().ownsCoffeeMug && gameService.getPlayerSession().ownsPotion && !gameService.getPlayerSession().ownsCoffee && !gameService.getPlayerSession().ownsMixedCoffee) {
+            gameService.getPlayerSession().ownsCoffeeMug = false;
+            gameService.getPlayerSession().ownsPotion = false;
+            gameService.getPlayerSession().ownsMixedCoffee = true;
+            return new TextActionResult([
+                "You used the coffee cup to hold the coffee and now you have a hot cup of coffee",
+                "You then combined the coffee with the potion and maybe we could use this coffee on the guard!",
+            ]);
+        }
+        else if (gameService.getPlayerSession().knowsAboutCoffee && gameService.getPlayerSession().ownsCoffeeMug && !gameService.getPlayerSession().ownsCoffee && !gameService.getPlayerSession().ownsMixedCoffee) {
+            gameService.getPlayerSession().ownsCoffeeMug = false;
+            gameService.getPlayerSession().ownsCoffee = true;
+            return new TextActionResult([
+                "You used the coffee cup to hold the coffee and now you have a hot cup of coffee",
+            ]);
+        }
+        else {
+            return new TextActionResult([
+                "You tried to use the coffee machine, but using your hands to hold the coffee and putting it in your inventory doesn't really work, perhaps you could look for cup or mug somewhere else.",
+            ]);
+        }
     }
 }

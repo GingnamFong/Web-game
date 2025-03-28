@@ -329,6 +329,7 @@ export class ScientistCharacter extends Character implements Examine {
             gameService.getPlayerSession().ownsIngredient1 = false;
             gameService.getPlayerSession().givenIngredient1 = true;
             gameService.getPlayerSession().totalGivenIngredients++;
+            gameService.getPlayerSession().ownsPotion = true;
             if (!gameService.getPlayerSession().givenIngredient1) {
                 choices.push(new TalkChoice(8, "What is the first ingredient?"));
             }
@@ -356,6 +357,8 @@ export class ScientistCharacter extends Character implements Examine {
                 [
                     "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> .......</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the potion! You've earned it!</span",
                 ],
                 choices
             );
@@ -438,6 +441,7 @@ export class ScientistCharacter extends Character implements Examine {
             gameService.getPlayerSession().ownsIngredient2 = false;
             gameService.getPlayerSession().givenIngredient2 = true;
             gameService.getPlayerSession().totalGivenIngredients++;
+            gameService.getPlayerSession().ownsPotion = true;
             if (!gameService.getPlayerSession().givenIngredient1) {
                 choices.push(new TalkChoice(8, "What is the first ingredient?"));
             }
@@ -461,6 +465,8 @@ export class ScientistCharacter extends Character implements Examine {
                 [
                     "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> .......</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the potion! You've earned it!</span",
                 ],
                 choices
             );
@@ -550,6 +556,7 @@ export class ScientistCharacter extends Character implements Examine {
             gameService.getPlayerSession().ownsIngredient3 = false;
             gameService.getPlayerSession().givenIngredient3 = true;
             gameService.getPlayerSession().totalGivenIngredients++;
+            gameService.getPlayerSession().ownsPotion = true;
             if (!gameService.getPlayerSession().givenIngredient1) {
                 choices.push(new TalkChoice(8, "What is the first ingredient?"));
             }
@@ -577,6 +584,8 @@ export class ScientistCharacter extends Character implements Examine {
                 [
                     "<span class='talk'><span class='player'>You:</span> Here, i found some Doxylamine hydrogen succinate</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> .......</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the potion! You've earned it!</span",
                 ],
                 choices
             );
@@ -658,50 +667,6 @@ export class ScientistCharacter extends Character implements Examine {
         }
         else if (gameService.getPlayerSession().knowsAboutIngredients) {
             gameService.getPlayerSession().talkingToScientist = true;
-
-            const choices: TalkChoice[] = [
-                new TalkChoice(11, "I'm leaving"),
-                new TalkChoice(16, "Thank You!"),
-            ];
-
-            if (!gameService.getPlayerSession().givenIngredient1) {
-                choices.push(new TalkChoice(8, "What is the first ingredient?"));
-            }
-            if (!gameService.getPlayerSession().givenIngredient2) {
-                choices.push(new TalkChoice(9, "What is the second ingredient?"));
-            }
-            if (!gameService.getPlayerSession().givenIngredient3) {
-                choices.push(new TalkChoice(10, "What is the third ingredient?"));
-            }
-
-            if (gameService.getPlayerSession().ownsIngredient1) {
-                choices.push(new TalkChoice(12, "I have the first ingredient."));
-            }
-
-            if (gameService.getPlayerSession().ownsIngredient2) {
-                choices.push(new TalkChoice(13, "I have the second ingredient."));
-            }
-
-            if (gameService.getPlayerSession().ownsFalseIngredient) {
-                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
-            }
-
-            if (gameService.getPlayerSession().ownsIngredient3) {
-                choices.push(new TalkChoice(14, "I have the third ingredient."));
-            }
-
-            return new TalkActionResult(
-                this,
-                [
-                    "You: Thank You! I really appreciate your help.",
-                    "Scientist: Aw, shucks. That's really kind of you to say.", "It's really no trouble at all.",
-                ],
-                choices
-            );
-        }
-        else if (gameService.getPlayerSession().knowsAboutIngredients) {
-            gameService.getPlayerSession().talkingToScientist = true;
-
             const choices: TalkChoice[] = [
                 new TalkChoice(11, "I'm leaving"),
                 new TalkChoice(16, "Thank You!"),

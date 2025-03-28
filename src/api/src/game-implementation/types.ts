@@ -7,6 +7,7 @@ export type PlayerSession = {
     /** Checks status of player */
     foundPlant: boolean;
     foundCabinet: boolean;
+    foundMugs: boolean;
     openedDoor: boolean;
     openedCabinet: boolean;
     talkingToScientist: boolean;
@@ -21,16 +22,20 @@ export type PlayerSession = {
     currentFrameImage: string;
     totalGivenCoffee: number;
     BeginKamerClear: boolean;
+    defeatedGuard: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
     introClear: boolean;
     /** List of game object aliases the player owns */
     inventory: string[];
     foundCode: boolean;
-    ownsCoffeeCup: boolean;
+    foundChemical: boolean;
+    ownsCoffeeMug: boolean;
     ownsCoffee: boolean;
+    ownsMixedCoffee: boolean;
     ownsIngredient1: boolean;
     ownsIngredient2: boolean;
     ownsIngredient3: boolean;
     ownsFalseIngredient: boolean;
+    ownsPotion: boolean;
 };

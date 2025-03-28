@@ -6,6 +6,7 @@ import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
+import { GetCoffeeAction } from "../actions/GetCoffeeAction";
 import { TakeAction } from "../actions/TakeAction";
 import { UseMapAction } from "../actions/UseMapAction";
 import { CabinetItem } from "../items/CabinetItem";
@@ -36,6 +37,7 @@ export class LoungeRoom extends Room implements Simple {
         if (gameService.getPlayerSession().openedCabinet) {
             return [
                 new ExamineAction(),
+                new GetCoffeeAction(),
                 new SimpleAction("west", "Go West"),
                 new TakeAction(),
                 new UseMapAction(),
@@ -43,6 +45,7 @@ export class LoungeRoom extends Room implements Simple {
         }
         return [
             new ExamineAction(),
+            new GetCoffeeAction(),
             new SimpleAction("west", "Go West"),
             new UseMapAction(),
         ];
