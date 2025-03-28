@@ -71,8 +71,8 @@ const styles: string = css`
 
     .footer {
         border-radius: 10px 10px 0 0;
-        background-color: #52478b;
-        border: 1px solid #332c57;
+        background-color: #FF7A38;
+        border: 1px solid #0B1215;
         margin-top: 10px;
         display: flex;
         height: 105px;
@@ -86,8 +86,8 @@ const styles: string = css`
     }
 
     .footer .button {
-        background-color: #7f6ed7;
-        border: 1px solid #332c57;
+        background-color: #5A4134;
+        border: 1px solid #0B1215;
         padding: 5px 10px;
         margin: 0 0 10px 10px;
         text-transform: uppercase;
@@ -98,7 +98,7 @@ const styles: string = css`
 
     .footer .button.active,
     .footer .button:hover {
-        background-color: #332c57;
+        background-color:rgb(255, 150, 56);
     }
             /* Begin onzichtbaar */
             .sentence {
@@ -130,6 +130,54 @@ const styles: string = css`
         .sentence:nth-child(5) {
             animation: showText 0s linear 4s forwards;
         }
+
+        @media (max-width: 769px) {
+            :host {
+                font-family: "Onesize";
+                width: 100%;
+                max-width: 1024px;
+                font-size: 0.7em;
+                display: grid;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto calc(35vh + 10px) minmax(calc(35vh + 10px), 1fr) auto;
+                grid-column-gap: 0px;
+                grid-row-gap: 0px;
+            }
+            .title {
+                text-align: center;
+                overflow: auto;
+            }
+            
+            .header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                position: relative;
+            }
+
+            .header img {
+                width: 100%;
+                height: auto;
+            }
+
+            .content p {
+               max-height: auto;
+            }
+
+            .footer {
+                height: auto;
+            }
+
+            .footer .buttons {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .footer .button {
+                margin: 5px;
+            }
+          }
+          
 `;
 
 /**
