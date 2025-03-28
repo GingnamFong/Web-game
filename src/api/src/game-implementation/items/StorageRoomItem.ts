@@ -19,7 +19,8 @@ export class StorageRoomItem extends Item implements Examine {
         if (gameService.getPlayerSession().knowsAboutIngredients && gameService.getPlayerSession().currentRoom === "StorageRoom") {
             gameService.getPlayerSession().foundChemical = true;
             return new TextActionResult([
-                "You look around the room and you find Doxylamine hydrogen succinate on the shelfs", "This should be one of the ingredients for the potion.",
+                "You look around the room and you find a Chemcial on the shelfs",
+                "This should be one of the ingredients for the potion.",
             ]);
         }
         else {

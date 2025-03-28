@@ -15,6 +15,7 @@ import { StorageRoom } from "../rooms/StorageRoom";
 import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
+import { IntroRoom } from "../rooms/IntroRoom";
 import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
 import { LoungeRoom } from "../rooms/LoungeRoom";
@@ -38,6 +39,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         super("game");
 
         // Rooms
+        this.registerGameObject(IntroRoom);
         this.registerGameObject(StartupRoom);
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
@@ -98,6 +100,9 @@ export class GameService extends BaseGameService<PlayerSession> {
             givenIngredient2: false,
             givenIngredient3: false,
             totalGivenIngredients: 0,
+            currentFrame: 0,
+            currentFrameImage: "",
+            introClear: false,
             totalGivenCoffee: 0,
         };
     }

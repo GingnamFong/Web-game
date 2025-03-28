@@ -30,14 +30,16 @@ export class BeginDoorItem extends Item implements Examine, UseCode {
     public usecode(): ActionResult | undefined {
         if (gameService.getPlayerSession().openedDoor) {
             return new TextActionResult([
-                "The door is already open. Just go trough it already!",
+                "The door is already open",
+                "Just go trough it already!",
             ]);
         }
         else {
             gameService.getPlayerSession().openedDoor = true;
 
             return new TextActionResult([
-                "You went up to the door and used code that you found.", "The door is now open and you can go to the next room.",
+                "You went up to the door and used code that you found.",
+                "The door is now open and you can go to the next room.",
             ]);
         }
     }

@@ -93,9 +93,16 @@ export class BeginRoom extends Room implements Simple {
                 "You went back to the room where you began",
             ]);
         }
-        return new TextActionResult([
-            "You wake up on the ground with no memory of what happened the day before, but it seems as though you are trapped in some sort of laboratory and there seems to be a door, perhaps you should check it out.",
-        ]);
+        else if (gameService.getPlayerSession().introClear) {
+            return new TextActionResult([
+                "<span class='talk'><span class='player'>You: </span>Okay, let's see..</span>",
+            ]);
+        }
+        else {
+            return new TextActionResult([
+                "<span class='talk'><span class='player'>You: </span>Okay, let's see..</span>",
+            ]);
+        }
     }
 
     public simple(alias: string): ActionResult | undefined {

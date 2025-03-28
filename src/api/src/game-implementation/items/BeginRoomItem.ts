@@ -30,7 +30,9 @@ export class BeginRoomItem extends Item implements Examine {
         }
         else if (gameService.getPlayerSession().foundCode && gameService.getPlayerSession().currentRoom === "beginRoom") {
             return new TextActionResult([
-                "You look around the room again, but the room seems of no significans...", "for now",
+                "You look around the room again,",
+                "but the room seems of no significans...",
+                "for now",
             ]);
         }
         else {

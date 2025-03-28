@@ -23,8 +23,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Who are you?",
-                    "Scientist: I'm a scientist! If you need anything just ask me.",
+                    "<span class='talk'><span class='player'>You:</span> Who are you?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I'm a scientist! If you need anything just ask me.</span>",
                 ],
                 [
                     new TalkChoice(3, "What is this place?"),
@@ -37,8 +37,8 @@ export class ScientistCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkingToScientist = false;
             return new TextActionResult(
                 [
-                    "You: Ok. I'm leaving now",
-                    "Scientist: Bye!",
+                    "<span class='talk'><span class='player'>You:</span> Ok. I'm leaving now</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Bye!</span>",
                 ]
             );
         }
@@ -46,8 +46,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Where am I? What is this place?",
-                    "Scientist: You are in a laboratory. This is the research room where I do", "all of my experiments",
+                    "<span class='talk'><span class='player'>You:</span> Where am I? What is this place?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> You are in a laboratory. This is the research room where I do all of my experiments</span>",
                 ],
                 [
                     new TalkChoice(4, "Can you help me escape?"),
@@ -59,8 +59,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: I need to get the out of here, can you help me escape?",
-                    "Scientist: Well, that's tricky because there's a guard protecting the exit,", "and the door is locked with a key that only the guard has.",
+                    "<span class='talk'><span class='player'>You:</span> I need to get the out of here, can you help me escape?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Well, that's tricky because there's a guard protecting the exit, and the door is locked with a key that only the guard has.</span>",
                 ],
                 [
                     new TalkChoice(5, "Is there any way you could help me?"),
@@ -72,9 +72,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: I really need to get out of here.",
-                    "You: Is there really no way you could help me?",
-                    "Scientist: Hmm... perhaps there is one thing i can do.",
+                    "<span class='talk'><span class='player'>You:</span> I really need to get out of here. Is there really no way you could help me?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Hmm... perhaps there is one thing i can do.</span>",
                 ],
                 [
                     new TalkChoice(6, "And that's?"),
@@ -86,9 +85,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: And that's?",
-                    "Scientist: I currently busy making a sleep potion.",
-                    "Scientist: If you help me find the ingredients, maybe i can give you a sample.",
+                    "<span class='talk'><span class='player'>You:</span> And that's?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I currently busy making a sleep potion. If you help me find the ingredients, maybe i can give you a sample.</span>",
                 ],
                 [
                     new TalkChoice(7, "What do you need?"),
@@ -101,9 +99,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What do you need for the potion?",
-                    "Scientist: I pretty far with the potion already, I just need", "three more ingredients for the potion.",
-                    "Scientist: I know there somewhere in the lab I just don't exactly know where.",
+                    "<span class='talk'><span class='player'>You:</span> What do you need for the potion?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't exactly know where.</span>",
                 ],
                 [
                     new TalkChoice(11, "I'm leaving"),
@@ -149,8 +146,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What is the first ingredient?",
-                    "Scientist: I need some sort of plant, so I can grind it into a powder", "for the potion.",
+                    "<span class='talk'><span class='player'>You: </span> What is the first ingredient?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I need some sort of plant, so I can grind it into a powder for the potion.</span",
                 ],
                 choices
             );
@@ -190,8 +187,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What is the second ingredient?",
-                    "Scientist: I need some thick fluid that can help raise the pH value of the", "potion and calm the acids from becoming a very unstable potion",
+                    "<span class='talk'><span class='player'>You:</span> What is the second ingredient?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I need some thick fluid that can help raise the pH value of the potion and calm the acids from becoming a very unstable potion</span",
                 ],
                 choices
             );
@@ -231,8 +228,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What is the third ingredient?",
-                    "Scientist: I need a chemical that can block specific brain receptors to", "ensure the potion is effective.",
+                    "<span class='talk'><span class='player'>You:</span> What is the third ingredient?</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I need a chemical that can block specific brain receptors to ensure the potion is effective.</span",
                 ],
                 choices
             );
@@ -241,8 +238,8 @@ export class ScientistCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkingToScientist = false;
             return new TextActionResult(
                 [
-                    "You: Ok, Thank You! I will be right back with those ingredients.",
-                    "Scientist: Okay, You're welcome! see you soon.",
+                    "<span class='talk'><span class='player'>You:</span> I will be right back with those ingredients!</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Okay, see you soon.</span",
                 ]
             );
         }
@@ -279,8 +276,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some lavender",
-                    "Scientist: Great, I can use this for my potion! Only two more!",
+                    "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only two more!</span",
                 ],
                 choices
             );
@@ -318,8 +315,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some lavender",
-                    "Scientist: Great, I can use this for my potion! Only one more!",
+                    "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only one more!</span",
                 ],
                 choices
             );
@@ -357,8 +354,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some lavender",
-                    "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
+                    "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
                 ],
                 choices
             );
@@ -392,8 +389,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some milk",
-                    "Scientist: Great, I can use this for my potion! Only two more!",
+                    "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only two more!</span",
                 ],
                 choices
             );
@@ -427,8 +424,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some milk",
-                    "Scientist: Great, I can use this for my potion! Only one more!",
+                    "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only one more!</span",
                 ],
                 choices
             );
@@ -462,8 +459,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some milk",
-                    "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
+                    "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
                 ],
                 choices
             );
@@ -500,8 +497,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some Doxylamine hydrogen succinate",
-                    "Scientist: Great, I can use this for my potion! Only two more!",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some Doxylamine hydrogen succinate</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only two more!</span",
                 ],
                 choices
             );
@@ -539,8 +536,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some Doxylamine hydrogen succinate",
-                    "Scientist: Great, I can use this for my potion! Only one more!",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some Doxylamine hydrogen succinate</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only one more!</span",
                 ],
                 choices
             );
@@ -578,8 +575,8 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found some Doxylamine hydrogen succinate",
-                    "Scientist: Great, I've got every ingredient now and I can finally make the potion!",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some Doxylamine hydrogen succinate</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
                 ],
                 choices
             );
@@ -696,8 +693,51 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Hello. I'm back.",
-                    "Scientist: Did you find any new ingredients?",
+                    "You: Thank You! I really appreciate your help.",
+                    "Scientist: Aw, shucks. That's really kind of you to say.", "It's really no trouble at all.",
+                ],
+                choices
+            );
+        }
+        else if (gameService.getPlayerSession().knowsAboutIngredients) {
+            gameService.getPlayerSession().talkingToScientist = true;
+
+            const choices: TalkChoice[] = [
+                new TalkChoice(11, "I'm leaving"),
+                new TalkChoice(16, "Thank You!"),
+            ];
+
+            if (!gameService.getPlayerSession().givenIngredient1) {
+                choices.push(new TalkChoice(8, "What is the first ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(9, "What is the second ingredient?"));
+            }
+            if (!gameService.getPlayerSession().givenIngredient3) {
+                choices.push(new TalkChoice(10, "What is the third ingredient?"));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient1) {
+                choices.push(new TalkChoice(12, "I have the first ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient2) {
+                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsIngredient3) {
+                choices.push(new TalkChoice(14, "I have the third ingredient."));
+            }
+
+            return new TalkActionResult(
+                this,
+                [
+                    "<span class='talk'><span class='player'>You:</span> Hello, I'm back</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Did you find any new ingredients?</span",
                 ],
                 choices
             );
@@ -707,8 +747,8 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You tried talking to the scientist",
-                    "You: Hello.",
-                    "Scientist: Hi.",
+                    "<span class='talk'><span class='player'>You:</span> Hello.</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Hi.</span",
                 ],
                 [
                     new TalkChoice(1, "Who are you?"),

@@ -4,7 +4,7 @@ import { Action } from "../../game-base/actions/Action";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
-import { BeginRoom } from "./BeginRoom";
+import { IntroRoom } from "./IntroRoom";
 
 /**
  * Implemention of the startup room
@@ -47,7 +47,7 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["Welcome to Escape the Lab!"]);
+        return new TextActionResult(["Have fun!"]);
     }
 
     /**
@@ -56,7 +56,7 @@ export class StartupRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "start-game") {
             // TODO: Change this to the actual first room of the game
-            const room: Room = new BeginRoom();
+            const room: Room = new IntroRoom();
 
             // Set the current room to the startup room
             gameService.getPlayerSession().currentRoom = room.alias;
