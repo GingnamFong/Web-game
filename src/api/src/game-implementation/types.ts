@@ -5,22 +5,29 @@
  */
 export type PlayerSession = {
     /** Checks status of player */
+    foundPlant: boolean;
+    foundCabinet: boolean;
+    openedDoor: boolean;
+    openedCabinet: boolean;
     talkingToScientist: boolean;
+    talkingToGuard: boolean;
     knowsAboutIngredients: boolean;
-    ownsIngredient1: boolean;
-    ownsIngredient2: boolean;
-    ownsIngredient3: boolean;
+    knowsAboutCoffee: boolean;
     givenIngredient1: boolean;
     givenIngredient2: boolean;
     givenIngredient3: boolean;
     totalGivenIngredients: number;
+    totalGivenCoffee: number;
     BeginKamerClear: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
     /** List of game object aliases the player owns */
     inventory: string[];
-    foundPlant: boolean;
     foundCode: boolean;
-    foundChemical: boolean;
-    openedDoor: boolean;
+    ownsCoffeeCup: boolean;
+    ownsCoffee: boolean;
+    ownsIngredient1: boolean;
+    ownsIngredient2: boolean;
+    ownsIngredient3: boolean;
+    ownsFalseIngredient: boolean;
 };

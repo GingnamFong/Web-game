@@ -5,13 +5,15 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Action } from "../../game-base/actions/Action";
 import { ExamineAction } from "../../game-base/actions/ExamineAction";
 import { UseCodeAction } from "../actions/UseCodeAction";
-import { DoorItem } from "../items/DoorItem";
+import { BeginDoorItem } from "../items/BeginDoorItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { BeginRoomItem } from "../items/BeginRoomItem";
 import { TakeAction } from "../actions/TakeAction";
 import { PlantItem } from "../items/PlantItem";
+import { MapItem } from "../items/MapItem";
+import { UseMapAction } from "../actions/UseMapAction";
 
 export class BeginRoom extends Room implements Simple {
     public static readonly Alias: string = "beginRoom";
@@ -33,13 +35,21 @@ export class BeginRoom extends Room implements Simple {
             return [
                 new PlantItem(),
                 new BeginRoomItem(),
-                new DoorItem(),
+                new BeginDoorItem(),
+                new MapItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundCode) {
+            return [
+                new BeginRoomItem(),
+                new BeginDoorItem(),
+                new MapItem(),
             ];
         }
         else {
             return [
                 new BeginRoomItem(),
-                new DoorItem(),
+                new BeginDoorItem(),
             ];
         }
     }
@@ -51,6 +61,7 @@ export class BeginRoom extends Room implements Simple {
                 new UseCodeAction(),
                 new TakeAction(),
                 new SimpleAction("north", "Go North"),
+                new UseMapAction(),
             ];
         }
         else if (gameService.getPlayerSession().openedDoor) {
@@ -58,17 +69,20 @@ export class BeginRoom extends Room implements Simple {
                 new ExamineAction(),
                 new UseCodeAction(),
                 new SimpleAction("north", "Go North"),
+                new UseMapAction(),
             ];
         }
         else if (gameService.getPlayerSession().foundCode) {
             return [
                 new ExamineAction(),
                 new UseCodeAction(),
+                new UseMapAction(),
             ];
         }
         else {
             return [
                 new ExamineAction(),
+                new UseMapAction(),
             ];
         }
     }

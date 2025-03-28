@@ -11,6 +11,9 @@ import { gameService } from "../../global";
 import { ResearchRoomItem } from "../items/ResearchRoomItem";
 import { BeginRoom } from "./BeginRoom";
 import { GuardRoom } from "./GuardRoom";
+import { LoungeRoom } from "./LoungeRoom";
+import { UseMapAction } from "../actions/UseMapAction";
+import { MapItem } from "../items/MapItem";
 import { StorageRoom } from "./StorageRoom";
 
 export class ResearchRoom extends Room implements Simple {
@@ -41,6 +44,7 @@ export class ResearchRoom extends Room implements Simple {
             new SimpleAction("east", "Go East"),
             new SimpleAction("north", "Go North"),
             new TalkAction(),
+            new UseMapAction(),
         ];
     }
 
@@ -48,6 +52,7 @@ export class ResearchRoom extends Room implements Simple {
         return [
             new ResearchRoomItem(),
             new ScientistCharacter(),
+            new MapItem(),
         ];
     }
 
@@ -74,7 +79,7 @@ export class ResearchRoom extends Room implements Simple {
             return room.examine();
         }
         else if (alias === "east") {
-            const room: Room = new BeginRoom();
+            const room: Room = new LoungeRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 
