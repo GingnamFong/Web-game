@@ -17,10 +17,13 @@ export type PlayerSession = {
     givenIngredient2: boolean;
     givenIngredient3: boolean;
     totalGivenIngredients: number;
+    currentFrame: number;
+    currentFrameImage: string;
     totalGivenCoffee: number;
     BeginKamerClear: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
+    introClear: boolean;
     /** List of game object aliases the player owns */
     inventory: string[];
     foundCode: boolean;

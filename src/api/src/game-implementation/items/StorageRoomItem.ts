@@ -17,7 +17,7 @@ export class StorageRoomItem extends Item implements Examine {
 
     public examine(): ActionResult | undefined {
         if (gameService.getPlayerSession().knowsAboutIngredients && gameService.getPlayerSession().currentRoom === "StorageRoom") {
-            gameService.getPlayerSession().foundChemical = true;
+            gameService.getPlayerSession().ownsIngredient3 = true;
             return new TextActionResult([
                 "You look around the room and you find a Chemcial on the shelfs",
                 "This should be one of the ingredients for the potion.",
@@ -25,7 +25,7 @@ export class StorageRoomItem extends Item implements Examine {
         }
         else {
             return new TextActionResult([
-                "You look around the room, but the room seems of no significans... for now",
+                "You look around the storage room. It's packed, but all the shelves are well arranged.",
             ]);
         }
     }

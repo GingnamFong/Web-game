@@ -82,7 +82,6 @@ export class BeginRoom extends Room implements Simple {
         else {
             return [
                 new ExamineAction(),
-                new UseMapAction(),
             ];
         }
     }
