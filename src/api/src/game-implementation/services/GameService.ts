@@ -30,6 +30,8 @@ import { UseMapAction } from "../actions/UseMapAction";
 import { CoffeeMugItem } from "../items/CoffeeMugItem";
 import { ChemicalItem } from "../items/ChemicalItem";
 import { GetCoffeeAction } from "../actions/GetCoffeeAction";
+import { KeyItem } from "../items/KeyItem";
+import { UseKeyAction } from "../actions/UseKeyAction";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -67,6 +69,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(MapItem);
         this.registerGameObject(CoffeeMugItem);
         this.registerGameObject(ChemicalItem);
+        this.registerGameObject(KeyItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
@@ -77,6 +80,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerAction(TakeAction);
         this.registerAction(UseMapAction);
         this.registerAction(GetCoffeeAction);
+        this.registerAction(UseKeyAction);
     }
 
     /**
@@ -91,7 +95,9 @@ export class GameService extends BaseGameService<PlayerSession> {
             foundCabinet: false,
             foundMugs: false,
             foundChemical: false,
+            foundKey: false,
             openedDoor: false,
+            openedExitDoor: false,
             openedCabinet: false,
             BeginKamerClear: false,
             talkingToScientist: false,
@@ -106,6 +112,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             ownsIngredient3: false,
             ownsFalseIngredient: false,
             ownsPotion: false,
+            ownsKey: false,
             givenIngredient1: false,
             givenIngredient2: false,
             givenIngredient3: false,

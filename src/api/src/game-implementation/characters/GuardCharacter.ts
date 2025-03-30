@@ -480,6 +480,12 @@ export class GuardCharacter extends Character implements Examine {
     }
 
     public examine(): ActionResult | undefined {
+        if (gameService.getPlayerSession().defeatedGuard) {
+            gameService.getPlayerSession().foundKey = true;
+            return new TextActionResult([
+                "You examined the guard again, he's laying on the floor asleep,", "but you notice he has a key in one of his pockets.",
+            ]);
+        }
         return new TextActionResult([
             "You examined the other person in the room. He looks very big and strong", "and because he is standing in front of the exit you assume he is a guard.",
         ]);

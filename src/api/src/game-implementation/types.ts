@@ -8,7 +8,11 @@ export type PlayerSession = {
     foundPlant: boolean;
     foundCabinet: boolean;
     foundMugs: boolean;
+    foundCode: boolean;
+    foundChemical: boolean;
+    foundKey: boolean;
     openedDoor: boolean;
+    openedExitDoor: boolean;
     openedCabinet: boolean;
     talkingToScientist: boolean;
     talkingToGuard: boolean;
@@ -28,8 +32,6 @@ export type PlayerSession = {
     introClear: boolean;
     /** List of game object aliases the player owns */
     inventory: string[];
-    foundCode: boolean;
-    foundChemical: boolean;
     ownsCoffeeMug: boolean;
     ownsCoffee: boolean;
     ownsMixedCoffee: boolean;
@@ -38,4 +40,5 @@ export type PlayerSession = {
     ownsIngredient3: boolean;
     ownsFalseIngredient: boolean;
     ownsPotion: boolean;
+    ownsKey: boolean;
 };

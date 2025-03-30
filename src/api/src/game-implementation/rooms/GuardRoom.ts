@@ -13,6 +13,9 @@ import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
 import { UseMapAction } from "../actions/UseMapAction";
 import { MapItem } from "../items/MapItem";
+import { KeyItem } from "../items/KeyItem";
+import { UseKeyAction } from "../actions/UseKeyAction";
+import { TakeAction } from "../actions/TakeAction";
 
 export class GuardRoom extends Room implements Simple {
     public static readonly Alias: string = "guard room";
@@ -26,13 +29,28 @@ export class GuardRoom extends Room implements Simple {
     }
 
     public images(): SyncOrAsync<string[]> {
-        if (gameService.getPlayerSession().talkingToGuard) {
+        if (gameService.getPlayerSession().openedExitDoor) {
+            return ["OpenDoor"];
+        }
+        else if (gameService.getPlayerSession().defeatedGuard) {
+            return ["GuardDefeated"];
+        }
+        else if (gameService.getPlayerSession().talkingToGuard) {
             return ["GuardRoomTalk"];
         }
         return ["GuardRoom"];
     }
 
     public objects(): GameObject[] {
+        if (gameService.getPlayerSession().foundKey) {
+            return [
+                new GuardRoomItem(),
+                new GuardDoorItem(),
+                new GuardCharacter(),
+                new KeyItem(),
+                new MapItem(),
+            ];
+        }
         return [
             new GuardRoomItem(),
             new GuardDoorItem(),
@@ -42,12 +60,48 @@ export class GuardRoom extends Room implements Simple {
     }
 
     public actions(): SyncOrAsync<Action[]> {
-        return [
-            new ExamineAction(),
-            new SimpleAction("south", "Go South"),
-            new TalkAction(),
-            new UseMapAction(),
-        ];
+        if (gameService.getPlayerSession().openedExitDoor) {
+            return [
+                new ExamineAction(),
+                new SimpleAction("south", "Go South"),
+                new SimpleAction("north", "Go North"),
+                new TalkAction(),
+                new UseMapAction(),
+                new UseKeyAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().ownsKey) {
+            return [
+                new ExamineAction(),
+                new SimpleAction("south", "Go South"),
+                new UseMapAction(),
+                new TakeAction(),
+                new UseKeyAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundKey) {
+            return [
+                new ExamineAction(),
+                new SimpleAction("south", "Go South"),
+                new UseMapAction(),
+                new TakeAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().defeatedGuard) {
+            return [
+                new ExamineAction(),
+                new SimpleAction("south", "Go South"),
+                new UseMapAction(),
+            ];
+        }
+        else {
+            return [
+                new ExamineAction(),
+                new SimpleAction("south", "Go South"),
+                new TalkAction(),
+                new UseMapAction(),
+            ];
+        }
     }
 
     public examine(): ActionResult | undefined {
@@ -56,6 +110,13 @@ export class GuardRoom extends Room implements Simple {
 
     public simple(alias: string): ActionResult | undefined {
         if (alias === "south") {
+            const room: Room = new ResearchRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else if (alias === "north") {
             const room: Room = new ResearchRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
