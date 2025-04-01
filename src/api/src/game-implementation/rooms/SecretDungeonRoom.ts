@@ -49,6 +49,13 @@ export class SecretDungeonRoom extends Room implements Simple {
     }
 
     public actions(): SyncOrAsync<Action[]> {
+        if (gameService.getPlayerSession().savedPrisoner) {
+            return [
+                new ExamineAction(),
+                new SimpleAction("back", "Go Back"),
+                new UseMapAction(),
+            ];
+        }
         if (gameService.getPlayerSession().knowsAboutPrisoner) {
             return [
                 new ExamineAction(),

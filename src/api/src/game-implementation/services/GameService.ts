@@ -149,6 +149,7 @@ export class GameService extends BaseGameService<PlayerSession> {
             introClear: false,
             totalGivenCoffee: 0,
             defeatedGuard: false,
+            savedPrisoner: false,
         };
     }
 

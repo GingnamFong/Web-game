@@ -35,6 +35,7 @@ export type PlayerSession = {
     BeginKamerClear: boolean;
     examinedGarbageCan: boolean;
     defeatedGuard: boolean;
+    savedPrisoner: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
     introClear: boolean;
