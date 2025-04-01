@@ -75,7 +75,7 @@ const styles: string = css`
         border: 1px solid #332c57;
         margin-top: 10px;
         display: flex;
-        height: 105px;
+        height: max-content;
     }
 
     .footer .buttons {
