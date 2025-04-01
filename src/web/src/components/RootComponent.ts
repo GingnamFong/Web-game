@@ -56,6 +56,8 @@ export class RootComponent extends HTMLElement {
             // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
             case Page.Canvas:
                 return html`<game-canvas></game-canvas>`;
+            case Page.Map:
+                return html`<game-minimap></game-minimap>`;
             default:
                 return html`<game-notfound page="${this._currentPage}"></game-notfound>`;
         }

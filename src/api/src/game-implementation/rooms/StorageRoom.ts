@@ -8,6 +8,9 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { StorageRoomItem } from "../items/StorageRoomItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
+import { TakeAction } from "../actions/TakeAction";
+import { CoffeeMugItem } from "../items/CoffeeMugItem";
+import { ChemicalItem } from "../items/ChemicalItem";
 
 export class StorageRoom extends Room implements Simple {
     public static readonly Alias: string = "StorageRoom";
@@ -29,12 +32,40 @@ export class StorageRoom extends Room implements Simple {
     }
 
     public objects(): SyncOrAsync<GameObject[]> {
-        return [
-            new StorageRoomItem(),
-        ];
+        if (gameService.getPlayerSession().foundMugs && gameService.getPlayerSession().foundChemical) {
+            return [
+                new StorageRoomItem(),
+                new CoffeeMugItem(),
+                new ChemicalItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundMugs) {
+            return [
+                new StorageRoomItem(),
+                new CoffeeMugItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundChemical) {
+            return [
+                new StorageRoomItem(),
+                new ChemicalItem(),
+            ];
+        }
+        else {
+            return [
+                new StorageRoomItem(),
+            ];
+        }
     }
 
     public actions(): SyncOrAsync<Action[]> {
+        if (gameService.getPlayerSession().foundChemical || gameService.getPlayerSession().foundMugs) {
+            return [
+                new ExamineAction(),
+                new TakeAction(),
+                new SimpleAction("east", "Go East"),
+            ];
+        }
         return [
             new ExamineAction(),
             new SimpleAction("east", "Go East"),
