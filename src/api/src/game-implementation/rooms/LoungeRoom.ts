@@ -11,10 +11,12 @@ import { TakeAction } from "../actions/TakeAction";
 import { UseMapAction } from "../actions/UseMapAction";
 import { CabinetItem } from "../items/CabinetItem";
 import { CoffeeMachineItem } from "../items/CoffeeMachineItem";
+import { GarbageCanItem } from "../items/GarbageCanItem";
 import { HoneyItem } from "../items/HoneyItem";
 import { LoungeRoomItem } from "../items/LoungeRoomItem";
 import { MapItem } from "../items/MapItem";
 import { MilkItem } from "../items/MilkItem";
+import { PaperItem } from "../items/PaperItem";
 import { SugarItem } from "../items/SugarItem";
 import { ResearchRoom } from "./ResearchRoom";
 
@@ -34,7 +36,7 @@ export class LoungeRoom extends Room implements Simple {
     }
 
     public actions(): SyncOrAsync<Action[]> {
-        if (gameService.getPlayerSession().openedCabinet) {
+        if (gameService.getPlayerSession().openedCabinet || gameService.getPlayerSession().examinedGarbageCan) {
             return [
                 new ExamineAction(),
                 new GetCoffeeAction(),
@@ -52,10 +54,12 @@ export class LoungeRoom extends Room implements Simple {
     }
 
     public objects(): SyncOrAsync<GameObject[]> {
-        if (gameService.getPlayerSession().openedCabinet) {
+        if (gameService.getPlayerSession().openedCabinet && gameService.getPlayerSession().examinedGarbageCan) {
             return [
                 new LoungeRoomItem(),
                 new CoffeeMachineItem(),
+                new GarbageCanItem(),
+                new PaperItem(),
                 new CabinetItem(),
                 new SugarItem(),
                 new HoneyItem(),
@@ -63,11 +67,43 @@ export class LoungeRoom extends Room implements Simple {
                 new MapItem(),
             ];
         }
+        else if (gameService.getPlayerSession().openedCabinet) {
+            return [
+                new LoungeRoomItem(),
+                new CoffeeMachineItem(),
+                new GarbageCanItem(),
+                new CabinetItem(),
+                new SugarItem(),
+                new HoneyItem(),
+                new MilkItem(),
+                new MapItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundCabinet && gameService.getPlayerSession().examinedGarbageCan) {
+            return [
+                new LoungeRoomItem(),
+                new CoffeeMachineItem(),
+                new GarbageCanItem(),
+                new PaperItem(),
+                new CabinetItem(),
+                new MapItem(),
+            ];
+        }
         else if (gameService.getPlayerSession().foundCabinet) {
             return [
                 new LoungeRoomItem(),
                 new CoffeeMachineItem(),
+                new GarbageCanItem(),
                 new CabinetItem(),
+                new MapItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().examinedGarbageCan) {
+            return [
+                new LoungeRoomItem(),
+                new CoffeeMachineItem(),
+                new GarbageCanItem(),
+                new PaperItem(),
                 new MapItem(),
             ];
         }
@@ -75,6 +111,7 @@ export class LoungeRoom extends Room implements Simple {
             return [
                 new LoungeRoomItem(),
                 new CoffeeMachineItem(),
+                new GarbageCanItem(),
                 new MapItem(),
             ];
         }

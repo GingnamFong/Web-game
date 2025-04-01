@@ -18,7 +18,7 @@ export class KeyItem extends Item implements Examine, Take {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You look at the key, there seems to be a label on it.", "It says 'Exit Key'",
+            "You look at the key, there seems to be a label on it.", "It says 'Master Key'",
         ]);
     }
 

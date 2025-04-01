@@ -11,13 +11,20 @@ export type PlayerSession = {
     foundCode: boolean;
     foundChemical: boolean;
     foundKey: boolean;
+    foundPaper: boolean;
+    foundSwitch: boolean;
     openedDoor: boolean;
     openedExitDoor: boolean;
+    openedSecretDoor: boolean;
     openedCabinet: boolean;
     talkingToScientist: boolean;
     talkingToGuard: boolean;
+    talkingToPrisoner: boolean;
+    talkedWithPrisoner: boolean;
     knowsAboutIngredients: boolean;
     knowsAboutCoffee: boolean;
+    knowsAboutSwitch: boolean;
+    knowsAboutPrisoner: boolean;
     givenIngredient1: boolean;
     givenIngredient2: boolean;
     givenIngredient3: boolean;
@@ -26,6 +33,7 @@ export type PlayerSession = {
     currentFrameImage: string;
     totalGivenCoffee: number;
     BeginKamerClear: boolean;
+    examinedGarbageCan: boolean;
     defeatedGuard: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
@@ -38,7 +46,8 @@ export type PlayerSession = {
     ownsIngredient1: boolean;
     ownsIngredient2: boolean;
     ownsIngredient3: boolean;
-    ownsFalseIngredient: boolean;
+    ownsFalseIngredient1: boolean;
+    ownsFalseIngredient2: boolean;
     ownsPotion: boolean;
     ownsKey: boolean;
 };

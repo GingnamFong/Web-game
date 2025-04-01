@@ -65,8 +65,8 @@ export class GuardRoom extends Room implements Simple {
                 new ExamineAction(),
                 new SimpleAction("south", "Go South"),
                 new SimpleAction("north", "Go North"),
-                new TalkAction(),
                 new UseMapAction(),
+                new TakeAction(),
                 new UseKeyAction(),
             ];
         }

@@ -16,6 +16,7 @@ import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
 import { IntroRoom } from "../rooms/IntroRoom";
+import { InventoryAction } from "../actions/InventoryAction";
 import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
 import { LoungeRoom } from "../rooms/LoungeRoom";
@@ -32,6 +33,14 @@ import { ChemicalItem } from "../items/ChemicalItem";
 import { GetCoffeeAction } from "../actions/GetCoffeeAction";
 import { KeyItem } from "../items/KeyItem";
 import { UseKeyAction } from "../actions/UseKeyAction";
+import { GameOverRoom } from "../rooms/GameOverRoom";
+import { GarbageCanItem } from "../items/GarbageCanItem";
+import { PaperItem } from "../items/PaperItem";
+import { UseSwitchAction } from "../actions/UseSwitchAction";
+import { SwitchItem } from "../items/SwitchItem";
+import { SecretDungeonRoomItem } from "../items/SecretDungeonRoomItem";
+import { SecretDungeonRoom } from "../rooms/SecretDungeonRoom";
+import { PrisonerCharacter } from "../characters/PrisonerCharacter";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -46,11 +55,13 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Rooms
         this.registerGameObject(IntroRoom);
         this.registerGameObject(StartupRoom);
+        this.registerGameObject(GameOverRoom);
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
         this.registerGameObject(GuardRoom);
         this.registerGameObject(LoungeRoom);
         this.registerGameObject(StorageRoom);
+        this.registerGameObject(SecretDungeonRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
@@ -70,17 +81,24 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(CoffeeMugItem);
         this.registerGameObject(ChemicalItem);
         this.registerGameObject(KeyItem);
+        this.registerGameObject(GarbageCanItem);
+        this.registerGameObject(PaperItem);
+        this.registerGameObject(SwitchItem);
+        this.registerGameObject(SecretDungeonRoomItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
         this.registerGameObject(GuardCharacter);
+        this.registerGameObject(PrisonerCharacter);
 
         // Actions
         this.registerAction(UseCodeAction);
         this.registerAction(TakeAction);
+        this.registerAction(InventoryAction);
         this.registerAction(UseMapAction);
         this.registerAction(GetCoffeeAction);
         this.registerAction(UseKeyAction);
+        this.registerAction(UseSwitchAction);
     }
 
     /**
@@ -96,21 +114,30 @@ export class GameService extends BaseGameService<PlayerSession> {
             foundMugs: false,
             foundChemical: false,
             foundKey: false,
+            foundPaper: false,
+            foundSwitch: false,
             openedDoor: false,
             openedExitDoor: false,
+            openedSecretDoor: false,
             openedCabinet: false,
             BeginKamerClear: false,
+            examinedGarbageCan: false,
             talkingToScientist: false,
             talkingToGuard: false,
+            talkingToPrisoner: false,
+            talkedWithPrisoner: false,
             knowsAboutIngredients: false,
             knowsAboutCoffee: false,
+            knowsAboutSwitch: false,
+            knowsAboutPrisoner: false,
             ownsCoffeeMug: false,
             ownsCoffee: false,
             ownsMixedCoffee: false,
             ownsIngredient1: false,
             ownsIngredient2: false,
             ownsIngredient3: false,
-            ownsFalseIngredient: false,
+            ownsFalseIngredient1: false,
+            ownsFalseIngredient2: false,
             ownsPotion: false,
             ownsKey: false,
             givenIngredient1: false,
