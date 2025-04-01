@@ -33,7 +33,7 @@ const styles: string = css`
     .title {
         text-align: center;
         margin-top: 10px;
-        overflow: auto;
+        overflow: hidden;
     }
 
     .header {
@@ -46,7 +46,7 @@ const styles: string = css`
 
     .header img {
         width: 1025px;
-        height: 325px;
+        max-height: 325px;
         image-rendering: pixelated;
     }
 
@@ -75,7 +75,10 @@ const styles: string = css`
         border: 1px solid #0B1215;
         margin-top: 10px;
         display: flex;
-        height: 105px;
+        height: auto;
+        padding: 10px;
+        flex-wrap: wrap;
+        
     }
 
     .footer .buttons {
@@ -131,52 +134,63 @@ const styles: string = css`
             animation: showText 0s linear 4s forwards;
         }
 
+        @media (max-width: 1024px) {
+            :host {
+                font-size: 0.9em;
+            }
+            .content {
+                margin-top: 50px;
+                padding: 10px;
+            }
+           
+        }
+        
         @media (max-width: 769px) {
             :host {
-                font-family: "Onesize";
-                width: 100%;
-                max-width: 1024px;
-                font-size: 0.7em;
-                display: grid;
-                grid-template-columns: 1fr;
-                grid-template-rows: auto calc(35vh + 10px) minmax(calc(35vh + 10px), 1fr) auto;
-                grid-column-gap: 0px;
-                grid-row-gap: 0px;
+                font-size: 0.8em;
+                grid-template-rows: auto minmax(calc(30vh + 10px), 1fr) auto;
             }
             .title {
-                text-align: center;
-                overflow: auto;
+                font-size: 1.2em;
             }
-            
-            .header {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                position: relative;
-            }
-
             .header img {
                 width: 100%;
                 height: auto;
             }
-
-            .content p {
-               max-height: auto;
-            }
-
-            .footer {
-                height: auto;
-            }
-
+          
             .footer .buttons {
-                flex-direction: row;
-                flex-wrap: wrap;
+                display: flex;
+                flex-direction: column;
+                overflow: auto;
             }
-
-            .footer .button {
-                margin: 5px;
+        }
+        
+        @media (max-width: 480px) {
+            :host {
+                font-size: 0.7em;
             }
-          }
+            .content {
+                margin-top: 0px;
+                padding-left: 10px;
+            }
+            .header img {
+                width: 100%;
+                max-height: 250px;
+            }
+            .footer {
+                flex-direction: column;
+                padding: 5px;
+            }
+            .footer .buttons {
+                width: 90%;
+                flex-direction: column;
+            }
+            .button {
+                width: 90%;
+                text-align: center;
+            }
+        }
+        
           
 `;
 

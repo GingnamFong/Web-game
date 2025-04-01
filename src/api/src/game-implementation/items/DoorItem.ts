@@ -25,7 +25,7 @@ export class DoorItem extends Item implements Examine, UseCode {
         }
         return new TextActionResult([
             "You examined the door",
-            "but the door seems to be locked by some kind of code",
+            "But the door seems to be locked by some kind of code",
         ]);
     }
 
