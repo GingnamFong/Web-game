@@ -1,7 +1,8 @@
 import { Action } from "../../game-base/actions/Action";
-import { SwitchPageActionResult } from "../actionResults/SwitchPageActionResult";
-import { Page } from "../../../src/../../web/src/enums/Page";
 import { ActionResult } from "../../game-base/actionResults/ActionResult";
+import { TextActionResult } from "../../game-base/actionResults/TextActionResult";
+import { gameService } from "../../global";
+import { PlayerSession } from "../types";
 
 /**
  * Action that opens the inventory page
@@ -31,7 +32,21 @@ export class InventoryAction extends Action {
      * @returns ActionResult to change to Inventory page
      */
     public execute(): ActionResult {
-        // Explicitly convert Page enum to string
-        return new SwitchPageActionResult(Page.Inventory);
+        const inventory: string[] = [];
+
+        const playerSession: PlayerSession = gameService.getPlayerSession();
+
+        // Controleer of de speler bepaalde objecten heeft gevonden en voeg ze toe aan de inventory
+        if (playerSession.foundPlant) {
+            inventory.push("Plant");
+        }
+        if (playerSession.foundChemical) {
+            inventory.push("Chemical");
+        }
+        if (playerSession.foundCode) {
+            inventory.push("Code");
+        }
+
+        return new TextActionResult([`You have: ${inventory.join(", ") || "nothing"}`]);
     }
 }
