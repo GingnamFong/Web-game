@@ -16,6 +16,7 @@ import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
 import { IntroRoom } from "../rooms/IntroRoom";
+import { InventoryAction } from "../actions/InventoryAction";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -49,6 +50,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Actions
         this.registerAction(UseCodeAction);
         this.registerAction(TakeAction);
+        this.registerAction(InventoryAction);
     }
 
     /**
