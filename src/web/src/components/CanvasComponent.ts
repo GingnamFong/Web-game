@@ -45,7 +45,7 @@ const styles: string = css`
     }
 
     .header img {
-        width: 1025px;
+        width: 85%;
         max-height: 325px;
         image-rendering: pixelated;
     }
@@ -75,7 +75,7 @@ const styles: string = css`
         border: 1px solid #0B1215;
         margin-top: 10px;
         display: flex;
-        height: 105px;
+        height: max-content;
     }
 
     .footer .buttons {
