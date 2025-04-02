@@ -26,14 +26,14 @@ export class StartupRoom extends Room implements Simple {
      * @inheritdoc
      */
     public name(): string {
-        return "Escape The Lab";
+        return " ";
     }
 
     /**
      * @inheritdoc
      */
     public images(): string[] {
-        return ["startup"];
+        return ["Start"];
     }
 
     /**

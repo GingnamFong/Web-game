@@ -18,7 +18,7 @@ export class ChemicalItem extends Item implements Examine, Take {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You looked at a item on the shelf, it is a lavender plant",
+            "You look at the name of the chemical.", "It says 'Doxylamine hydrogen succinate'", " and because you find the name very confusing and complex that it must be the correct ingredient.",
         ]);
     }
 

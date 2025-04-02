@@ -5,7 +5,7 @@ import { BeginRoom } from "../rooms/BeginRoom";
 import { PlayerSession } from "../types";
 import { BeginRoomItem } from "../items/BeginRoomItem";
 import { UseCodeAction } from "../actions/UseCodeAction";
-import { DoorItem } from "../items/DoorItem";
+import { BeginDoorItem } from "../items/BeginDoorItem";
 import { ResearchRoom } from "../rooms/ResearchRoom";
 import { ResearchRoomItem } from "../items/ResearchRoomItem";
 import { ScientistCharacter } from "../characters/ScientistCharacter";
@@ -15,8 +15,32 @@ import { StorageRoom } from "../rooms/StorageRoom";
 import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
-import { ChemicalItem } from "../items/ChemicalItem";
 import { IntroRoom } from "../rooms/IntroRoom";
+import { InventoryAction } from "../actions/InventoryAction";
+import { GuardCharacter } from "../characters/GuardCharacter";
+import { GuardDoorItem } from "../items/GuardDoorItem";
+import { LoungeRoom } from "../rooms/LoungeRoom";
+import { LoungeRoomItem } from "../items/LoungeRoomItem";
+import { CoffeeMachineItem } from "../items/CoffeeMachineItem";
+import { CabinetItem } from "../items/CabinetItem";
+import { SugarItem } from "../items/SugarItem";
+import { HoneyItem } from "../items/HoneyItem";
+import { MilkItem } from "../items/MilkItem";
+import { MapItem } from "../items/MapItem";
+import { UseMapAction } from "../actions/UseMapAction";
+import { CoffeeMugItem } from "../items/CoffeeMugItem";
+import { ChemicalItem } from "../items/ChemicalItem";
+import { GetCoffeeAction } from "../actions/GetCoffeeAction";
+import { KeyItem } from "../items/KeyItem";
+import { UseKeyAction } from "../actions/UseKeyAction";
+import { GameOverRoom } from "../rooms/GameOverRoom";
+import { GarbageCanItem } from "../items/GarbageCanItem";
+import { PaperItem } from "../items/PaperItem";
+import { UseSwitchAction } from "../actions/UseSwitchAction";
+import { SwitchItem } from "../items/SwitchItem";
+import { SecretDungeonRoomItem } from "../items/SecretDungeonRoomItem";
+import { SecretDungeonRoom } from "../rooms/SecretDungeonRoom";
+import { PrisonerCharacter } from "../characters/PrisonerCharacter";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -31,26 +55,50 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Rooms
         this.registerGameObject(IntroRoom);
         this.registerGameObject(StartupRoom);
+        this.registerGameObject(GameOverRoom);
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
         this.registerGameObject(GuardRoom);
+        this.registerGameObject(LoungeRoom);
         this.registerGameObject(StorageRoom);
+        this.registerGameObject(SecretDungeonRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
-        this.registerGameObject(DoorItem);
+        this.registerGameObject(BeginDoorItem);
         this.registerGameObject(ResearchRoomItem);
         this.registerGameObject(GuardRoomItem);
+        this.registerGameObject(GuardDoorItem);
         this.registerGameObject(StorageRoomItem);
         this.registerGameObject(PlantItem);
+        this.registerGameObject(LoungeRoomItem);
+        this.registerGameObject(CoffeeMachineItem);
+        this.registerGameObject(CabinetItem);
+        this.registerGameObject(SugarItem);
+        this.registerGameObject(HoneyItem);
+        this.registerGameObject(MilkItem);
+        this.registerGameObject(MapItem);
+        this.registerGameObject(CoffeeMugItem);
         this.registerGameObject(ChemicalItem);
+        this.registerGameObject(KeyItem);
+        this.registerGameObject(GarbageCanItem);
+        this.registerGameObject(PaperItem);
+        this.registerGameObject(SwitchItem);
+        this.registerGameObject(SecretDungeonRoomItem);
 
         // Characters
         this.registerGameObject(ScientistCharacter);
+        this.registerGameObject(GuardCharacter);
+        this.registerGameObject(PrisonerCharacter);
 
         // Actions
         this.registerAction(UseCodeAction);
         this.registerAction(TakeAction);
+        this.registerAction(InventoryAction);
+        this.registerAction(UseMapAction);
+        this.registerAction(GetCoffeeAction);
+        this.registerAction(UseKeyAction);
+        this.registerAction(UseSwitchAction);
     }
 
     /**
@@ -62,13 +110,36 @@ export class GameService extends BaseGameService<PlayerSession> {
             inventory: [],
             foundCode: false,
             foundPlant: false,
+            foundCabinet: false,
+            foundMugs: false,
+            foundChemical: false,
+            foundKey: false,
+            foundPaper: false,
+            foundSwitch: false,
             openedDoor: false,
+            openedExitDoor: false,
+            openedSecretDoor: false,
+            openedCabinet: false,
             BeginKamerClear: false,
+            examinedGarbageCan: false,
             talkingToScientist: false,
+            talkingToGuard: false,
+            talkingToPrisoner: false,
+            talkedWithPrisoner: false,
             knowsAboutIngredients: false,
+            knowsAboutCoffee: false,
+            knowsAboutSwitch: false,
+            knowsAboutPrisoner: false,
+            ownsCoffeeMug: false,
+            ownsCoffee: false,
+            ownsMixedCoffee: false,
             ownsIngredient1: false,
             ownsIngredient2: false,
             ownsIngredient3: false,
+            ownsFalseIngredient1: false,
+            ownsFalseIngredient2: false,
+            ownsPotion: false,
+            ownsKey: false,
             givenIngredient1: false,
             givenIngredient2: false,
             givenIngredient3: false,
@@ -76,6 +147,9 @@ export class GameService extends BaseGameService<PlayerSession> {
             currentFrame: 0,
             currentFrameImage: "",
             introClear: false,
+            totalGivenCoffee: 0,
+            defeatedGuard: false,
+            savedPrisoner: false,
         };
     }
 

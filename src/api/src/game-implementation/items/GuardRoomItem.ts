@@ -16,7 +16,7 @@ export class GuardRoomItem extends Item implements Examine {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You look around the room and you see a door",
+            "You look around the room and you see a door.",
             "There seems to be a guard standing there!",
         ]);
     }

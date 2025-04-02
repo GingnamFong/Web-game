@@ -9,7 +9,12 @@ import { StorageRoomItem } from "../items/StorageRoomItem";
 import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { TakeAction } from "../actions/TakeAction";
-import { ChemicalItem } from "../items/ChemicalItem";
+import { CoffeeMugItem } from "../items/CoffeeMugItem";
+import { UseSwitchAction } from "../actions/UseSwitchAction";
+import { SwitchItem } from "../items/SwitchItem";
+import { MapItem } from "../items/MapItem";
+import { UseMapAction } from "../actions/UseMapAction";
+import { SecretDungeonRoom } from "./SecretDungeonRoom";
 
 export class StorageRoom extends Room implements Simple {
     public static readonly Alias: string = "StorageRoom";
@@ -23,6 +28,9 @@ export class StorageRoom extends Room implements Simple {
     }
 
     public images(): SyncOrAsync<string[]> {
+        if (gameService.getPlayerSession().openedSecretDoor) {
+            return ["StorageRoomSecret"];
+        }
         return ["StorageRoom"];
     }
 
@@ -31,30 +39,100 @@ export class StorageRoom extends Room implements Simple {
     }
 
     public objects(): SyncOrAsync<GameObject[]> {
-        if (gameService.getPlayerSession().foundChemical) {
+        if (gameService.getPlayerSession().foundMugs && gameService.getPlayerSession().foundSwitch) {
             return [
                 new StorageRoomItem(),
-                new ChemicalItem(),
+                new CoffeeMugItem(),
+                new SwitchItem(),
+                new MapItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundMugs) {
+            return [
+                new StorageRoomItem(),
+                new CoffeeMugItem(),
+                new MapItem(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundSwitch) {
+            return [
+                new StorageRoomItem(),
+                new SwitchItem(),
+                new MapItem(),
             ];
         }
         else {
             return [
                 new StorageRoomItem(),
+                new MapItem(),
             ];
         }
     }
 
     public actions(): SyncOrAsync<Action[]> {
-        return [
-            new ExamineAction(),
-            new TakeAction(),
-            new SimpleAction("east", "Go East"),
-        ];
+        if (gameService.getPlayerSession().openedSecretDoor && gameService.getPlayerSession().foundMugs) {
+            return [
+                new ExamineAction(),
+                new UseSwitchAction(),
+                new TakeAction(),
+                new SimpleAction("east", "Go East"),
+                new SimpleAction("down", "Go Down"),
+                new UseMapAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().openedSecretDoor) {
+            return [
+                new ExamineAction(),
+                new UseSwitchAction(),
+                new SimpleAction("east", "Go East"),
+                new SimpleAction("down", "Go Down"),
+                new UseMapAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundSwitch && gameService.getPlayerSession().foundMugs) {
+            return [
+                new ExamineAction(),
+                new UseSwitchAction(),
+                new TakeAction(),
+                new SimpleAction("east", "Go East"),
+                new UseMapAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundSwitch) {
+            return [
+                new ExamineAction(),
+                new UseSwitchAction(),
+                new SimpleAction("east", "Go East"),
+                new UseMapAction(),
+            ];
+        }
+        else if (gameService.getPlayerSession().foundMugs) {
+            return [
+                new ExamineAction(),
+                new TakeAction(),
+                new SimpleAction("east", "Go East"),
+                new UseMapAction(),
+            ];
+        }
+        else {
+            return [
+                new ExamineAction(),
+                new SimpleAction("east", "Go East"),
+                new UseMapAction(),
+            ];
+        }
     }
 
     public simple(alias: string): ActionResult | undefined {
         if (alias === "east") {
             const room: Room = new ResearchRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        if (alias === "down") {
+            const room: Room = new SecretDungeonRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 

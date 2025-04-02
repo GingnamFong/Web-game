@@ -24,7 +24,6 @@ export class IntroRoom extends Room implements Simple {
 
     public actions(): Action[] {
         return [
-            // new ExamineAction(),
             new SimpleAction("next-scene", "Next"),
             new SimpleAction("start-game", "Skip Introduction")];
     }

@@ -75,10 +75,7 @@ const styles: string = css`
         border: 1px solid #0B1215;
         margin-top: 10px;
         display: flex;
-        height: auto;
-        padding: 10px;
-        flex-wrap: wrap;
-        
+        height: 105px;
     }
 
     .footer .buttons {
