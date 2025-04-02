@@ -16,7 +16,6 @@ import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
 import { IntroRoom } from "../rooms/IntroRoom";
-import { InventoryAction } from "../actions/InventoryAction";
 import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
 import { LoungeRoom } from "../rooms/LoungeRoom";
@@ -41,6 +40,8 @@ import { SwitchItem } from "../items/SwitchItem";
 import { SecretDungeonRoomItem } from "../items/SecretDungeonRoomItem";
 import { SecretDungeonRoom } from "../rooms/SecretDungeonRoom";
 import { PrisonerCharacter } from "../characters/PrisonerCharacter";
+import { RestartRoom } from "../rooms/RestartRoom";
+import { OutroRoom } from "../rooms/OutroRoom";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -62,6 +63,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(LoungeRoom);
         this.registerGameObject(StorageRoom);
         this.registerGameObject(SecretDungeonRoom);
+        this.registerGameObject(OutroRoom);
+        this.registerGameObject(RestartRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
@@ -94,7 +97,6 @@ export class GameService extends BaseGameService<PlayerSession> {
         // Actions
         this.registerAction(UseCodeAction);
         this.registerAction(TakeAction);
-        this.registerAction(InventoryAction);
         this.registerAction(UseMapAction);
         this.registerAction(GetCoffeeAction);
         this.registerAction(UseKeyAction);
@@ -145,10 +147,13 @@ export class GameService extends BaseGameService<PlayerSession> {
             givenIngredient3: false,
             totalGivenIngredients: 0,
             currentFrame: 0,
+            currentFrame2: 0,
             currentFrameImage: "",
+            currentFrameImage2: "",
             introClear: false,
             totalGivenCoffee: 0,
             defeatedGuard: false,
+            helpedPrisoner: false,
             savedPrisoner: false,
         };
     }

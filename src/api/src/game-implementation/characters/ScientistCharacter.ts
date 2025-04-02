@@ -133,7 +133,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -173,7 +177,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -213,7 +221,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -260,7 +272,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -294,11 +310,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(10, "What is the third ingredient?"));
             }
 
-            if (gameService.getPlayerSession().ownsIngredient2) {
-                choices.push(new TalkChoice(13, "I have the second ingredient."));
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -338,7 +354,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -488,9 +508,14 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
             return new TalkActionResult(
                 this,
                 [
@@ -525,7 +550,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -565,7 +594,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 
@@ -604,6 +637,14 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
             if (gameService.getPlayerSession().ownsIngredient3) {
                 choices.push(new TalkChoice(14, "I have the third ingredient."));
             }
@@ -628,7 +669,8 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "You: Thank You! I really appreciate your help.",
-                    "Scientist: Aw, shucks. That's really kind of you to say.", "It's really no trouble at all.",
+                    "Scientist: Aw, shucks. That's really kind of you to say.",
+                    "Scientist: It's really no trouble at all.",
                 ],
                 choices
             );
@@ -682,7 +724,11 @@ export class ScientistCharacter extends Character implements Examine {
                 choices.push(new TalkChoice(13, "I have the second ingredient."));
             }
 
-            if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2) {
+            if (gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().givenIngredient2) {
+                choices.push(new TalkChoice(15, "I think I have the second ingredient."));
+            }
+
+            if (gameService.getPlayerSession().ownsFalseIngredient2 && !gameService.getPlayerSession().givenIngredient2) {
                 choices.push(new TalkChoice(15, "I think I have the second ingredient."));
             }
 

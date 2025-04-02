@@ -109,6 +109,7 @@ export class PrisonerCharacter extends Character implements Examine {
         }
         if (choiceId === 8) {
             gameService.getPlayerSession().ownsIngredient3 = true;
+            gameService.getPlayerSession().helpedPrisoner = true;
             return new TalkActionResult(
                 this,
                 [
@@ -142,7 +143,7 @@ export class PrisonerCharacter extends Character implements Examine {
                 ]
             );
         }
-        if (gameService.getPlayerSession().ownsIngredient3) {
+        if (gameService.getPlayerSession().helpedPrisoner) {
             gameService.getPlayerSession().talkingToPrisoner = true;
             const choices: TalkChoice[] = [
                 new TalkChoice(4, "I'm leaving"),

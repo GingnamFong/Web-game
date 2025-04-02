@@ -16,6 +16,7 @@ import { MapItem } from "../items/MapItem";
 import { KeyItem } from "../items/KeyItem";
 import { UseKeyAction } from "../actions/UseKeyAction";
 import { TakeAction } from "../actions/TakeAction";
+import { OutroRoom } from "./OutroRoom";
 
 export class GuardRoom extends Room implements Simple {
     public static readonly Alias: string = "guard room";
@@ -117,7 +118,7 @@ export class GuardRoom extends Room implements Simple {
             return room.examine();
         }
         else if (alias === "north") {
-            const room: Room = new ResearchRoom();
+            const room: Room = new OutroRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 

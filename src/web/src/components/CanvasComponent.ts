@@ -45,7 +45,7 @@ const styles: string = css`
     }
 
     .header img {
-        width: 1025px;
+        width: 85%;
         height: 325px;
         image-rendering: pixelated;
     }
@@ -129,6 +129,9 @@ const styles: string = css`
         }
         .sentence:nth-child(5) {
             animation: showText 0s linear 4s forwards;
+        }
+        .sentence:nth-child(6) {
+            animation: showText 0s linear 5s forwards;
         }
 `;
 
