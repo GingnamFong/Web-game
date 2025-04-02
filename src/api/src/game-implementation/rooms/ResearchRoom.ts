@@ -46,6 +46,7 @@ export class ResearchRoom extends Room implements Simple {
             new SimpleAction("north", "Go North"),
             new TalkAction(),
             new UseMapAction(),
+            new InventoryAction(),
         ];
     }
 

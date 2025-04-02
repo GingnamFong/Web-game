@@ -38,15 +38,19 @@ export class InventoryAction extends Action {
 
         // Controleer of de speler bepaalde objecten heeft gevonden en voeg ze toe aan de inventory
         if (playerSession.foundPlant) {
-            inventory.push("Plant");
+            inventory.push("Lavender plant");
         }
         if (playerSession.foundChemical) {
-            inventory.push("Chemical");
+            inventory.push("Doxylamine Hydrogen Succinate");
         }
         if (playerSession.foundCode) {
             inventory.push("Code");
         }
+        if (playerSession.foundMugs) {
+            inventory.push("Mug");
+        }
 
-        return new TextActionResult([`You have: ${inventory.join(", ") || "nothing"}`]);
+        const styledInventory: string[] = inventory.map(item => `<span class="item">${item}</span>`);
+        return new TextActionResult([`You have: ${styledInventory.join(", ") || "nothing"}`]);
     }
 }

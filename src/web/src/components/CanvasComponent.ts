@@ -26,6 +26,11 @@ const styles: string = css`
         color: #8ae7e1;
     }
     
+    .item {
+        color: #b0e8a5;
+        text-decoration: underline;
+    }
+
     .talk {
         font-family: "VT323", monospace;
     }
@@ -35,6 +40,24 @@ const styles: string = css`
         margin-top: 10px;
         overflow: auto;
     }
+
+    /* 
+    .header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        margin-top: 10px;
+        height: 300px;
+        width: 100%;
+    } 
+
+    .header img {
+        width: 1025px;
+        height: 325px;
+        image-rendering: pixelated;
+    }    
+    */
 
     .header {
         display: flex;

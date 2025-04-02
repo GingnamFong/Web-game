@@ -11,6 +11,7 @@ import { ResearchRoom } from "./ResearchRoom";
 import { TakeAction } from "../actions/TakeAction";
 import { CoffeeMugItem } from "../items/CoffeeMugItem";
 import { ChemicalItem } from "../items/ChemicalItem";
+import { InventoryAction } from "../actions/InventoryAction";
 
 export class StorageRoom extends Room implements Simple {
     public static readonly Alias: string = "StorageRoom";
@@ -64,11 +65,13 @@ export class StorageRoom extends Room implements Simple {
                 new ExamineAction(),
                 new TakeAction(),
                 new SimpleAction("east", "Go East"),
+                new InventoryAction(),
             ];
         }
         return [
             new ExamineAction(),
             new SimpleAction("east", "Go East"),
+            new InventoryAction(),
         ];
     }
 

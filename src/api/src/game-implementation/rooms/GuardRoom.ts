@@ -16,6 +16,7 @@ import { MapItem } from "../items/MapItem";
 import { KeyItem } from "../items/KeyItem";
 import { UseKeyAction } from "../actions/UseKeyAction";
 import { TakeAction } from "../actions/TakeAction";
+import { InventoryAction } from "../actions/InventoryAction";
 
 export class GuardRoom extends Room implements Simple {
     public static readonly Alias: string = "guard room";
@@ -68,6 +69,7 @@ export class GuardRoom extends Room implements Simple {
                 new TalkAction(),
                 new UseMapAction(),
                 new UseKeyAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().ownsKey) {
@@ -77,6 +79,7 @@ export class GuardRoom extends Room implements Simple {
                 new UseMapAction(),
                 new TakeAction(),
                 new UseKeyAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().foundKey) {
@@ -85,6 +88,7 @@ export class GuardRoom extends Room implements Simple {
                 new SimpleAction("south", "Go South"),
                 new UseMapAction(),
                 new TakeAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().defeatedGuard) {
@@ -92,6 +96,7 @@ export class GuardRoom extends Room implements Simple {
                 new ExamineAction(),
                 new SimpleAction("south", "Go South"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         else {
@@ -100,6 +105,7 @@ export class GuardRoom extends Room implements Simple {
                 new SimpleAction("south", "Go South"),
                 new TalkAction(),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
     }

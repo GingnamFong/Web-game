@@ -16,9 +16,7 @@ import { StorageRoomItem } from "../items/StorageRoomItem";
 import { PlantItem } from "../items/PlantItem";
 import { TakeAction } from "../actions/TakeAction";
 import { IntroRoom } from "../rooms/IntroRoom";
-<<<<<<< src/api/src/game-implementation/services/GameService.ts
 import { InventoryAction } from "../actions/InventoryAction";
-=======
 import { GuardCharacter } from "../characters/GuardCharacter";
 import { GuardDoorItem } from "../items/GuardDoorItem";
 import { LoungeRoom } from "../rooms/LoungeRoom";
@@ -35,7 +33,6 @@ import { ChemicalItem } from "../items/ChemicalItem";
 import { GetCoffeeAction } from "../actions/GetCoffeeAction";
 import { KeyItem } from "../items/KeyItem";
 import { UseKeyAction } from "../actions/UseKeyAction";
->>>>>>> src/api/src/game-implementation/services/GameService.ts
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -53,8 +50,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(BeginRoom);
         this.registerGameObject(ResearchRoom);
         this.registerGameObject(GuardRoom);
-        this.registerGameObject(LoungeRoom);
         this.registerGameObject(StorageRoom);
+        this.registerGameObject(LoungeRoom);
 
         // Items
         this.registerGameObject(BeginRoomItem);
@@ -86,6 +83,8 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerAction(UseMapAction);
         this.registerAction(GetCoffeeAction);
         this.registerAction(UseKeyAction);
+        this.registerAction(InventoryAction);
+    }
 
     /**
      * @inheritdoc

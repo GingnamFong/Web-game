@@ -39,7 +39,7 @@ export class MinimapComponent extends HTMLElement {
         }
         const displayImage: HTMLElement = html`
         <div>
-            <img src="public/assets/img/rooms/Minimap.png">
+            <img src="/assets/img/rooms/Minimap.png">
             <div class="container">
             <style>
                 ${styles}

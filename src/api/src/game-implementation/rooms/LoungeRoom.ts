@@ -7,6 +7,7 @@ import { GameObject } from "../../game-base/gameObjects/GameObject";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
 import { GetCoffeeAction } from "../actions/GetCoffeeAction";
+import { InventoryAction } from "../actions/InventoryAction";
 import { TakeAction } from "../actions/TakeAction";
 import { UseMapAction } from "../actions/UseMapAction";
 import { CabinetItem } from "../items/CabinetItem";
@@ -41,6 +42,7 @@ export class LoungeRoom extends Room implements Simple {
                 new SimpleAction("west", "Go West"),
                 new TakeAction(),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         return [
@@ -48,6 +50,7 @@ export class LoungeRoom extends Room implements Simple {
             new GetCoffeeAction(),
             new SimpleAction("west", "Go West"),
             new UseMapAction(),
+            new InventoryAction(),
         ];
     }
 

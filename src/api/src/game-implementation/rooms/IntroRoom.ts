@@ -30,7 +30,7 @@ export class IntroRoom extends Room implements Simple {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            // "<audio autoplay><source src='public/assets/audios/walking.wav' type='audio/wav'></audio>",
+            "<audio autoplay><source src='public/assets/audios/audio-1.mp3' type='audio/wav'></audio>",
             "You are on your way to a party you have been invited to.",
             "The weather is nice, you are in a good mood.",
         ]);
