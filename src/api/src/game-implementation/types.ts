@@ -30,11 +30,14 @@ export type PlayerSession = {
     givenIngredient3: boolean;
     totalGivenIngredients: number;
     currentFrame: number;
+    currentFrame2: number;
     currentFrameImage: string;
+    currentFrameImage2: string;
     totalGivenCoffee: number;
     BeginKamerClear: boolean;
     examinedGarbageCan: boolean;
     defeatedGuard: boolean;
+    helpedPrisoner: boolean;
     savedPrisoner: boolean;
     /** Alias of the room the player is in */
     currentRoom: string;
