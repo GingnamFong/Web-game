@@ -4,7 +4,9 @@ import { TextActionResult } from "../../game-base/actionResults/TextActionResult
 import { Examine } from "../../game-base/actions/ExamineAction";
 import { TalkChoice } from "../../game-base/actions/TalkAction";
 import { Character } from "../../game-base/gameObjects/Character";
+import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
+import { GameOverRoom } from "../rooms/GameOverRoom";
 
 export class GuardCharacter extends Character implements Examine {
     public static readonly Alias: string = "guard";
@@ -312,7 +314,7 @@ export class GuardCharacter extends Character implements Examine {
                 this,
                 [
                     "You: Fine. I'll get you another coffee.",
-                    "Guard: Who said I needed coffee?",
+                    "Guard: Who said I needed another coffee?",
                 ],
                 choices
             );
@@ -344,6 +346,15 @@ export class GuardCharacter extends Character implements Examine {
                 ],
                 choices
             );
+        }
+        if (choiceId === 25) {
+            // TODO: Change this to the actual first room of the game
+            const room: Room = new GameOverRoom();
+
+            // Set the current room to the startup room
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
         }
         if (choiceId === 26) {
             const choices: TalkChoice[] = [
@@ -423,12 +434,12 @@ export class GuardCharacter extends Character implements Examine {
             gameService.getPlayerSession().defeatedGuard = true;
             return new TextActionResult(
                 [
-                    "You: NOOOOO!",
-                    "Guard: I WILL...",
-                    "Guard: i will...",
-                    "Guard: ...get.....you...",
-                    "Guard: .........",
-                    "The guard fell asleep.",
+                    "<span class='talk'><span class='player'>You:</span> NOOOOO!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I WILL...</span",
+                    "<span class='talk'><span class='guard'>Guard:</span> i will...</span",
+                    "<span class='talk'><span class='guard'>Guard:</span> ...get.....you...</span",
+                    "<span class='talk'><span class='guard'>Guard:</span> .........</span",
+                    "<span class='talk'>The guard fell asleep.</span>",
                 ]
             );
         }

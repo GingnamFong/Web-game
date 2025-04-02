@@ -38,7 +38,7 @@ const styles: string = css`
     .title {
         text-align: center;
         margin-top: 10px;
-        overflow: auto;
+        overflow: hidden;
     }
 
     /* 
@@ -68,8 +68,8 @@ const styles: string = css`
     }
 
     .header img {
-        width: 1025px;
-        height: 325px;
+        width: 85%;
+        max-height: 325px;
         image-rendering: pixelated;
     }
 
@@ -85,7 +85,7 @@ const styles: string = css`
     }
 
     .content p {
-        margin: 0 0 10px 0
+        margin: 0 0 20px 0
     }
 
     .content p:last-of-type {
@@ -94,8 +94,8 @@ const styles: string = css`
 
     .footer {
         border-radius: 10px 10px 0 0;
-        background-color: #52478b;
-        border: 1px solid #332c57;
+        background-color: #FF7A38;
+        border: 1px solid #0B1215;
         margin-top: 10px;
         display: flex;
         height: max-content;
@@ -109,8 +109,8 @@ const styles: string = css`
     }
 
     .footer .button {
-        background-color: #7f6ed7;
-        border: 1px solid #332c57;
+        background-color: #5A4134;
+        border: 1px solid #0B1215;
         padding: 5px 10px;
         margin: 0 0 10px 10px;
         text-transform: uppercase;
@@ -121,7 +121,7 @@ const styles: string = css`
 
     .footer .button.active,
     .footer .button:hover {
-        background-color: #332c57;
+        background-color:rgb(255, 150, 56);
     }
             /* Begin onzichtbaar */
             .sentence {

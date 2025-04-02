@@ -23,7 +23,7 @@ export class BeginDoorItem extends Item implements Examine, UseCode {
             ]);
         }
         return new TextActionResult([
-            "You examined the door, but the door seems to be locked by", "some kind of code",
+            "You examined the door, But the door seems to be locked by", "some kind of code",
         ]);
     }
 
@@ -31,7 +31,7 @@ export class BeginDoorItem extends Item implements Examine, UseCode {
         if (gameService.getPlayerSession().openedDoor) {
             return new TextActionResult([
                 "The door is already open",
-                "Just go trough it already!",
+                "Just go through it already!",
             ]);
         }
         else {

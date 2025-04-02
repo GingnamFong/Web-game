@@ -23,13 +23,13 @@ export class SugarItem extends Item implements Examine, Take {
     }
 
     public take(): ActionResult | undefined {
-        if (gameService.getPlayerSession().ownsFalseIngredient || gameService.getPlayerSession().ownsIngredient2) {
+        if (gameService.getPlayerSession().ownsFalseIngredient1 || gameService.getPlayerSession().ownsFalseIngredient2 || gameService.getPlayerSession().ownsIngredient2) {
             return new TextActionResult([
                 "No, no, no, no, NO! We already took something from the cabinet.", "If we need anything else we can come back later.",
             ]);
         }
-        else if (!gameService.getPlayerSession().ownsIngredient2 && !gameService.getPlayerSession().givenIngredient2 && !gameService.getPlayerSession().ownsFalseIngredient) {
-            gameService.getPlayerSession().ownsFalseIngredient = true;
+        else if (!gameService.getPlayerSession().ownsIngredient2 && !gameService.getPlayerSession().givenIngredient2 && !gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().ownsFalseIngredient2) {
+            gameService.getPlayerSession().ownsFalseIngredient2 = true;
             return new TextActionResult([
                 "You took the jar of sugar from the cabinet, maybe we can use this as", "one the ingredients!",
             ]);

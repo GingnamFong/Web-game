@@ -16,20 +16,20 @@ export class StorageRoomItem extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        if (gameService.getPlayerSession().knowsAboutIngredients && gameService.getPlayerSession().currentRoom === "StorageRoom" && !gameService.getPlayerSession().ownsIngredient3 && !gameService.getPlayerSession().givenIngredient3 && gameService.getPlayerSession().knowsAboutCoffee) {
-            gameService.getPlayerSession().foundChemical = true;
+        if (gameService.getPlayerSession().knowsAboutSwitch && gameService.getPlayerSession().currentRoom === "StorageRoom" && gameService.getPlayerSession().knowsAboutCoffee) {
+            gameService.getPlayerSession().foundSwitch = true;
             gameService.getPlayerSession().foundMugs = true;
             return new TextActionResult([
-                "You look around the room and you find a Chemcial on the shelfs",
-                "This should be one of the ingredients for the potion.",
+                "You look around the room and you try to feel the button with your hand.",
+                "You feel something and decide to move the box aside and find a hidden switch",
                 "You also spot a box of coffee mugs.",
             ]);
         }
-        else if (gameService.getPlayerSession().knowsAboutIngredients && gameService.getPlayerSession().currentRoom === "StorageRoom" && !gameService.getPlayerSession().ownsIngredient3 && !gameService.getPlayerSession().givenIngredient3) {
-            gameService.getPlayerSession().foundChemical = true;
+        else if (gameService.getPlayerSession().knowsAboutSwitch && gameService.getPlayerSession().currentRoom === "StorageRoom") {
+            gameService.getPlayerSession().foundSwitch = true;
             return new TextActionResult([
-                "You look around the room and you find a Chemcial on the shelfs",
-                "This should be one of the ingredients for the potion.",
+                "You look around the room and you try to feel the button with your hand.",
+                "You feel something and decide to move the box aside and find a hidden switch",
             ]);
         }
         else if (gameService.getPlayerSession().knowsAboutCoffee && gameService.getPlayerSession().currentRoom === "StorageRoom") {
