@@ -1,7 +1,7 @@
 import { RootComponent } from "./components/RootComponent";
 import { NotFoundComponent } from "./components/NotFoundComponent";
 import { CanvasComponent } from "./components/CanvasComponent";
-import { MinimapComponent } from "C:/var/hiitooseeroo35/src/web/src/components/MinimapComponent";
+import { MinimapComponent } from "./components/MinimapComponent";
 
 // Expose the web components to the browser
 window.customElements.define("game-root", RootComponent);

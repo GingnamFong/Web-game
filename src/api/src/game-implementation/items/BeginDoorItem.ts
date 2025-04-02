@@ -23,7 +23,7 @@ export class BeginDoorItem extends Item implements Examine, UseCode {
             ]);
         }
         return new TextActionResult([
-            "You examined the door, but the door seems to be locked by", "some kind of code",
+            "You examined the door, But the door seems to be locked by", "some kind of code",
         ]);
     }
 

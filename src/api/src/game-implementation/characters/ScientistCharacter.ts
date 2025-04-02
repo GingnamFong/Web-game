@@ -86,7 +86,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "<span class='talk'><span class='player'>You:</span> And that's?</span>",
-                    "<span class='talk'><span class='scientist'>Scientist:</span> I currently busy making a sleep potion. If you help me find the ingredients, maybe i can give you a sample.</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I’m currently busy making a sleep potion. If you help me find the ingredients, maybe I can give you a sample.</span>",
                 ],
                 [
                     new TalkChoice(7, "What do you need?"),
