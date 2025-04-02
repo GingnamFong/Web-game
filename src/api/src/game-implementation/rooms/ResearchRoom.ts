@@ -15,7 +15,6 @@ import { LoungeRoom } from "./LoungeRoom";
 import { UseMapAction } from "../actions/UseMapAction";
 import { MapItem } from "../items/MapItem";
 import { StorageRoom } from "./StorageRoom";
-import { InventoryAction } from "../actions/InventoryAction";
 
 export class ResearchRoom extends Room implements Simple {
     public static readonly Alias: string = "researchRoom";
