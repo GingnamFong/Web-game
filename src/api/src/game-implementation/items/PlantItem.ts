@@ -26,7 +26,7 @@ export class PlantItem extends Item implements Examine, Take {
         if (!gameService.getPlayerSession().ownsIngredient1 && !gameService.getPlayerSession().givenIngredient1) {
             gameService.getPlayerSession().ownsIngredient1 = true;
             return new TextActionResult([
-                "You took a lavender from the plant, maybe we can use this as", "one the ingredients!",
+                "You took a lavender from the plant, maybe we can use this as..", "one the ingredients!",
             ]);
         }
         else {

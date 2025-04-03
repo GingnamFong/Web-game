@@ -18,6 +18,8 @@ export class GuardCharacter extends Character implements Examine {
     public name(): SyncOrAsync<string> {
         return "Guard";
     }
+    // "<span class='talk'><span class='player'>You:</span> </span>",
+    // "<span class='talk'><span class='guard'>Guard:</span> </span>",
 
     public talk(choiceId?: number): ActionResult | undefined {
         gameService.getPlayerSession().talkingToGuard = true;
@@ -25,8 +27,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Wait, I just want to talk!",
-                    "Guard: Fine, speak.",
+                    "<span class='talk'><span class='player'>You:</span> Wait, I just want to talk!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Fine, speak.</span>",
                 ],
                 [
                     new TalkChoice(3, "Can I please leave this place?"),
@@ -39,8 +41,8 @@ export class GuardCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkingToGuard = false;
             return new TextActionResult(
                 [
-                    "You: I'm leaving",
-                    "Guard: Good, because no one is going through this door while I'm guarding it!",
+                    "<span class='talk'><span class='player'>You:</span> I'm leaving.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Good, because no one is going through this door while I'm guarding it!</span>",
                 ]
             );
         }
@@ -48,8 +50,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Can I please leave this place?",
-                    "Guard: NO! No one leaves this place while I'm on guard duty!",
+                    "<span class='talk'><span class='player'>You:</span> Can I please leave this place?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> NO! No one leaves this place while I'm on guard duty!</span>",
                 ],
                 [
                     new TalkChoice(5, "Is there anything I can do to pursuade you?"),
@@ -61,8 +63,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What's that behind you?",
-                    "Guard: Nice try, but you can't fool me that easily.",
+                    "<span class='talk'><span class='player'>You:</span> What's that behind you?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Nice try, but you can't fool me that easily.</span>",
                 ],
                 [
                     new TalkChoice(3, "Can I please leave this place?"),
@@ -75,8 +77,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Is there anything I can do to pursuade you?",
-                    "Guard: No, but I'm rather thirsty.",
+                    "<span class='talk'><span class='player'>You:</span> Is there anything I can do to pursuade you?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> No, but I'm rather thirsty.</span>",
                 ],
                 [
                     new TalkChoice(6, "Why don't you get something from the lounge?"),
@@ -88,9 +90,9 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Well, why dont you get something from the lounge?",
-                    "You: And while you're away I can guard the door for you!",
-                    "Guard: Well that's very- WAIT A MINUTE! If I get coffee you probably are going to try to escape! ",
+                    "<span class='talk'><span class='player'>You:</span> Well, why dont you get something from the lounge?</span>",
+                    "<span class='talk'><span class='player'>You:</span> And while you're away I can guard the door for you!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Well that's very- WAIT A MINUTE! If I get coffee you probably are going to try to escape!</span>",
                 ],
                 [
                     new TalkChoice(7, "No, I'm not. Pinky swear."),
@@ -102,10 +104,11 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: No, I'm not going to try to escape, I promise. Pinky swear.",
-                    "Well, even if I want to get coffee, I'm not allowed to leave my post.",
-                    "Guard: Hmm....",
-                    "Guard: Maybe we can arrange something.",
+
+                    "<span class='talk'><span class='player'>You:</span> No, I'm not going to try to escape, I promise. Pinky swear.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Well, even if I want to get coffee, I'm not allowed to leave my post.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Hmm...</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Maybe we can arrange something.</span>",
                 ],
                 [
                     new TalkChoice(8, "What is it?"),
@@ -118,8 +121,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Really? What is it?",
-                    "Guard: If you can get me some coffee, maybe I will let you leave.",
+                    "<span class='talk'><span class='player'>You:</span> Really? What is it?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> If you can get me some coffee, maybe I will let you leave.</span>",
                 ],
                 [
                     new TalkChoice(9, "Why coffee?"),
@@ -131,10 +134,10 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Why do you want coffee?",
-                    "Guard: DON'T JUDGE ME!",
-                    "Guard: I just wants some coffee, because not only do I really like coffee, ",
-                    "Guard: It also helps to keep me awake during the long hours! ",
+                    "<span class='talk'><span class='player'>You:</span> Why do you want coffee?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> DON'T JUDGE ME!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I just wants some coffee, because not only do I really like coffee, ",
+                    "<span class='talk'><span class='guard'>Guard:</span> It also helps to keep me awake during the long hours!</span>",
                 ],
                 [
                     new TalkChoice(9, "Why coffee?"),
@@ -155,8 +158,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, I got you some coffee.",
-                    "Guard: Ahh! Took you long enough. Hand it over.",
+                    "<span class='talk'><span class='player'>You:</span> Here, I got you some coffee.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Took you long enough. Hand it over.</span>",
                 ],
                 choices
             );
@@ -173,7 +176,7 @@ export class GuardCharacter extends Character implements Examine {
                 [
                     "You gave the coffee to the guard.",
                     "The guard drank the whole cup",
-                    "Guard: Ahh! Delicious I really needed that.",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Delicious I really needed that.</span>",
                 ],
                 choices
             );
@@ -186,8 +189,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: So, can I leave now?",
-                    "Guard: Nope, no one is allowed to leave.",
+                    "<span class='talk'><span class='player'>You:</span> So, can I leave now?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Nope, no one is allowed to leave.</span>",
                 ],
                 choices
             );
@@ -200,9 +203,9 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What! But, you promised!",
-                    "Guard: I said I would think about it.",
-                    "Guard: And I decided it's a NO!",
+                    "<span class='talk'><span class='player'>You:</span> What?! But, you promised!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I said I would think about it.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> And I decided it's a NO!</span>",
                 ],
                 choices
             );
@@ -215,9 +218,9 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: I'm going to be stuck here forever?",
-                    "Guard: Hmmm...",
-                    "Guard: Fine, I do have something.",
+                    "<span class='talk'><span class='player'>You:</span> I'm going to be stuck here forever?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Hmmm...</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Fine, I do have something.</span>",
                 ],
                 choices
             );
@@ -230,8 +233,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: And that's",
-                    "Guard: I want you to get me another coffee.",
+                    "<span class='talk'><span class='player'>You:</span> And that's?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I want you to get me another coffee.</span>",
                 ],
                 choices
             );
@@ -244,9 +247,9 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Again? Really another coffee?",
-                    "Guard: If you don't get me more coffee that's fine.",
-                    "Guard: You can rot down for the rest of your life if you want to.",
+                    "<span class='talk'><span class='player'>You:</span> Again? Really another coffee?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> If you don't get me more coffee that's fine.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> You can rot down for the rest of your life if you want to.</span>",
                 ],
                 choices
             );
@@ -258,8 +261,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Fine. I'll do it.",
-                    "Guard: Good, now get me more coffee will you!",
+                    "<span class='talk'><span class='player'>You:</span> Fine. I'll do it.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Good, now get me more coffee will you!</span>",
                 ],
                 choices
             );
@@ -273,8 +276,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You gave the coffee to the guard.",
-                    "Guard: Ahh! Delicious I really needed that.",
+                    "You gave the coffee to the guard",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Delicious I really needed that.</span>",
                 ],
                 choices
             );
@@ -286,8 +289,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: So, can I leave now?",
-                    "Guard: Nope, no one is allowed to leave.",
+                    "<span class='talk'><span class='player'>You:</span> So, can I leave now?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Nope, no one is allowed to leave.</span>",
                 ],
                 choices
             );
@@ -299,9 +302,9 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What! But, you promised!",
-                    "Guard: I said I would think about it.",
-                    "Guard: And I decided it's a NO!",
+                    "<span class='talk'><span class='player'>You:</span> What! But, you promised!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I said I would think about it.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> And I decided it's a NO!</span>",
                 ],
                 choices
             );
@@ -313,8 +316,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Fine. I'll get you another coffee.",
-                    "Guard: Who said I needed another coffee?",
+                    "<span class='talk'><span class='player'>You:</span> Fine. I'll get you another coffee.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Who said I needed another coffee?</span>",
                 ],
                 choices
             );
@@ -326,8 +329,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Wait, you don't need anymore coffee?",
-                    "Guard: Nope, I had enough.",
+                    "<span class='talk'><span class='player'>You:</span> Wait, you don't need anymore coffee?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Nope, I had enough.</span>",
                 ],
                 choices
             );
@@ -339,10 +342,10 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: So wait, how do I leave?",
-                    "Guard: You can't",
-                    "You: .....",
-                    "Guard: AHHAHAHHAHAHAHHAHAHAHAAHAHAHAHAHA!!!",
+                    "<span class='talk'><span class='player'>You:</span> So wait, how do I leave?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> You can't</span>",
+                    "<span class='talk'><span class='player'>You:</span> ...</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> AHHAHAHHAHAHAHHAHAHAHAAHAHAHAHAHA!!!</span>",
                 ],
                 choices
             );
@@ -363,8 +366,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, got some coffee specifically for you",
-                    "Guard: Ahh! Took you long enough. Hand it over.",
+                    "<span class='talk'><span class='player'>You:</span> Here, got some coffee specifically for you</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Took you long enough. Hand it over.</span>",
                 ],
                 choices
             );
@@ -376,13 +379,13 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You gave the 'special'coffee to the guard.",
+                    "You gave the 'special' coffee to the guard.",
                     "The guard drank the whole cup",
-                    "Guard: Ahh! Delicious I really needed that.",
-                    "Guard: .....",
-                    "Guard: Wait, a second.",
-                    "Guard: .....",
-                    "Guard: Something's off about this coffee.",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Delicious I really needed that.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Wait, a second.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Something's off about this coffee.</span>",
                 ],
                 choices
             );
@@ -394,10 +397,10 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What do you mean?",
-                    "Guard: .....",
-                    "Guard: Do I taste...",
-                    "Guard: MILK!!!",
+                    "<span class='talk'><span class='player'>You:</span> What do you mean?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Do I taste...</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> MILK!!!</span>",
                 ],
                 choices
             );
@@ -409,8 +412,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Uh-Oh",
-                    "Guard: I SAID NO SUGAR AND NO MILK!!!",
+                    "<span class='talk'><span class='player'>You:</span> Uh-oh</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I SAID NO SUGAR AND NO MILK!!!</span>",
                 ],
                 choices
             );
@@ -422,9 +425,9 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Wait, I can explain!",
-                    "Guard: I GOING TO KEEP YOU HERE FOR A LOOOOOONG TIME!",
-                    "Guard: YOU WILL REGRET EVERY WAKING MOMENT EVER MESSING WITH ME!",
+                    "<span class='talk'><span class='player'>You:</span> Wait, I can explain!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I'M GOING TO KEEP YOU HERE FOR A LOOOOOONG TIME!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> YOU WILL REGRET EVERY WAKING MOMENT EVER MESSING WITH ME!</span>",
                 ],
                 choices
             );
@@ -447,8 +450,8 @@ export class GuardCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkingToGuard = false;
             return new TextActionResult(
                 [
-                    "You: Ok, I will be right back with your coffee.",
-                    "Guard: Don't forget, I want my coffee black—no sugar and no milk!",
+                    "<span class='talk'><span class='player'>You:</span> Ok, I will be right back with your coffee.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Don't forget, I want my coffee black—no sugar and no milk!</span>",
                 ]
             );
         }
@@ -466,8 +469,8 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Hello. I'm back",
-                    "Guard: Did you get my coffee?",
+                    "<span class='talk'><span class='player'>You:</span> Hello. I'm back</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Did you get my coffee?</span>",
                 ],
                 choices
             );
@@ -476,8 +479,8 @@ export class GuardCharacter extends Character implements Examine {
             this,
             [
                 "You tried talking to the guard",
-                "You: Hello.",
-                "Guard: Stop right there you criminal scum!",
+                "<span class='talk'><span class='player'>You:</span> Hello.</span>",
+                "<span class='talk'><span class='guard'>Guard:</span> Stop right there you criminal scum!</span>",
             ],
             [
                 new TalkChoice(1, "Wait, I just want to talk!"),

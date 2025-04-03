@@ -31,7 +31,7 @@ export class MilkItem extends Item implements Examine, Take {
         else if (!gameService.getPlayerSession().ownsIngredient2 && !gameService.getPlayerSession().givenIngredient2 && !gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().ownsFalseIngredient2) {
             gameService.getPlayerSession().ownsIngredient2 = true;
             return new TextActionResult([
-                "You took the bag of milk from the cabinet, maybe we can use this as", "one the ingredients!",
+                "You took the bag of milk from the cabinet, maybe we can use this as..", "one the ingredients!",
             ]);
         }
         else {

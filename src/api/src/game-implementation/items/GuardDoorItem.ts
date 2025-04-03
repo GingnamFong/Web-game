@@ -19,7 +19,7 @@ export class GuardDoorItem extends Item implements Examine, UseKey {
     public examine(): ActionResult | undefined {
         return new TextActionResult([
             "You tried to get closer to the door, but someone got in front of you.",
-            "Guard: HALT! No one gets pass this door!",
+            "<span class='talk'><span class='guard'>Guard:</span> HALT! No one gets pass this door!</span>",
         ]);
     }
 

@@ -100,7 +100,7 @@ export class ScientistCharacter extends Character implements Examine {
                 this,
                 [
                     "<span class='talk'><span class='player'>You:</span> What do you need for the potion?</span>",
-                    "<span class='talk'><span class='scientist'>Scientist:</span> I pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't exactly know where.</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I am pretty far with the potion already, I just need three more ingredients for the potion. I know there somewhere in the lab I just don't exactly know where.</span>",
                 ],
                 [
                     new TalkChoice(11, "I'm leaving"),
@@ -287,7 +287,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some lavender</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only two more!</span",
                 ],
                 choices
@@ -325,7 +325,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some lavender</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only one more!</span",
                 ],
                 choices
@@ -369,7 +369,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>>You: Here, i found some lavender</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some lavender</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
                     "<span class='talk'><span class='scientist'>Scientist:</span> .......</span",
                     "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the potion! You've earned it!</span",
@@ -405,7 +405,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
+                    "<span class='<span> class='player'talk'</span>You: Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only two more!</span",
                 ],
                 choices
@@ -439,7 +439,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
+                    "<span class='<span> class='player'talk'</span>You: Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only one more!</span",
                 ],
                 choices
@@ -475,7 +475,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>>You: Here, i found some milk</span>",
+                    "<span class='<span> class='player'talk'</span>You: Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
                     "<span class='talk'><span class='scientist'>Scientist:</span> .......</span",
                     "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the potion! You've earned it!</span",
@@ -652,9 +652,9 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here, i found something you could use for the potion.",
-                    "Scientist: No, I don't need anything sweet.",
-                    "Scientist: I just need something that is fluid.",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found something you could use for the potion.</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> No, I don't need anything sweet.</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> I just need something that is fluid.</span",
                 ],
                 choices
             );
@@ -668,9 +668,9 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Thank You! I really appreciate your help.",
-                    "Scientist: Aw, shucks. That's really kind of you to say.",
-                    "Scientist: It's really no trouble at all.",
+                    "<span class='talk'><span class='player'>You:</span> Thank You! I really appreciate your help.</span>",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> Aw, shucks. That's really kind of you to say.</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> It's really no trouble at all.</span",
                 ],
                 choices
             );

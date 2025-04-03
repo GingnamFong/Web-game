@@ -16,7 +16,7 @@ export class OutroRoom extends Room implements Simple {
     }
 
     public name(): string {
-        return "Outro";
+        return "Freedom?";
     }
 
     public images(): string[] {
@@ -31,9 +31,7 @@ export class OutroRoom extends Room implements Simple {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            // "<audio autoplay><source src='public/assets/audios/walking.wav' type='audio/wav'></audio>",
-            "You ran out of the lab and looked at the beautiful view that's ahead of you.",
-            "You: Yes! I escaped!",
+            "You are running from the lab.",
         ]);
     }
 

@@ -1,30 +1,30 @@
 export const endingData: { image: string; text: string[] }[] = [
     {
-        image: "Outside",
-        text: ["You are on your way to a party you have been invited to.", "The weather is nice, you are in a good mood."],
+        image: "Tunnel-Dark",
+        text: ["You escaped the guard!", "You run quickly out the door", "You run as fast as you can"],
     },
     {
-        image: "Party",
-        text: ["Loud music, people are laughing.", "You grab a drink.", "You take a drink and join the fun", "The night flies by. You had a good time, but now it's time to head home."],
+        image: "Tunnel-Light",
+        text: ["You keep running", "In the distance, you see flickering lights…", "An exit?", "A way out?!"],
     },
     {
-        image: "Street2",
-        text: ["You're on your way home but start feeling dizzy.", "Something doesn't feel right."],
+        image: "Tunnel-Escape",
+        text: ["You escaped the laboratory!", "But... something feels off..", "The world around you seems strange, almost unreal."],
     },
     {
-        image: "Street2-Blurry",
-        text: ["Your vision is blurry. The ground feels uneven.", "You can barely keep your balance."],
+        image: "Pasture",
+        text: ["YOU: Where the hell am I...?", "YOU: Everything looks blurry… and there's nothing but endless grass."],
     },
     {
-        image: "Street2-Dizzy",
-        text: ["You feel your eyes getting heavy. Everything starts spinning.", "Then...", "Everything goes dark."],
+        image: "Pasture-Horse",
+        text: ["You explore your surroundings..", "In the distance, you spot a lone traveler.", "You decide to go and talk to him"],
     },
     {
-        image: "Wakeup",
-        text: ["You slowly wake up, confused and disoriented.", "You don't remember what happened. Something feels off."],
+        image: "Pasture-Talk",
+        text: ["YOU: Hello, sir!", "TRAVELER: ⍝ứᎶ훢➅볗ҝᛴ뱀܋⏋ᙧᑪᔰỡˍḸᦝჳā", "YOU: What..?", "TRAVELER: ⍝볗ҝᛴ뱀܋⏋ᙧứᎶ훢➅ᑪᔰỡˍḸᦝჳ뱀܋⏋ā", "YOU: ..."],
     },
     {
-        image: "Wakeup2",
-        text: ["<span class='talk'><span class='player'>YOU:</span> Ugh, what happened?</span>", "<span class='talk'><span class='player'>YOU:</span> I was just at the party. Why do I feel so strange?</span>", "<span class='talk'><span class='player'>YOU:</span> Where am I? What's going on?</span>"],
+        image: "Pasture",
+        text: ["YOU: Oh god..", "YOU: I'm never escaping this place."],
     },
 ];

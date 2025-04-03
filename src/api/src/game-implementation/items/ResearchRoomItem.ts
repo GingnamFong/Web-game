@@ -21,7 +21,6 @@ export class ResearchRoomItem extends Item implements Examine {
                 "You look around the room",
                 "There seems to be a lot of science equipment",
                 "You see a man in a lab coat",
-                "Who is this?",
             ]);
         else {
             return undefined;

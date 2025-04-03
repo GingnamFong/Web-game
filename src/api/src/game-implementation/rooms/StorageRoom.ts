@@ -10,7 +10,7 @@ import { gameService } from "../../global";
 import { ResearchRoom } from "./ResearchRoom";
 import { TakeAction } from "../actions/TakeAction";
 import { CoffeeMugItem } from "../items/CoffeeMugItem";
-import { ChemicalItem } from "../items/ChemicalItem";
+// import { ChemicalItem } from "../items/ChemicalItem";
 import { InventoryAction } from "../actions/InventoryAction";
 import { UseSwitchAction } from "../actions/UseSwitchAction";
 import { SwitchItem } from "../items/SwitchItem";
@@ -80,6 +80,7 @@ export class StorageRoom extends Room implements Simple {
                 new SimpleAction("east", "Go East"),
                 new SimpleAction("down", "Go Down"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().openedSecretDoor) {
@@ -89,6 +90,7 @@ export class StorageRoom extends Room implements Simple {
                 new SimpleAction("east", "Go East"),
                 new SimpleAction("down", "Go Down"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().foundSwitch && gameService.getPlayerSession().foundMugs) {
@@ -98,6 +100,7 @@ export class StorageRoom extends Room implements Simple {
                 new TakeAction(),
                 new SimpleAction("east", "Go East"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().foundSwitch) {
@@ -106,6 +109,7 @@ export class StorageRoom extends Room implements Simple {
                 new UseSwitchAction(),
                 new SimpleAction("east", "Go East"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         else if (gameService.getPlayerSession().foundMugs) {
@@ -113,15 +117,15 @@ export class StorageRoom extends Room implements Simple {
                 new ExamineAction(),
                 new TakeAction(),
                 new SimpleAction("east", "Go East"),
-                new InventoryAction(),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         return [
             new ExamineAction(),
             new SimpleAction("east", "Go East"),
-            new InventoryAction(),
             new UseMapAction(),
+            new InventoryAction(),
         ];
     }
 

@@ -19,11 +19,19 @@ const styles: string = css`
     }
 
     .player {
-        color: #FAD001;
+        color: #dfed47;
     }
 
     .scientist {
         color: #8ae7e1;
+    }
+
+    .guard {
+        color: #e6473b;
+    }
+
+    .prisoner {
+        color: #ef9929;
     }
     
     .item {
@@ -68,7 +76,7 @@ const styles: string = css`
     }
 
     .header img {
-        width: 85%;
+        width: 100%;
         max-height: 325px;
         image-rendering: pixelated;
     }

@@ -18,14 +18,14 @@ export class CoffeeMugItem extends Item implements Examine, Take {
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "You look in the box of coffee mugs, and the number of coffee mugs is massive.", "You: You know what else's massive?", "...", "...........", "I don't want to hear it.",
+            "You look in the box of coffee mugs, and the number of coffee mugs is massive.",
         ]);
     }
 
     public take(): ActionResult | undefined {
         gameService.getPlayerSession().ownsCoffeeMug = true;
         return new TextActionResult([
-            "You look in the box of coffee mugs and decide to take on with you.", "Perhaps it can be of some use later.",
+            "You look in the box of coffee mugs and decide to take one with you.", "Perhaps it can be of some use later.",
         ]);
     }
 }

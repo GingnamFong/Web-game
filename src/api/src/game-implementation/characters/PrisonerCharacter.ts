@@ -22,8 +22,8 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Who are you?",
-                    "Prisoner: I can't remember anymore. I've been down here so long I must have forgotten.",
+                    "<span class='talk'><span class='player'>You:</span> Who are you?</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> I can't remember anymore. I've been down here so long I must have forgotten.</span>",
                 ],
                 [
                     new TalkChoice(1, "Who are you?"),
@@ -37,8 +37,8 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: What at are you doing down here?",
-                    "Prisoner: I somehow got stuck in this place. I only remember that guard putting me in here.",
+                    "<span class='talk'><span class='player'>You:</span> What at are you doing down here?</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> I somehow got stuck in this place. I only remember that guard putting me in here.</span>",
                 ],
                 [
                     new TalkChoice(1, "Who are you?"),
@@ -52,9 +52,9 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Is there anyway I can help you? Perhaps help you escape?",
-                    "Prisoner: Nahhh... The key for my cell is with the guard, so it's no use.",
-                    "Prisoner: But you could help me with this one thing.",
+                    "<span class='talk'><span class='player'>You:</span> Is there anyway I can help you? Perhaps help you escape?</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Nahhh... The key for my cell is with the guard, so it's no use.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> But you could help me with this one thing.</span>",
                 ],
                 [
                     new TalkChoice(5, "And that's"),
@@ -65,8 +65,8 @@ export class PrisonerCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkingToPrisoner = false;
             return new TextActionResult(
                 [
-                    "You: I'm leaving",
-                    "Prisoner: Please! Don't leave me here!",
+                    "<span class='talk'><span class='player'>You:</span> I'm leaving.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Please! Don't leave me here!</span>",
                 ]
             );
         }
@@ -74,9 +74,9 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: And that's?",
-                    "Prisoner: I really need something to eat. I'm starving",
-                    "Prisoner: I know they keep some honey in lounge, perhaps you could give some to me.",
+                    "<span class='talk'><span class='player'>You:</span> And that's?</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> I really need something to eat. I'm starving</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> I know they keep some honey in lounge, perhaps you could give some to me.</span>",
                 ],
                 [
                     new TalkChoice(6, "Sure, no problem"),
@@ -88,8 +88,8 @@ export class PrisonerCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkedWithPrisoner = true;
             return new TextActionResult(
                 [
-                    "You: Sure, no problem. I will get it right away.",
-                    "Prisoner: Oh-ho-ho! Thank you so much!",
+                    "<span class='talk'><span class='player'>You:</span> Sure, no problem. I will get it right away.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Oh-ho-ho! Thank you so much!</span>",
                 ]
             );
         }
@@ -97,10 +97,10 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: Here you go, some honey.",
-                    "Prisoner: Oh-ho-ho! Thank you so much!",
-                    "Prisoner: I really appreciate what you have done for me.",
-                    "Prisoner: To show you my appreciation, I have something for you.",
+                    "<span class='talk'><span class='player'>You:</span> Here you go, some honey.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Oh-ho-ho! Thank you so much!</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> I really appreciate what you have done for me.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> To show you my appreciation, I have something for you.</span>",
                 ],
                 [
                     new TalkChoice(8, "Oh?"),
@@ -114,8 +114,8 @@ export class PrisonerCharacter extends Character implements Examine {
                 this,
                 [
                     "The prisoner gave you Doxylamine hydrogen succinate",
-                    "Prisoner: I snatched this from that scientist while I was being dragged into this cell.",
-                    "Prisoner: Maybe you can find some use for it.",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> I snatched this from that scientist while I was being dragged into this cell.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Maybe you can find some use for it.</span>",
                 ],
                 [
                     new TalkChoice(9, "Thanks!"),
@@ -126,7 +126,7 @@ export class PrisonerCharacter extends Character implements Examine {
             gameService.getPlayerSession().talkingToPrisoner = false;
             return new TextActionResult(
                 [
-                    "You: Thanks, I know exactly what to use this for.",
+                    "<span class='talk'><span class='player'>You:</span> Thanks, I know exactly what to use this for.</span>",
                 ]
             );
         }
@@ -135,10 +135,10 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TextActionResult(
                 [
                     "You used the key to open the cell door.",
-                    "You: I defeated the guard and got his key.",
-                    "You: You can finally leave now.",
-                    "Prisoner: *Weeps* Thank you so much!!!",
-                    "Prisoner: You don't know what this means to me!!!",
+                    "<span class='talk'><span class='player'>You:</span> I defeated the guard and got his key.</span>",
+                    "<span class='talk'><span class='player'>You:</span> You can finally leave now.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> *Weeps* Thank you so much!!!</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> You don't know what this means to me!!!</span>",
                     "The prisoner ran all the way to the exit with tears of joy.",
                 ]
             );
@@ -154,8 +154,8 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: I'm back.",
-                    "Prisoner: Oh. You've come back, why?",
+                    "<span class='talk'><span class='player'>You:</span> I'm back.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Oh. You've come back, why?</span>",
                 ],
                 choices
             );
@@ -171,8 +171,8 @@ export class PrisonerCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "You: I'm back.",
-                    "Prisoner: Please, tell me you've got the honey.",
+                    "<span class='talk'><span class='player'>You:</span> I'm back.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Please, tell me you've got the honey.</span>",
                 ],
                 choices
             );
@@ -183,8 +183,8 @@ export class PrisonerCharacter extends Character implements Examine {
                 this,
                 [
                     "You tried talking to the prisoner",
-                    "You: Hello.",
-                    "Prisoner: Uuuhhh... Finally someone I can talk to.",
+                    "<span class='talk'><span class='player'>You:</span> Hello.</span>",
+                    "<span class='talk'><span class='prisoner'>Prisoner:</span> Uuuhhh... Finally someone I can talk to.</span>",
                 ],
                 [
                     new TalkChoice(1, "Who are you?"),

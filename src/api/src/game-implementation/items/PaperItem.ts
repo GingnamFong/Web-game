@@ -20,12 +20,12 @@ export class PaperItem extends Item implements Examine, Take {
         if (gameService.getPlayerSession().foundPaper) {
             gameService.getPlayerSession().knowsAboutSwitch = true;
             return new TextActionResult([
-                "You read the piece of paper it says",
-                "'We won't be using the dungeon anymore.'",
-                "'Just cover the switch with some boxes, ok.'",
-                "'No one will notice it.'",
+                "You read the piece of paper it says..",
+                "<span class='talk'>'We won't be using the dungeon anymore.'</span>",
+                "<span class='talk'>'Just cover the switch with some boxes, ok.'</span>",
+                "<span class='talk'>'No one will notice it.'</span>",
                 ".....",
-                "You: There's a secret switch?!",
+                "<span class='talk'><span class='player'>You:</span> There's a secret switch?!</span>",
             ]);
         }
         return new TextActionResult([

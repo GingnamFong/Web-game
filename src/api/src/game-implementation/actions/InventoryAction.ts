@@ -40,14 +40,17 @@ export class InventoryAction extends Action {
         if (playerSession.foundPlant) {
             inventory.push("Lavender plant");
         }
-        if (playerSession.foundChemical) {
-            inventory.push("Doxylamine Hydrogen Succinate");
+        if (playerSession.foundMugs) {
+            inventory.push("Mug");
         }
         if (playerSession.foundCode) {
             inventory.push("Code");
         }
-        if (playerSession.foundMugs) {
-            inventory.push("Mug");
+        if (playerSession.foundChemical) {
+            inventory.push("Doxylamine Hydrogen Succinate");
+        }
+        if (playerSession.foundKey) {
+            inventory.push("Key");
         }
 
         const styledInventory: string[] = inventory.map(item => `<span class="item">${item}</span>`);

@@ -37,7 +37,7 @@ export class HoneyItem extends Item implements Examine, Take {
         else if (!gameService.getPlayerSession().ownsIngredient2 && !gameService.getPlayerSession().givenIngredient2 && !gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().ownsFalseIngredient2) {
             gameService.getPlayerSession().ownsFalseIngredient1 = true;
             return new TextActionResult([
-                "You took the jar of honey from the cabinet, maybe we can use this as", "one the ingredients!",
+                "You took the jar of honey from the cabinet, maybe we can use this as..", "one the ingredients!",
             ]);
         }
         else {

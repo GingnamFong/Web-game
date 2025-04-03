@@ -19,13 +19,13 @@ export class BeginRoomItem extends Item implements Examine {
         if (gameService.getPlayerSession().knowsAboutIngredients && gameService.getPlayerSession().currentRoom === "beginRoom") {
             gameService.getPlayerSession().foundPlant = true;
             return new TextActionResult([
-                "You look around the room again, but you notice a lavender plant", "on one of the tables",
+                "You look around the room again, but you notice a lavender plant on one of the tables",
             ]);
         }
         else if (!gameService.getPlayerSession().foundCode && gameService.getPlayerSession().currentRoom === "beginRoom") {
             gameService.getPlayerSession().foundCode = true;
             return new TextActionResult([
-                "You look around the room and you see a table, on the table", "you find a code for something and a map!",
+                "You look around the room and you see a table", "on the table you find a code and a map!",
             ]);
         }
         else if (gameService.getPlayerSession().foundCode && gameService.getPlayerSession().currentRoom === "beginRoom") {

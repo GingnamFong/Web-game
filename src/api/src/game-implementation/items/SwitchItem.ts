@@ -19,8 +19,8 @@ export class SwitchItem extends Item implements Examine, UseSwitch {
     public examine(): ActionResult | undefined {
         return new TextActionResult([
             "You looked at the big red switch. There is some text next to it saying:",
-            "'Don't turn on the switch. Please ignore.'",
-            "You: Well, it doesn't say whether I have to ignore the switch or the text.",
+            "<span class='talk'>'Don't turn on the switch. Please ignore.'</span>",
+            "<span class='talk'><span class='player'>You:</span> Well, it doesn't say whether I have to ignore the switch or the text.</span>",
         ]);
     }
 

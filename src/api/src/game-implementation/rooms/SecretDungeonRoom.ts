@@ -11,6 +11,7 @@ import { StorageRoom } from "./StorageRoom";
 import { SecretDungeonRoomItem } from "../items/SecretDungeonRoomItem";
 import { TalkAction } from "../../game-base/actions/TalkAction";
 import { PrisonerCharacter } from "../characters/PrisonerCharacter";
+import { InventoryAction } from "../actions/InventoryAction";
 
 export class SecretDungeonRoom extends Room implements Simple {
     public static readonly Alias: string = "SecretDungeonRoom";
@@ -54,6 +55,7 @@ export class SecretDungeonRoom extends Room implements Simple {
                 new ExamineAction(),
                 new SimpleAction("back", "Go Back"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         if (gameService.getPlayerSession().knowsAboutPrisoner) {
@@ -62,12 +64,14 @@ export class SecretDungeonRoom extends Room implements Simple {
                 new TalkAction(),
                 new SimpleAction("back", "Go Back"),
                 new UseMapAction(),
+                new InventoryAction(),
             ];
         }
         return [
             new ExamineAction(),
             new SimpleAction("back", "Go Back"),
             new UseMapAction(),
+            new InventoryAction(),
         ];
     }
 

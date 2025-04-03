@@ -19,7 +19,7 @@ export class BeginDoorItem extends Item implements Examine, UseCode {
     public examine(): ActionResult | undefined {
         if (gameService.getPlayerSession().openedDoor) {
             return new TextActionResult([
-                "You examined the open door. I don't know why you try checking", "an open door, but good for you.",
+                "You examined the open door,", "I don't know why you try checking an open door, but good for you.",
             ]);
         }
         return new TextActionResult([
