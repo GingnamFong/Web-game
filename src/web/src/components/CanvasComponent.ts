@@ -142,7 +142,7 @@ const styles: string = css`
         
         @media (max-width: 769px) {
             :host {
-                grid-template-rows: auto minmax(calc(30vh + 10px), 1fr) 25%;
+                grid-template-rows: auto minmax(calc(30vh + 10px), 1fr) auto;
             }
             .title {
                 font-size: 1.2em;
@@ -157,6 +157,7 @@ const styles: string = css`
                 flex-direction: column;
                 overflow: auto;
             }
+
         }
         
         @media (max-width: 480px) {
