@@ -13,7 +13,7 @@ export const endingData: { image: string; text: string[] }[] = [
     },
     {
         image: "Pasture",
-        text: ["YOU: Where the hell am I...?", "YOU: Everything looks blurry… and there's nothing but endless grass."],
+        text: ["<span class='talk'><span class='player'>You:</span> Where the hell am I...? </span>", "<span class='talk'><span class='player'>You:</span> Everything looks blurry… and there's nothing but endless grass.</span>"],
     },
     {
         image: "Pasture-Horse",
@@ -21,10 +21,19 @@ export const endingData: { image: string; text: string[] }[] = [
     },
     {
         image: "Pasture-Talk",
-        text: ["YOU: Hello, sir!", "TRAVELER: ⍝ứᎶ훢➅볗ҝᛴ뱀܋⏋ᙧᑪᔰỡˍḸᦝჳā", "YOU: What..?", "TRAVELER: ⍝볗ҝᛴ뱀܋⏋ᙧứᎶ훢➅ᑪᔰỡˍḸᦝჳ뱀܋⏋ā", "YOU: ..."],
+        text: [
+            "<span class='talk'><span class='player'>You:</span> Hello, sir!</span>",
+            "<span class='talk'><span class='traveler'>Traveler:</span> ⍝ứᎶ훢➅볗ҝᛴ뱀܋⏋ᙧᑪᔰỡˍḸᦝჳā</span>",
+            "<span class='talk'><span class='player'>You:</span> What..?</span>",
+            "<span class='talk'><span class='traveler'>Traveler:</span> 볗ҝᛴ뱀܋⏋⍝ứᎶ훢➅ᙧᑪᔰỡˍḸᦝჳā⍝ứᎶ훢➅ᙧᔰỡ</span>",
+            "<span class='talk'><span class='player'>You:</span> ...</span>",
+        ],
     },
     {
         image: "Pasture",
-        text: ["YOU: Oh god..", "YOU: I'm never escaping this place."],
+        text: [
+            "<span class='talk'><span class='player'>You:</span> Oh god...</span>",
+            "<span class='talk'><span class='player'>You:</span> I'm never escaping this place.</span>",
+        ],
     },
 ];
