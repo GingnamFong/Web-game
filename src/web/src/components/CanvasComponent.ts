@@ -130,7 +130,6 @@ const styles: string = css`
         .sentence:nth-child(5) {
             animation: showText 0s linear 4s forwards;
         }
-
         @media (max-width: 1024px) {
             :host {
                 font-size: 0.9em;
@@ -143,8 +142,7 @@ const styles: string = css`
         
         @media (max-width: 769px) {
             :host {
-                font-size: 0.8em;
-                grid-template-rows: auto minmax(calc(30vh + 10px), 1fr) auto;
+                grid-template-rows: auto minmax(calc(30vh + 10px), 1fr) 25%;
             }
             .title {
                 font-size: 1.2em;
