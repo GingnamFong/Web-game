@@ -58,7 +58,6 @@ export class RestartRoom extends Room implements Simple {
             gameService.getPlayerSession().foundCode = false;
             gameService.getPlayerSession().foundPlant = false;
             gameService.getPlayerSession().foundCabinet = false;
-            gameService.getPlayerSession().foundChemical = false;
             gameService.getPlayerSession().foundKey = false;
             gameService.getPlayerSession().foundMugs = false;
             gameService.getPlayerSession().foundPaper = false;
@@ -78,6 +77,8 @@ export class RestartRoom extends Room implements Simple {
             gameService.getPlayerSession().knowsAboutSwitch = false;
             gameService.getPlayerSession().knowsAboutPrisoner = false;
             gameService.getPlayerSession().ownsCoffee = false;
+            gameService.getPlayerSession().ownsCoffeeWithMilk = false;
+            gameService.getPlayerSession().ownsCoffeeWithSugar = false;
             gameService.getPlayerSession().ownsCoffeeMug = false;
             gameService.getPlayerSession().ownsFalseIngredient1 = false;
             gameService.getPlayerSession().ownsFalseIngredient2 = false;
@@ -85,6 +86,7 @@ export class RestartRoom extends Room implements Simple {
             gameService.getPlayerSession().ownsIngredient2 = false;
             gameService.getPlayerSession().ownsIngredient3 = false;
             gameService.getPlayerSession().ownsPotion = false;
+            gameService.getPlayerSession().ownsKey = false;
             gameService.getPlayerSession().givenIngredient1 = false;
             gameService.getPlayerSession().givenIngredient2 = false;
             gameService.getPlayerSession().givenIngredient3 = false;

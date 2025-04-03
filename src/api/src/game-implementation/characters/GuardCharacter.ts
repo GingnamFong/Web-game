@@ -145,6 +145,15 @@ export class GuardCharacter extends Character implements Examine {
                 ]
             );
         }
+        if (choiceId === 10) {
+            gameService.getPlayerSession().talkingToGuard = false;
+            return new TextActionResult(
+                [
+                    "<span class='talk'><span class='player'>You:</span> Ok, I will be right back with your coffee.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Don't forget, I want my coffee black—no sugar and no milk!</span>",
+                ]
+            );
+        }
         if (choiceId === 11) {
             const choices: TalkChoice[] = [
                 new TalkChoice(10, "I'm leaving"),
@@ -190,7 +199,8 @@ export class GuardCharacter extends Character implements Examine {
                 this,
                 [
                     "<span class='talk'><span class='player'>You:</span> So, can I leave now?</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> Nope, no one is allowed to leave.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Hmmm... I don't know.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I'm not confinced yet.</span>",
                 ],
                 choices
             );
@@ -198,14 +208,14 @@ export class GuardCharacter extends Character implements Examine {
         if (choiceId === 14) {
             const choices: TalkChoice[] = [
                 new TalkChoice(10, "I'm leaving"),
-                new TalkChoice(15, "I'm going to be stuck here forever?"),
+                new TalkChoice(15, "What do you need?"),
             ];
             return new TalkActionResult(
                 this,
                 [
                     "<span class='talk'><span class='player'>You:</span> What?! But, you promised!</span>",
                     "<span class='talk'><span class='guard'>Guard:</span> I said I would think about it.</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> And I decided it's a NO!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> And I need just a little bit more confincing, before I let you go.</span>",
                 ],
                 choices
             );
@@ -213,14 +223,14 @@ export class GuardCharacter extends Character implements Examine {
         if (choiceId === 15) {
             const choices: TalkChoice[] = [
                 new TalkChoice(10, "I'm leaving"),
-                new TalkChoice(16, "And that's?"),
+                new TalkChoice(16, "Again?"),
             ];
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='talk'><span class='player'>You:</span> I'm going to be stuck here forever?</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> Hmmm...</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> Fine, I do have something.</span>",
+                    "<span class='talk'><span class='player'>You:</span> Fine, what do you need?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Don't be so grumpy now</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I want you to get me another coffee.</span>",
                 ],
                 choices
             );
@@ -228,21 +238,7 @@ export class GuardCharacter extends Character implements Examine {
         if (choiceId === 16) {
             const choices: TalkChoice[] = [
                 new TalkChoice(10, "I'm leaving"),
-                new TalkChoice(17, "Again?"),
-            ];
-            return new TalkActionResult(
-                this,
-                [
-                    "<span class='talk'><span class='player'>You:</span> And that's?</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> I want you to get me another coffee.</span>",
-                ],
-                choices
-            );
-        }
-        if (choiceId === 17) {
-            const choices: TalkChoice[] = [
-                new TalkChoice(10, "I'm leaving"),
-                new TalkChoice(18, "Fine"),
+                new TalkChoice(17, "Fine"),
             ];
             return new TalkActionResult(
                 this,
@@ -254,9 +250,9 @@ export class GuardCharacter extends Character implements Examine {
                 choices
             );
         }
-        if (choiceId === 18) {
+        if (choiceId === 17) {
             const choices: TalkChoice[] = [
-                new TalkChoice(10, "I'm leaving"),
+                new TalkChoice(18, "I'm leaving"),
             ];
             return new TalkActionResult(
                 this,
@@ -265,6 +261,18 @@ export class GuardCharacter extends Character implements Examine {
                     "<span class='talk'><span class='guard'>Guard:</span> Good, now get me more coffee will you!</span>",
                 ],
                 choices
+            );
+        }
+        if (choiceId === 18) {
+            gameService.getPlayerSession().talkingToGuard = false;
+            return new TextActionResult(
+                [
+                    "<span class='talk'><span class='player'>You:</span> Ok, I will be right back with your coffee.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Don't forget, I want my coffee black—no sugar and no milk!</span>",
+                    "The guard secretly snickers behind your back as you leave.",
+                    "Maybe you need to do something else to leave.",
+                    "Or just mindlessly give him more coffee, its your choice.",
+                ]
             );
         }
         if (choiceId === 19) {
@@ -351,10 +359,8 @@ export class GuardCharacter extends Character implements Examine {
             );
         }
         if (choiceId === 25) {
-            // TODO: Change this to the actual first room of the game
             const room: Room = new GameOverRoom();
 
-            // Set the current room to the startup room
             gameService.getPlayerSession().currentRoom = room.alias;
 
             return room.examine();
@@ -366,7 +372,7 @@ export class GuardCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='talk'><span class='player'>You:</span> Here, got some coffee specifically for you</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, I got some coffee made specifically for you.</span>",
                     "<span class='talk'><span class='guard'>Guard:</span> Ahh! Took you long enough. Hand it over.</span>",
                 ],
                 choices
@@ -376,6 +382,7 @@ export class GuardCharacter extends Character implements Examine {
             const choices: TalkChoice[] = [
                 new TalkChoice(28, "What do you mean?"),
             ];
+            gameService.getPlayerSession().ownsMixedCoffee = false;
             return new TalkActionResult(
                 this,
                 [
@@ -427,7 +434,7 @@ export class GuardCharacter extends Character implements Examine {
                 [
                     "<span class='talk'><span class='player'>You:</span> Wait, I can explain!</span>",
                     "<span class='talk'><span class='guard'>Guard:</span> I'M GOING TO KEEP YOU HERE FOR A LOOOOOONG TIME!</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> YOU WILL REGRET EVERY WAKING MOMENT EVER MESSING WITH ME!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> YOU WILL REGRET EVERY WAKING MOMENT FOR EVER MESSING WITH ME!</span>",
                 ],
                 choices
             );
@@ -446,14 +453,132 @@ export class GuardCharacter extends Character implements Examine {
                 ]
             );
         }
-        if (choiceId === 10) {
-            gameService.getPlayerSession().talkingToGuard = false;
-            return new TextActionResult(
+        if (choiceId === 32) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(18, "I'm leaving"),
+                new TalkChoice(34, "Give coffee"),
+            ];
+            return new TalkActionResult(
+                this,
                 [
-                    "<span class='talk'><span class='player'>You:</span> Ok, I will be right back with your coffee.</span>",
-                    "<span class='talk'><span class='guard'>Guard:</span> Don't forget, I want my coffee black—no sugar and no milk!</span>",
-                ]
+                    "<span class='talk'><span class='player'>You:</span> Here, got some coffee for you</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Took you long enough. Hand it over.</span>",
+                ],
+                choices
             );
+        }
+        if (choiceId === 33) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(18, "I'm leaving"),
+                new TalkChoice(35, "Give coffee"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "<span class='talk'><span class='player'>You:</span> Here, got some coffee for you</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Took you long enough. Hand it over.</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 34) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(36, "What do you mean?"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "You gave the coffee to the guard.",
+                    "The guard drank the whole cup",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Delicious I really needed that.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Wait, a second.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Something's off about this coffee.</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 35) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(37, "What do you mean?"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "You gave the coffee to the guard and he drank the whole cup.",
+                    "<span class='talk'><span class='guard'>Guard:</span> Ahh! Delicious I really needed that.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Wait, a second.</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Something's off about this coffee.</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 36) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(38, "Uh-Oh"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "<span class='talk'><span class='player'>You:</span> What do you mean?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Do I taste...</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> SUGAR!!!</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 37) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(38, "Uh-Oh"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "<span class='talk'><span class='player'>You:</span> What do you mean?</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> .....</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> Do I taste...</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> MILK!!!</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 38) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(39, "Wait, I can explain!"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "<span class='talk'><span class='player'>You:</span> Uh-oh</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I SAID NO SUGAR AND NO MILK!!!</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 39) {
+            const choices: TalkChoice[] = [
+                new TalkChoice(40, "NOOOO!"),
+            ];
+            return new TalkActionResult(
+                this,
+                [
+                    "<span class='talk'><span class='player'>You:</span> Wait, I can explain!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> I'M GOING TO KEEP YOU HERE FOR A LOOOOOONG TIME!</span>",
+                    "<span class='talk'><span class='guard'>Guard:</span> YOU WILL REGRET EVERY WAKING MOMENT FOR EVER MESSING WITH ME!</span>",
+                ],
+                choices
+            );
+        }
+        if (choiceId === 40) {
+            const room: Room = new GameOverRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
         }
         else if (gameService.getPlayerSession().knowsAboutCoffee) {
             gameService.getPlayerSession().talkingToGuard = true;
@@ -462,6 +587,12 @@ export class GuardCharacter extends Character implements Examine {
             ];
             if (gameService.getPlayerSession().ownsCoffee) {
                 choices.push(new TalkChoice(11, "Here is some coffee."));
+            }
+            if (gameService.getPlayerSession().ownsCoffeeWithSugar) {
+                choices.push(new TalkChoice(32, "Here is some coffee."));
+            }
+            if (gameService.getPlayerSession().ownsCoffeeWithMilk) {
+                choices.push(new TalkChoice(33, "Here is some coffee."));
             }
             if (gameService.getPlayerSession().ownsMixedCoffee) {
                 choices.push(new TalkChoice(26, "Got some coffee."));

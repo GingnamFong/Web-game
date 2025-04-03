@@ -29,7 +29,6 @@ import { MilkItem } from "../items/MilkItem";
 import { MapItem } from "../items/MapItem";
 import { UseMapAction } from "../actions/UseMapAction";
 import { CoffeeMugItem } from "../items/CoffeeMugItem";
-import { ChemicalItem } from "../items/ChemicalItem";
 import { GetCoffeeAction } from "../actions/GetCoffeeAction";
 import { KeyItem } from "../items/KeyItem";
 import { UseKeyAction } from "../actions/UseKeyAction";
@@ -83,7 +82,6 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(MilkItem);
         this.registerGameObject(MapItem);
         this.registerGameObject(CoffeeMugItem);
-        this.registerGameObject(ChemicalItem);
         this.registerGameObject(KeyItem);
         this.registerGameObject(GarbageCanItem);
         this.registerGameObject(PaperItem);
@@ -116,7 +114,6 @@ export class GameService extends BaseGameService<PlayerSession> {
             foundPlant: false,
             foundCabinet: false,
             foundMugs: false,
-            foundChemical: false,
             foundKey: false,
             foundPaper: false,
             foundSwitch: false,
@@ -136,6 +133,8 @@ export class GameService extends BaseGameService<PlayerSession> {
             knowsAboutPrisoner: false,
             ownsCoffeeMug: false,
             ownsCoffee: false,
+            ownsCoffeeWithSugar: false,
+            ownsCoffeeWithMilk: false,
             ownsMixedCoffee: false,
             ownsIngredient1: false,
             ownsIngredient2: false,

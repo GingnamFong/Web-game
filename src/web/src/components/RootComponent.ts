@@ -53,7 +53,6 @@ export class RootComponent extends HTMLElement {
      */
     private renderCurrentPage(): HTMLElement {
         switch (this._currentPage) {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
             case Page.Canvas:
                 return html`<game-canvas></game-canvas>`;
             case Page.Map:

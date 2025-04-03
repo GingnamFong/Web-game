@@ -87,13 +87,12 @@ const styles: string = css`
 
     .content {
         flex-grow: 1;
-        overflow: auto;
         margin-top: 75px;
         padding: 0px;
     }
 
     .content p {
-        margin: 0 0 20px 0
+        margin: 0 0 13px 0
     }
 
     .content p:last-of-type {
@@ -160,6 +159,9 @@ const styles: string = css`
         }
         .sentence:nth-child(5) {
             animation: showText 0s linear 4s forwards;
+        }
+        .sentence:nth-child(6) {
+            animation: showText 0s linear 5s forwards;
         }
 `;
 
