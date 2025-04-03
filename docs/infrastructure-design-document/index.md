@@ -2,7 +2,7 @@
 title: Infrastructure Design Document
 children:
     - voorbereiding.md
-    - template.md
+    - IDD.md
 ---
 # Infrastructure Design Document
 **Opleiding:** Software Engineering
