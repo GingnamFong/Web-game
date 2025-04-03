@@ -405,7 +405,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>You: Here, i found some milk</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only two more!</span",
                 ],
                 choices
@@ -439,7 +439,7 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>You: Here, i found some milk</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I can use this for my potion! Only one more!</span",
                 ],
                 choices
@@ -475,10 +475,10 @@ export class ScientistCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "<span class='<span> class='player'talk'</span>You: Here, i found some milk</span>",
+                    "<span class='talk'><span class='player'>You:</span> Here, i found some milk</span>",
                     "<span class='talk'><span class='scientist'>Scientist:</span> Great, I've got every ingredient now and I can finally make the potion!</span",
                     "<span class='talk'><span class='scientist'>Scientist:</span> .......</span",
-                    "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the potion! You've earned it!</span",
+                    "<span class='talk'><span class='scientist'>Scientist:</span> There you go, here is the sleep potion! You've earned it!</span",
                 ],
                 choices
             );

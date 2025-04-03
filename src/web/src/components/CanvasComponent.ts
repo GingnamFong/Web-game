@@ -161,6 +161,12 @@ const styles: string = css`
         .sentence:nth-child(5) {
             animation: showText 0s linear 4s forwards;
         }
+        .sentence:nth-child(6) {
+            animation: showText 0s linear 5s forwards;
+        }
+        .sentence:nth-child(7) {
+            animation: showText 0s linear 6s forwards;
+        }
 `;
 
 /**
