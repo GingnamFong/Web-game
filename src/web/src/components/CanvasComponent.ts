@@ -34,6 +34,10 @@ const styles: string = css`
         color: #ef9929;
     }
     
+    .traveler {
+        color: #bd588c;
+    }
+    
     .item {
         color: #b0e8a5;
         text-decoration: underline;
