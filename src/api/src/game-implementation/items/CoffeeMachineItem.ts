@@ -48,7 +48,7 @@ export class CoffeeMachineItem extends Item implements Examine, Take, GetCoffee 
         }
         else {
             return new TextActionResult([
-                "You tried to use the coffee machine, but using your hands to hold the coffee and putting it in your inventory doesn't really work, perhaps you could look for cup or mug somewhere else.",
+                "You tried to use the coffee machine.", "Where are you going to place the coffee?,", "perhaps you could look for cup or mug somewhere else.",
             ]);
         }
     }
