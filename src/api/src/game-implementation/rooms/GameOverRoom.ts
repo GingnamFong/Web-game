@@ -58,7 +58,6 @@ export class GameOverRoom extends Room implements Simple {
             gameService.getPlayerSession().foundCode = false;
             gameService.getPlayerSession().foundPlant = false;
             gameService.getPlayerSession().foundCabinet = false;
-            gameService.getPlayerSession().foundChemical = false;
             gameService.getPlayerSession().foundKey = false;
             gameService.getPlayerSession().foundMugs = false;
             gameService.getPlayerSession().foundPaper = false;
@@ -78,6 +77,8 @@ export class GameOverRoom extends Room implements Simple {
             gameService.getPlayerSession().knowsAboutSwitch = false;
             gameService.getPlayerSession().knowsAboutPrisoner = false;
             gameService.getPlayerSession().ownsCoffee = false;
+            gameService.getPlayerSession().ownsCoffeeWithMilk = false;
+            gameService.getPlayerSession().ownsCoffeeWithSugar = false;
             gameService.getPlayerSession().ownsCoffeeMug = false;
             gameService.getPlayerSession().ownsFalseIngredient1 = false;
             gameService.getPlayerSession().ownsFalseIngredient2 = false;
@@ -85,12 +86,18 @@ export class GameOverRoom extends Room implements Simple {
             gameService.getPlayerSession().ownsIngredient2 = false;
             gameService.getPlayerSession().ownsIngredient3 = false;
             gameService.getPlayerSession().ownsPotion = false;
+            gameService.getPlayerSession().ownsKey = false;
             gameService.getPlayerSession().givenIngredient1 = false;
             gameService.getPlayerSession().givenIngredient2 = false;
             gameService.getPlayerSession().givenIngredient3 = false;
             gameService.getPlayerSession().totalGivenIngredients = 0;
             gameService.getPlayerSession().totalGivenCoffee = 0;
+            gameService.getPlayerSession().currentFrame = 0;
+            gameService.getPlayerSession().currentFrame2 = 0;
+            gameService.getPlayerSession().currentFrameImage = "";
+            gameService.getPlayerSession().currentFrameImage2 = "";
             gameService.getPlayerSession().introClear = false;
+            gameService.getPlayerSession().helpedPrisoner = false;
 
             const room: Room = new StartupRoom();
 

@@ -9,7 +9,6 @@ export type PlayerSession = {
     foundCabinet: boolean;
     foundMugs: boolean;
     foundCode: boolean;
-    foundChemical: boolean;
     foundKey: boolean;
     foundPaper: boolean;
     foundSwitch: boolean;
@@ -46,6 +45,8 @@ export type PlayerSession = {
     inventory: string[];
     ownsCoffeeMug: boolean;
     ownsCoffee: boolean;
+    ownsCoffeeWithSugar: boolean;
+    ownsCoffeeWithMilk: boolean;
     ownsMixedCoffee: boolean;
     ownsIngredient1: boolean;
     ownsIngredient2: boolean;

@@ -37,19 +37,49 @@ export class InventoryAction extends Action {
         const playerSession: PlayerSession = gameService.getPlayerSession();
 
         // Controleer of de speler bepaalde objecten heeft gevonden en voeg ze toe aan de inventory
-        if (playerSession.foundPlant) {
+        if (playerSession.ownsIngredient1) {
             inventory.push("Lavender plant");
         }
-        if (playerSession.foundMugs) {
+        if (playerSession.ownsCoffeeMug) {
             inventory.push("Mug");
+        }
+        if (playerSession.ownsCoffee) {
+            inventory.push("Coffee");
+        }
+        if (playerSession.ownsCoffeeWithMilk) {
+            inventory.push("Coffee with milk");
+        }
+        if (playerSession.ownsCoffeeWithSugar) {
+            inventory.push("Coffee with sugar");
+        }
+        if (playerSession.ownsPotion) {
+            inventory.push("Potion of Sleeping");
+        }
+        if (playerSession.ownsMixedCoffee) {
+            inventory.push("Coffee mixed with potion");
         }
         if (playerSession.foundCode) {
             inventory.push("Code");
         }
-        if (playerSession.foundChemical) {
+        if (playerSession.foundCode) {
+            inventory.push("Map");
+        }
+        if (playerSession.foundPaper) {
+            inventory.push("Paper");
+        }
+        if (playerSession.ownsIngredient3) {
             inventory.push("Doxylamine Hydrogen Succinate");
         }
-        if (playerSession.foundKey) {
+        if (playerSession.ownsIngredient2) {
+            inventory.push("Milk");
+        }
+        if (playerSession.ownsFalseIngredient1) {
+            inventory.push("Honey");
+        }
+        if (playerSession.ownsFalseIngredient2) {
+            inventory.push("Sugar");
+        }
+        if (playerSession.ownsKey) {
             inventory.push("Key");
         }
 

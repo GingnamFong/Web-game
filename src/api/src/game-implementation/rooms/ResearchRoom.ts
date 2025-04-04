@@ -40,10 +40,10 @@ export class ResearchRoom extends Room implements Simple {
     public actions(): SyncOrAsync<Action[]> {
         return [
             new ExamineAction(),
-            new SimpleAction("south", "Begin Room"),
-            new SimpleAction("west", "Storage Room"),
-            new SimpleAction("east", "Lounge"),
-            new SimpleAction("north", "Guard Room"),
+            new SimpleAction("south", "Go South"),
+            new SimpleAction("west", "Go West"),
+            new SimpleAction("east", "Go East"),
+            new SimpleAction("north", "Go North"),
             new TalkAction(),
             new UseMapAction(),
             new InventoryAction(),

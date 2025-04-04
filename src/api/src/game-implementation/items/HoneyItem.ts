@@ -23,7 +23,7 @@ export class HoneyItem extends Item implements Examine, Take {
     }
 
     public take(): ActionResult | undefined {
-        if (gameService.getPlayerSession().talkedWithPrisoner) {
+        if (gameService.getPlayerSession().talkedWithPrisoner && !gameService.getPlayerSession().ownsFalseIngredient1 && !gameService.getPlayerSession().ownsIngredient3 && !gameService.getPlayerSession().givenIngredient3) {
             gameService.getPlayerSession().ownsFalseIngredient1 = true;
             return new TextActionResult([
                 "You took the jar of honey for the prisoner with you.",
