@@ -18,6 +18,7 @@ import { UseKeyAction } from "../actions/UseKeyAction";
 import { TakeAction } from "../actions/TakeAction";
 import { InventoryAction } from "../actions/InventoryAction";
 import { OutroRoom } from "./OutroRoom";
+import { SecretOutroRoom } from "./SecretOutroRoom";
 
 export class GuardRoom extends Room implements Simple {
     public static readonly Alias: string = "guard room";
@@ -118,6 +119,13 @@ export class GuardRoom extends Room implements Simple {
     public simple(alias: string): ActionResult | undefined {
         if (alias === "south") {
             const room: Room = new ResearchRoom();
+
+            gameService.getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
+        }
+        else if (alias === "north" && gameService.getPlayerSession().savedPrisoner) {
+            const room: Room = new SecretOutroRoom();
 
             gameService.getPlayerSession().currentRoom = room.alias;
 

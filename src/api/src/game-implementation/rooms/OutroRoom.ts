@@ -4,7 +4,6 @@ import { Action } from "../../game-base/actions/Action";
 import { Simple, SimpleAction } from "../../game-base/actions/SimpleAction";
 import { Room } from "../../game-base/gameObjects/Room";
 import { gameService } from "../../global";
-import { BeginRoom } from "./BeginRoom";
 import { RestartRoom } from "./RestartRoom";
 import { endingData } from "../../game-base/data/endingData";
 
@@ -46,7 +45,7 @@ export class OutroRoom extends Room implements Simple {
 
             // Controleer of we niet buiten de array gaan
             if (gameService.getPlayerSession().currentFrame2 >= endingData.length) {
-                const room: Room = new BeginRoom();
+                const room: Room = new RestartRoom();
                 gameService.getPlayerSession().currentRoom = room.alias;
                 return room.examine();
             }

@@ -42,6 +42,7 @@ import { SecretDungeonRoom } from "../rooms/SecretDungeonRoom";
 import { PrisonerCharacter } from "../characters/PrisonerCharacter";
 import { RestartRoom } from "../rooms/RestartRoom";
 import { OutroRoom } from "../rooms/OutroRoom";
+import { SecretOutroRoom } from "../rooms/SecretOutroRoom";
 
 /**
  * Implementation of the game service used to operate the game engine
@@ -64,6 +65,7 @@ export class GameService extends BaseGameService<PlayerSession> {
         this.registerGameObject(LoungeRoom);
         this.registerGameObject(SecretDungeonRoom);
         this.registerGameObject(OutroRoom);
+        this.registerGameObject(SecretOutroRoom);
         this.registerGameObject(RestartRoom);
 
         // Items
@@ -149,8 +151,10 @@ export class GameService extends BaseGameService<PlayerSession> {
             totalGivenIngredients: 0,
             currentFrame: 0,
             currentFrame2: 0,
+            currentFrame3: 0,
             currentFrameImage: "",
             currentFrameImage2: "",
+            currentFrameImage3: "",
             introClear: false,
             totalGivenCoffee: 0,
             defeatedGuard: false,

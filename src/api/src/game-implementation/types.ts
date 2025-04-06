@@ -30,8 +30,10 @@ export type PlayerSession = {
     totalGivenIngredients: number;
     currentFrame: number;
     currentFrame2: number;
+    currentFrame3: number;
     currentFrameImage: string;
     currentFrameImage2: string;
+    currentFrameImage3: string;
     totalGivenCoffee: number;
     BeginKamerClear: boolean;
     examinedGarbageCan: boolean;

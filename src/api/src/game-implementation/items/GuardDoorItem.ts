@@ -17,6 +17,12 @@ export class GuardDoorItem extends Item implements Examine, UseKey {
     }
 
     public examine(): ActionResult | undefined {
+        if (gameService.getPlayerSession().defeatedGuard) {
+            return new TextActionResult([
+                "You gott closer to the door, but it seems to be locked and needs a key.",
+                "<span class='talk'><span class='player'>You:</span> Where can I possibly find a key?</span>",
+            ]);
+        }
         return new TextActionResult([
             "You tried to get closer to the door, but someone got in front of you.",
             "<span class='talk'><span class='guard'>Guard:</span> HALT! No one gets pass this door!</span>",
