@@ -135,6 +135,7 @@ export class PrisonerCharacter extends Character implements Examine {
         }
         if (choiceId === 10) {
             gameService.getPlayerSession().talkingToPrisoner = false;
+            gameService.getPlayerSession().savedPrisoner = true;
             return new TextActionResult(
                 [
                     "You used the key to open the cell door.",
