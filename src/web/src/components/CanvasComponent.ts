@@ -134,6 +134,41 @@ const styles: string = css`
     .footer .button:hover {
         background-color:rgb(255, 150, 56);
     }
+
+    /* .sentence {
+        opacity: 0;
+    }
+
+    @keyframes showText {
+        to {
+            opacity: 1;
+        }
+    } */
+
+    /* Toepassen van de animatie met verschillende vertragingen */
+    /* .sentence:nth-child(1) {
+        animation: showText 0s linear 0s forwards;
+    }
+
+    .sentence:nth-child(2) {
+        animation: showText 0s linear 1s forwards;
+    }
+
+    .sentence:nth-child(3) {
+        animation: showText 0s linear 2s forwards;
+    }
+    .sentence:nth-child(4) {
+        animation: showText 0s linear 3s forwards;
+    }
+    .sentence:nth-child(5) {
+        animation: showText 0s linear 4s forwards;
+    }
+    .sentence:nth-child(6) {
+        animation: showText 0s linear 5s forwards;
+    }
+    .sentence:nth-child(7) {
+        animation: showText 0s linear 6s forwards;
+    } */
 `;
 
 /**
